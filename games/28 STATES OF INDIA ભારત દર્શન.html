@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ભારત દર્શન - ટગ ઓફ વોર (30 Sec Version)</title>
+    <style>
+        :root {
+            --orange: #FF9933;
+            --white: #FFFFFF;
+            --green: #138808;
+            --blue: #000080;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            background: linear-gradient(135deg, var(--orange), var(--white), var(--green));
+            background-attachment: fixed;
+            margin: 0; padding: 20px;
+        }
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            border: 6px solid var(--blue);
+            position: relative;
+        }
+        h1 { color: var(--blue); margin: 0; font-size: 32px; text-transform: uppercase; }
+        
+        .timer-container {
+            width: 100%;
+            height: 12px;
+            background: #ddd;
+            border-radius: 6px;
+            margin: 15px 0;
+            overflow: hidden;
+            border: 1px solid #bbb;
+        }
+        #timer-bar {
+            width: 100%;
+            height: 100%;
+            background: #e74c3c;
+            transition: width 1s linear;
+        }
+
+        .scoreboard {
+            display: flex;
+            justify-content: space-around;
+            margin: 15px 0;
+        }
+        .team-box {
+            padding: 10px 25px;
+            border-radius: 15px;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            min-width: 150px;
+        }
+        .b-team { color: #2980b9; border-bottom: 5px solid #2980b9; }
+        .g-team { color: #c0392b; border-bottom: 5px solid #c0392b; }
+        .score-val { font-size: 35px; font-weight: bold; display: block; }
+        .streak { font-size: 14px; font-weight: bold; color: #f39c12; }
+
+        .tug-lane {
+            height: 100px;
+            background: #795548;
+            margin: 25px 0;
+            border-radius: 50px;
+            position: relative;
+            border: 5px solid #4e342e;
+            display: flex; align-items: center;
+        }
+        .rope {
+            width: 100%; height: 15px;
+            background: repeating-linear-gradient(90deg, #edc9af, #edc9af 20px, #8d6e63 40px);
+        }
+        #tug-icon {
+            position: absolute; left: 50%;
+            font-size: 65px;
+            transform: translateX(-50%);
+            transition: left 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            filter: drop-shadow(0 5px 5px rgba(0,0,0,0.3));
+        }
+
+        .q-box {
+            background: #f0f3f4;
+            padding: 20px;
+            border-radius: 20px;
+            font-size: 26px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            border: 2px dashed var(--blue);
+        }
+
+        .opt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        button {
+            padding: 20px; font-size: 22px; cursor: pointer;
+            border: none; border-radius: 15px;
+            background: var(--blue); color: white;
+            box-shadow: 0 6px #000050; transition: 0.2s;
+        }
+        button:hover { background: #0000a0; }
+        button:active { transform: translateY(4px); box-shadow: 0 2px #000050; }
+
+        .turn-label {
+            display: inline-block;
+            padding: 8px 30px;
+            border-radius: 25px;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        .win-overlay {
+            display: none; position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95); color: gold;
+            flex-direction: column; justify-content: center; align-items: center;
+            z-index: 2000; text-align: center;
+        }
+
+        .creator { position: fixed; bottom: 10px; right: 10px; font-size: 12px; color: var(--blue); font-weight: bold; background: rgba(255,255,255,0.7); padding: 2px 10px; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>ટી.જે હાઇસ્કૂલ મહેસાણા </h1>
+    <p style="margin:5px; font-weight:bold; color:#555;">વિષય: ભારતના ૨૮ રાજ્યોની રાજધાની</p>
+
+    <div id="current-turn" class="turn-label" style="background:#2980b9;">ભાઈઓનો વારો 👦</div>
+
+    <div style="font-weight:bold; font-size:14px; margin-top:5px; color:#c0392b;">બાકી સમય: <span id="time-left-text">30</span> સેકન્ડ</div>
+    <div class="timer-container">
+        <div id="timer-bar"></div>
+    </div>
+
+    <div class="scoreboard">
+        <div class="team-box b-team">
+            ભાઈઓ 👦
+            <span id="b-score" class="score-val">0</span>
+            <span id="b-streak" class="streak">સળંગ: 0</span>
+        </div>
+        <div class="team-box g-team">
+            બહેનો 👧
+            <span id="g-score" class="score-val">0</span>
+            <span id="g-streak" class="streak">સળંગ: 0</span>
+        </div>
+    </div>
+
+    <div class="tug-lane">
+        <div class="rope"></div>
+        <div id="tug-icon">🤼</div>
+    </div>
+
+    <div class="q-box" id="question-text">તૈયાર છો?</div>
+    <div class="opt-grid" id="options-box">
+        <button onclick="startGame()">રમત શરૂ કરો</button>
+    </div>
+</div>
+
+<div class="creator">Creator: Bhatt Alpesh</div>
+
+<div id="win-screen" class="win-overlay">
+    <h1 style="font-size: 100px;">🎉</h1>
+    <h1 id="winner-name" style="font-size: 50px;">વિજેતા</h1>
+    <p style="font-size: 30px; color: white;">તમે ખૂબ જ સરસ રમ્યા! અભિનંદન!</p>
+    <button onclick="location.reload()" style="background:gold; color:black; padding:15px 50px; font-weight:bold; border-radius:50px;">ફરીથી રમો</button>
+</div>
+
+<audio id="bg-music" loop src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"></audio>
+<audio id="correct-sfx" src="https://actions.google.com/sounds/v1/cartoon/clapping.ogg"></audio>
+<audio id="wrong-sfx" src="https://actions.google.com/sounds/v1/cartoon/boing.ogg"></audio>
+<audio id="bonus-sfx" src="https://actions.google.com/sounds/v1/ambiences/wind_chimes.ogg"></audio>
+<audio id="victory-sfx" src="https://actions.google.com/sounds/v1/alarms/bugle_tune.ogg"></audio>
+
+<script>
+    const questions = [
+        { q: "ગુજરાતની રાજધાની કઈ?", a: "ગાંધીનગર", o: ["અમદાવાદ", "ગાંધીનગર", "સુરત", "રાજકોટ"] },
+        { q: "મહારાષ્ટ્રની રાજધાની કઈ?", a: "મુંબઈ", o: ["પુણે", "મુંબઈ", "નાગપુર", "નાસિક"] },
+        { q: "રાજસ્થાનની રાજધાની કઈ?", a: "જયપુર", o: ["જયપુર", "જોધપુર", "ઉદયપુર", "બીકાનેર"] },
+        { q: "પંજાબની રાજધાની કઈ?", a: "ચંદીગઢ", o: ["અમૃતસર", "ચંદીગઢ", "લુધિયાણા", "જલંધર"] },
+        { q: "મધ્યપ્રદેશની રાજધાની કઈ?", a: "ભોપાલ", o: ["ઈન્દોર", "ભોપાલ", "જબલપુર", "ઉજ્જૈન"] },
+        { q: "ગોવાની રાજધાની કઈ?", a: "પણજી", o: ["પણજી", "મડગાંવ", "વાસ્કો", "પોંડા"] },
+        { q: "બિહારની રાજધાની કઈ?", a: "પટના", o: ["પટના", "ગયા", "દિલ્હી", "રાંચી"] },
+        { q: "ઉત્તરાખંડની રાજધાની કઈ?", a: "દેહરાદૂન", o: ["દેહરાદૂન", "નૈનીતાલ", "હરિદ્વાર", "ઋષિકેશ"] },
+        { q: "ઓડિશાની રાજધાની કઈ?", a: "ભુવનેશ્વર", o: ["પુરી", "કટક", "ભુવનેશ્વર", "રાઉરકેલા"] },
+        { q: "કેરળની રાજધાની કઈ?", a: "તિરુવનંતપુરમ", o: ["કોચી", "તિરુવનંતપુરમ", "કોઝિકોડ", "મુન્નાર"] },
+        { q: "કર્ણાટકની રાજધાની કઈ?", a: "બેંગલુરુ", o: ["મૈસુર", "બેંગલુરુ", "હૂબલી", "મંગલોર"] },
+        { q: "અસમની રાજધાની કઈ?", a: "દિસપુર", o: ["ગુવાહાટી", "દિસપુર", "તેજપુર", "જોરહાટ"] },
+        { q: "હિમાચલ પ્રદેશની રાજધાની કઈ?", a: "શિમલા", o: ["મનાલી", "શિમલા", "કુલુ", "ધર્મશાલા"] },
+        { q: "પશ્ચિમ બંગાળની રાજધાની કઈ?", a: "કોલકાતા", o: ["કોલકાતા", "હાવડા", "સિલીગુડી", "દાર્જીલિંગ"] },
+        { q: "સિક્કિમની રાજધાની કઈ?", a: "ગંગટોક", o: ["ગંગટોક", "નામચી", "ગેઝિંગ", "માંગન"] },
+        { q: "આંધ્રપ્રદેશની રાજધાની કઈ?", a: "અમરાવતી", o: ["અમરાવતી", "હૈદરાબાદ", "વિશાખાપટ્ટનમ", "વિજયવાડા"] },
+        { q: "તેલંગણાની રાજધાની કઈ?", a: "હૈદરાબાદ", o: ["હૈદરાબાદ", "વરંગલ", "નિઝામાબાદ", "ખમ્મમ"] },
+        { q: "તમિલનાડુની રાજધાની કઈ?", a: "ચેન્નાઈ", o: ["ચેન્નાઈ", "મદુરાઈ", "કોઈમ્બતુર", "તિરુચિરાપલ્લી"] },
+        { q: "ઝારખંડની રાજધાની કઈ?", a: "રાંચી", o: ["રાંચી", "જમશેદપુર", "ધનબાદ", "બોકારો"] },
+        { q: "છત્તીસગઢની રાજધાની કઈ?", a: "રાયપુર", o: ["રાયપુર", "બિલાસપુર", "દુર્ગ", "ભિલાઈ"] },
+        { q: "અરુણાચલ પ્રદેશની રાજધાની કઈ?", a: "ઈટાનગર", o: ["ઈટાનગર", "તવાંગ", "ઝીરો", "પાસીઘાટ"] },
+        { q: "નાગાલેન્ડની રાજધાની કઈ?", a: "કોહિમા", o: ["કોહિમા", "દીમાપુર", "મોકોકચુંગ", "તુએનસાંગ"] },
+        { q: "મણિપુરની રાજધાની કઈ?", a: "ઈમ્ફાલ", o: ["ઈમ્ફાલ", "ચુરાચંદપુર", "ઉખરુલ", "સેનાપતિ"] },
+        { q: "મિઝોરમની રાજધાની કઈ?", a: "આઈઝોલ", o: ["આઈઝોલ", "લુંગલેઈ", "સૈહા", "ચમ્ફાઈ"] },
+        { q: "મેઘાલયની રાજધાની કઈ?", a: "શિલોંગ", o: ["શિલોંગ", "તુરા", "જોવાઈ", "નોંગસ્ટોઈન"] },
+        { q: "ત્રિપુરાની રાજધાની કઈ?", a: "અગરતલા", o: ["અગરતલા", "ઉદયપુર", "કૈલાશહર", "ખોવાઈ"] },
+        { q: "ઉત્તર પ્રદેશની રાજધાની કઈ?", a: "લખનૌ", o: ["લખનૌ", "કાનપુર", "આગ્રા", "વારાણસી"] },
+        { q: "હરિયાણાની રાજધાની કઈ?", a: "ચંદીગઢ", o: ["રોહતક", "ચંદીગઢ", "હિસાર", "ગોળગાંવ"] }
+    ];
+
+    let unusedQ = [...questions];
+    let scores = { b: 0, g: 0 };
+    let streaks = { b: 0, g: 0 };
+    let turn = 'b';
+    let timer;
+    let timeLeft = 30; // સેટ કરેલ ૩૦ સેકન્ડ
+
+    function startGame() {
+        document.getElementById('bg-music').volume = 0.2;
+        document.getElementById('bg-music').play();
+        loadNext();
+    }
+
+    function startTimer() {
+        timeLeft = 10;
+        document.getElementById('timer-bar').style.width = "100%";
+        document.getElementById('time-left-text').innerText = timeLeft;
+        clearInterval(timer);
+        timer = setInterval(() => {
+            timeLeft--;
+            document.getElementById('time-left-text').innerText = timeLeft;
+            document.getElementById('timer-bar').style.width = (timeLeft / 10 * 100) + "%";
+            if(timeLeft <= 0) {
+                clearInterval(timer);
+                streaks[turn] = 0;
+                updateStreakUI();
+                alert("સમય પૂરો થઈ ગયો! વારો બદલાઈ રહ્યો છે.");
+                switchTurn();
+                loadNext();
+            }
+        }, 1000);
+    }
+
+    function loadNext() {
+        if(unusedQ.length === 0) unusedQ = [...questions];
+        const idx = Math.floor(Math.random() * unusedQ.length);
+        const qData = unusedQ.splice(idx, 1)[0];
+
+        document.getElementById('question-text').innerText = qData.q;
+        const btnBox = document.getElementById('options-box');
+        btnBox.innerHTML = '';
+
+        qData.o.sort(() => Math.random() - 0.5).forEach(opt => {
+            const btn = document.createElement('button');
+            btn.innerText = opt;
+            btn.onclick = () => checkAns(opt, qData.a);
+            btnBox.appendChild(btn);
+        });
+        startTimer();
+    }
+
+    function checkAns(selected, correct) {
+        clearInterval(timer);
+        if(selected === correct) {
+            document.getElementById('correct-sfx').play();
+            scores[turn] += 10;
+            streaks[turn]++;
+            
+            if(streaks[turn] === 3) {
+                scores[turn] += 20;
+                streaks[turn] = 0;
+                document.getElementById('bonus-sfx').play();
+                alert("શાબાશ! સળંગ ૩ સાચા જવાબ પર +૨૦ બોનસ પોઈન્ટ!");
+            }
+        } else {
+            document.getElementById('wrong-sfx').play();
+            streaks[turn] = 0;
+            alert("ખોટો જવાબ! ૦ પોઈન્ટ.");
+        }
+        
+        updateScoreUI();
+        updateStreakUI();
+
+        if(scores.b >= 100 || scores.g >= 100) {
+            gameOver();
+        } else {
+            switchTurn();
+            loadNext();
+        }
+    }
+
+    function switchTurn() {
+        turn = (turn === 'b') ? 'g' : 'b';
+        const label = document.getElementById('current-turn');
+        label.innerText = (turn === 'b') ? "ભાઈઓનો વારો 👦" : "બહેનોનો વારો 👧";
+        label.style.background = (turn === 'b') ? "#2980b9" : "#c0392b";
+    }
+
+    function updateScoreUI() {
+        document.getElementById('b-score').innerText = scores.b;
+        document.getElementById('g-score').innerText = scores.g;
+        
+        const diff = scores.b - scores.g;
+        let pos = 50 + (diff / 2);
+        if(pos < 10) pos = 10;
+        if(pos > 90) pos = 90;
+        document.getElementById('tug-icon').style.left = pos + "%";
+    }
+
+    function updateStreakUI() {
+        document.getElementById('b-streak').innerText = "સળંગ: " + streaks.b;
+        document.getElementById('g-streak').innerText = "સળંગ: " + streaks.g;
+    }
+
+    function gameOver() {
+        const winner = (scores.b >= 100) ? "ભાઈઓ 👦" : "બહેનો 👧";
+        document.getElementById('bg-music').pause();
+        document.getElementById('victory-sfx').play();
+        document.getElementById('winner-name').innerHTML = "વિજેતા ટીમ: " + winner;
+        document.getElementById('win-screen').style.display = 'flex';
+    }
+</script>
+
+</body>
+</html>

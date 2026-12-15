@@ -1,0 +1,856 @@
+<!doctype html>
+<html lang="gu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>કોન બનેગા જ્ઞાનપતિ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@400;600;700&family=Noto+Serif+Gujarati:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* લેઆઉટ: ઘેરું જાંબલી આકાશ + તારા, વચ્ચે ગોળ સોનેરી લોગો, KBC જેવા ષટ્કોણ બોક્સ */
+:root{
+  --bg-0:#0a0530;
+  --bg-1:#1c1066;
+  --bg-2:#3c1b82;
+  --gold:#f5c542;
+  --gold-hi:#ffe9a0;
+  --gold-lo:#a8741a;
+  --ink:#f6f2ff;
+  --muted:#bdb4ea;
+  --ok-a:#25b866;
+  --ok-b:#117a3d;
+  --bad-a:#e8434c;
+  --bad-b:#a3141c;
+  --panel:rgba(14,9,56,.82);
+  --font-display:"Noto Serif Gujarati","Shruti",serif;
+  --font-body:"Hind Vadodara","Noto Sans Gujarati","Shruti",system-ui,sans-serif;
+  --gold-grad:linear-gradient(135deg,var(--gold-hi),var(--gold) 45%,var(--gold-lo));
+  --hex:polygon(20px 0,calc(100% - 20px) 0,100% 50%,calc(100% - 20px) 100%,20px 100%,0 50%);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{min-height:100%}
+body{
+  margin:0;
+  background:radial-gradient(120% 90% at 50% 0%,var(--bg-2) 0%,var(--bg-1) 42%,var(--bg-0) 100%) fixed;
+  background-color:var(--bg-0);
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:17px;
+  line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:max(14px,env(safe-area-inset-top,0px)) max(22px,env(safe-area-inset-bottom,0px));
+}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#confetti{position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none}
+.app{position:relative;z-index:1;max-width:780px;margin:0 auto}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--gold-hi);outline-offset:3px}
+
+/* ષટ્કોણ બોક્સ (સોનેરી ધાર) */
+.hex{background:var(--gold-grad);clip-path:var(--hex);padding:2.5px}
+.hex>.in{clip-path:var(--hex);background:linear-gradient(180deg,#1d1272,#0e0847);min-width:0}
+
+/* સાઉન્ડ બટન */
+.sound{
+  position:fixed;z-index:40;
+  top:max(10px,env(safe-area-inset-top,0px));
+  right:max(12px,env(safe-area-inset-right,0px));
+  background:var(--panel);color:var(--gold-hi);
+  border:1.5px solid var(--gold);border-radius:999px;
+  padding:6px 14px;font-size:15px;font-weight:600;cursor:pointer;
+}
+
+/* ---------- સ્ટાર્ટ પેજ ---------- */
+.start{display:flex;flex-direction:column;align-items:center;gap:18px;padding-top:34px}
+.logo{position:relative;width:min(66vw,290px);aspect-ratio:1;margin:10px 0 6px}
+.logo .rays{
+  position:absolute;inset:-13%;border-radius:50%;
+  background:repeating-conic-gradient(var(--gold) 0 5deg,transparent 5deg 15deg);
+  -webkit-mask:radial-gradient(circle,transparent 66%,#000 67%,#000 74%,transparent 75%);
+  mask:radial-gradient(circle,transparent 66%,#000 67%,#000 74%,transparent 75%);
+  animation:spin 38s linear infinite;opacity:.9;
+}
+.logo .disc{
+  position:absolute;inset:0;border-radius:50%;
+  border:9px solid var(--gold);
+  background:radial-gradient(circle at 35% 28%,#6a38d6,#22126b 58%,#0d0640);
+  box-shadow:0 0 0 3px var(--gold-lo),0 0 46px rgba(245,197,66,.55),inset 0 0 40px rgba(0,0,0,.55);
+  display:grid;place-content:center;text-align:center;gap:2px;
+}
+.logo .disc::after{content:"";position:absolute;inset:9%;border-radius:50%;border:2px solid rgba(245,197,66,.7)}
+.logo .l1{font-family:var(--font-display);font-weight:700;font-size:clamp(19px,5.6vw,27px);color:var(--ink);letter-spacing:.02em}
+.logo .l2{
+  font-family:var(--font-display);font-weight:900;font-size:clamp(34px,10.6vw,52px);line-height:1.25;
+  background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 0 rgba(0,0,0,.45));
+}
+.tag{margin:0;color:var(--muted);font-size:16px;text-align:center}
+.rules{width:100%;background:var(--panel);border:1.5px solid rgba(245,197,66,.55);border-radius:18px;padding:18px 20px}
+.rules h2{margin:0 0 10px;font-family:var(--font-display);font-size:21px;color:var(--gold)}
+.rules ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.rules li{position:relative;padding-left:22px;font-size:16.5px}
+.rules li::before{content:"";position:absolute;left:3px;top:.62em;width:9px;height:9px;background:var(--gold);transform:rotate(45deg)}
+.form{width:100%;display:grid;gap:10px}
+.form label{font-weight:700;color:var(--gold-hi)}
+.form input{
+  width:100%;font:inherit;font-size:20px;padding:13px 16px;border-radius:14px;
+  border:2px solid var(--gold);background:#10094a;color:var(--ink);
+}
+.form input::placeholder{color:#8a80c4}
+.err{margin:0;color:#ff9aa0;font-weight:600;min-height:1.4em}
+.shake{animation:shake .4s}
+.cta{
+  border:0;cursor:pointer;color:#2a1600;font-weight:700;font-size:20px;
+  background:var(--gold-grad);clip-path:var(--hex);padding:15px 26px;width:100%;
+  transition:transform .12s,filter .12s;
+}
+.cta:hover{filter:brightness(1.08)}
+.cta:active{transform:scale(.98)}
+.cta.alt{background:linear-gradient(135deg,#8f7bff,#5a3fd0);color:#fff}
+
+/* ---------- ગેમ સ્ક્રીન ---------- */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:46px 0 8px;font-weight:700}
+.top .chip{background:var(--panel);border:1.5px solid rgba(245,197,66,.6);border-radius:999px;padding:4px 16px;color:var(--gold-hi)}
+.bar{height:9px;border-radius:9px;background:rgba(255,255,255,.14);overflow:hidden;margin-bottom:20px}
+.bar i{display:block;height:100%;width:0;background:var(--gold-grad);transition:width .5s}
+.qbox{margin-bottom:18px}
+.qbox .in{padding:26px 34px;min-height:116px;display:grid;place-items:center;text-align:center;
+  font-family:var(--font-display);font-weight:700;font-size:clamp(19px,5vw,26px);line-height:1.55}
+.opts{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:640px){.opts{grid-template-columns:1fr 1fr}}
+.opt{border:0;padding:2.5px;cursor:pointer;text-align:left;color:var(--ink);background:var(--gold-grad);clip-path:var(--hex);font-size:18px;font-weight:600}
+.opt .in{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;padding:13px 26px;min-height:58px;transition:background .15s}
+.opt .k{color:var(--gold);font-weight:700}
+.opt:not(:disabled):hover .in{background:linear-gradient(180deg,#3a25b0,#1b1070)}
+.opt:disabled{cursor:default}
+.opt.ok .in{background:linear-gradient(180deg,var(--ok-a),var(--ok-b))}
+.opt.bad .in{background:linear-gradient(180deg,var(--bad-a),var(--bad-b))}
+.opt.ok .k,.opt.bad .k{color:#fff}
+.opt.dim{opacity:.5}
+.opt.pop{animation:pop .5s}
+.feedback{margin-top:18px;background:var(--panel);border:1.5px solid rgba(245,197,66,.6);border-radius:18px;padding:16px 18px;display:grid;gap:12px}
+.feedback p{margin:0;font-size:19px;font-weight:700}
+.feedback .good{color:#7dffb0}
+.feedback .oops{color:#ffb0b4}
+.feedback .ans{color:var(--gold-hi)}
+.autobar{height:5px;border-radius:5px;background:rgba(255,255,255,.14);overflow:hidden}
+.autobar i{display:block;height:100%;width:0;background:var(--gold)}
+.autobar.run i{width:100%;transition:width var(--auto,6s) linear}
+.feedback .cta{font-size:18px;padding:12px 22px}
+
+/* ---------- ડાન્સ / ડક સ્ટેજ ---------- */
+.stage{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(8,4,36,.62);overflow:hidden;cursor:pointer}
+.stage-card{display:grid;justify-items:center;gap:6px;width:min(80vw,340px)}
+.actor{width:100%}
+.actor svg{width:100%;height:auto;display:block;overflow:visible}
+.stage[data-mode="ok"] .duck-actor,.stage[data-mode="bad"] .dance-actor{display:none}
+.stage-msg{margin:0;font-family:var(--font-display);font-weight:900;font-size:clamp(26px,8vw,38px);text-align:center;line-height:1.3}
+.stage[data-mode="ok"] .stage-msg{color:var(--gold-hi);text-shadow:0 0 18px rgba(245,197,66,.8)}
+.stage[data-mode="bad"] .stage-msg{color:#ffb0b4}
+.dancer .d-all{animation:bounce .5s ease-in-out infinite alternate;transform-origin:100px 280px;transform-box:view-box}
+.dancer .arm{transform-box:view-box}
+.dancer .arm.l{transform-origin:59px 118px;animation:armL .5s ease-in-out infinite alternate}
+.dancer .arm.r{transform-origin:141px 118px;animation:armR .5s ease-in-out infinite alternate}
+.dancer .leg{transform-box:view-box}
+.dancer .leg.l{transform-origin:86px 190px;animation:legL .5s ease-in-out infinite alternate}
+.dancer .leg.r{transform-origin:114px 190px;animation:legR .5s ease-in-out infinite alternate}
+.duck-actor{animation:walk 2.6s ease-in forwards}
+.duck .duck-body{transform-origin:82px 130px;transform-box:view-box;animation:waddle .35s ease-in-out infinite alternate}
+.duck .foot{transform-box:view-box}
+.duck .foot.a{transform-origin:80px 126px;animation:stepA .35s ease-in-out infinite alternate}
+.duck .foot.b{transform-origin:104px 126px;animation:stepB .35s ease-in-out infinite alternate}
+
+/* ---------- પરિણામ ---------- */
+.result{display:grid;gap:16px;justify-items:center;text-align:center;padding-top:46px}
+.result h2{margin:0;font-family:var(--font-display);font-size:clamp(26px,7vw,36px);color:var(--gold)}
+.score{font-family:var(--font-display);font-weight:900;font-size:clamp(48px,16vw,84px);line-height:1.2;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.verdict{margin:0;font-size:20px;font-weight:600}
+.certwrap{width:100%;border:3px solid var(--gold);border-radius:10px;overflow:hidden;background:#0d0838;box-shadow:0 0 40px rgba(245,197,66,.35)}
+.certwrap img{display:block;width:100%;height:auto}
+.hint{margin:0;color:var(--muted);font-size:15px}
+.btns{display:grid;gap:12px;width:100%;max-width:460px}
+
+/* ---------- એનિમેશન ---------- */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes bounce{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-14px) rotate(3deg)}}
+@keyframes armL{from{transform:rotate(25deg)}to{transform:rotate(150deg)}}
+@keyframes armR{from{transform:rotate(-150deg)}to{transform:rotate(-25deg)}}
+@keyframes legL{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+@keyframes legR{from{transform:rotate(14deg)}to{transform:rotate(-14deg)}}
+@keyframes walk{from{transform:translateX(-95vw)}to{transform:translateX(95vw)}}
+@keyframes waddle{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@keyframes stepA{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
+@keyframes stepB{from{transform:rotate(18deg)}to{transform:rotate(-18deg)}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .duck-actor{animation:none}
+}
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<button class="sound" id="soundBtn" type="button" aria-pressed="true">અવાજ: ચાલુ</button>
+
+<main class="app">
+
+  <!-- સ્ટાર્ટ પેજ -->
+  <section id="screenStart" class="start">
+    <div class="logo" role="img" aria-label="કોન બનેગા જ્ઞાનપતિ">
+      <div class="rays"></div>
+      <div class="disc"><span class="l1">કોન બનેગા</span><span class="l2">જ્ઞાનપતિ</span></div>
+    </div>
+    <p class="tag" id="subTitle"></p>
+
+    <div class="rules">
+      <h2>ગેમના નિયમો</h2>
+      <ul>
+        <li>દરેક પ્રશ્નના ચાર વિકલ્પ (A, B, C, D) આવશે.</li>
+        <li>તમારો જવાબ વિકલ્પને ટચ કરીને આપો. એક વાર ટચ કર્યા પછી જવાબ બદલી શકાશે નહીં.</li>
+        <li>જવાબ સાચો હશે તો જોરદાર મ્યુઝિક વાગશે અને કાર્ટૂન ડાન્સ કરશે.</li>
+        <li>જવાબ ખોટો હશે તો અલગ મ્યુઝિક વાગશે, ખોટો વિકલ્પ લાલ થશે અને બતક આઉટ થઈને જશે. ત્યારબાદ સાચો જવાબ નીચે બતાવાશે.</li>
+        <li>ગેમ પૂરી થાય ત્યારે ગુણ સાથેનું સર્ટિફિકેટ ઈમેજ તરીકે ડાઉનલોડ કરી શકાશે.</li>
+      </ul>
+    </div>
+
+    <form class="form" id="startForm" autocomplete="off" novalidate>
+      <label for="nameInput">તમારું નામ લખો</label>
+      <input id="nameInput" type="text" maxlength="40" placeholder="દા.ત. રાહુલ પટેલ" enterkeyhint="go">
+      <p class="err" id="nameErr" role="alert"></p>
+      <button class="cta" type="submit">ગેમ શરૂ કરો</button>
+    </form>
+  </section>
+
+  <!-- ગેમ સ્ક્રીન -->
+  <section id="screenGame" hidden>
+    <div class="top">
+      <span class="chip" id="qNo">પ્રશ્ન 1 / 15</span>
+      <span class="chip" id="scoreNow">ગુણ: 0</span>
+    </div>
+    <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
+
+    <div class="qbox hex"><div class="in" id="qText"></div></div>
+    <div class="opts" id="opts"></div>
+
+    <div class="feedback" id="feedback" hidden aria-live="polite">
+      <p id="fbText"></p>
+      <div class="autobar" id="autoBar"><i></i></div>
+      <button class="cta" type="button" id="nextBtn">આગળનો પ્રશ્ન</button>
+    </div>
+  </section>
+
+  <!-- પરિણામ -->
+  <section id="screenResult" class="result" hidden>
+    <h2 id="resName"></h2>
+    <div class="score" id="resScore"></div>
+    <p class="verdict" id="resVerdict"></p>
+    <div class="certwrap"><img id="certImg" alt="સર્ટિફિકેટ"></div>
+    <p class="hint">ડાઉનલોડ ન થાય તો ઉપરની ઈમેજને લાંબો સમય દબાવી રાખીને સેવ કરો.</p>
+    <div class="btns">
+      <button class="cta" type="button" id="dlBtn">સર્ટિફિકેટ ડાઉનલોડ કરો</button>
+      <button class="cta alt" type="button" id="againBtn">ફરી રમો</button>
+    </div>
+  </section>
+</main>
+
+<!-- સાચા/ખોટા જવાબ વખતનું એનિમેશન -->
+<div class="stage" id="stage" data-mode="ok" hidden>
+  <div class="stage-card">
+    <div class="actor dance-actor">
+      <svg class="dancer" viewBox="0 0 200 285" role="img" aria-label="ડાન્સ કરતો કાર્ટૂન છોકરો">
+        <g class="d-all">
+          <g class="leg l"><rect x="78" y="188" width="17" height="66" rx="8.5" fill="#2d3a8c"/><ellipse cx="82" cy="258" rx="17" ry="8" fill="#1c1c28"/></g>
+          <g class="leg r"><rect x="105" y="188" width="17" height="66" rx="8.5" fill="#2d3a8c"/><ellipse cx="118" cy="258" rx="17" ry="8" fill="#1c1c28"/></g>
+          <g class="arm l"><rect x="52" y="112" width="15" height="64" rx="7.5" fill="#ff8a3d"/><circle cx="59.5" cy="180" r="10" fill="#ffc994"/></g>
+          <g class="arm r"><rect x="133" y="112" width="15" height="64" rx="7.5" fill="#ff8a3d"/><circle cx="140.5" cy="180" r="10" fill="#ffc994"/></g>
+          <rect x="64" y="100" width="72" height="98" rx="24" fill="#ff8a3d"/>
+          <rect x="94" y="100" width="12" height="98" fill="#f5c542"/>
+          <circle cx="100" cy="62" r="42" fill="#ffc994"/>
+          <path d="M57 56 Q58 12 100 12 Q142 12 143 56 Q122 30 100 36 Q78 30 57 56Z" fill="#2b1a12"/>
+          <circle cx="86" cy="64" r="5.5" fill="#1c1c28"/><circle cx="114" cy="64" r="5.5" fill="#1c1c28"/>
+          <circle cx="75" cy="78" r="7" fill="#ff9aa8" opacity=".7"/><circle cx="125" cy="78" r="7" fill="#ff9aa8" opacity=".7"/>
+          <path d="M80 80 Q100 102 120 80 Z" fill="#7a1f2b" stroke="#1c1c28" stroke-width="2.5" stroke-linejoin="round"/>
+        </g>
+      </svg>
+    </div>
+    <div class="actor duck-actor">
+      <svg class="duck" viewBox="0 0 190 150" role="img" aria-label="આઉટ થઈને જતું બતક">
+        <g class="foot a"><path d="M70 126 L68 142 L90 142 Z" fill="#ff8a1f"/></g>
+        <g class="foot b"><path d="M96 126 L94 142 L116 142 Z" fill="#ff8a1f"/></g>
+        <g class="duck-body">
+          <path d="M32 82 L6 60 L38 102Z" fill="#f2b705"/>
+          <ellipse cx="82" cy="92" rx="52" ry="38" fill="#ffd23f"/>
+          <path d="M50 90 Q80 68 104 98 Q80 114 50 90Z" fill="#f2b705"/>
+          <circle cx="134" cy="66" r="26" fill="#ffd23f"/>
+          <path d="M154 70 Q182 74 172 87 Q158 90 151 82Z" fill="#ff8a1f"/>
+          <circle cx="139" cy="61" r="3.8" fill="#1c1c28"/>
+          <path d="M130 52 L145 57" stroke="#1c1c28" stroke-width="3" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+    <p class="stage-msg" id="stageMsg"></p>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   ગેમ સેટિંગ્સ — અહીંથી બદલી શકાય
+   ============================================================ */
+const CONFIG = {
+  perGame: 15,            // એક ગેમમાં કેટલા પ્રશ્ન પૂછવા (બધા પૂછવા હોય તો મોટો આંકડો લખો)
+  shuffleQuestions: true, // પ્રશ્નોનો ક્રમ દર વખતે રેન્ડમ (false = જેમ લખ્યા તેમ)
+  shuffleOptions: true,   // ચાર વિકલ્પનો ક્રમ દર વખતે રેન્ડમ
+  autoNextMs: 6000,       // જવાબ પછી આગળના પ્રશ્ન માટે રાહ (મિલિસેકન્ડ)
+  stageMs: 2600,          // ડાન્સ / ડક એનિમેશન કેટલો સમય ચાલે
+  subTitle: "વિજ્ઞાન • અન્નસ્રોતોમાં સુધારણા (પ્રકરણ 12)"  // સ્ટાર્ટ પેજ અને સર્ટિફિકેટમાં દેખાતો વિષય
+};
+
+/* ============================================================
+   પ્રશ્નો — અહીં પ્રશ્નો બદલો / ઉમેરો
+   ફોર્મેટ: { q: "પ્રશ્ન", o: ["વિકલ્પ1","વિકલ્પ2","વિકલ્પ3","વિકલ્પ4"], a: સાચા વિકલ્પનો ક્રમ (0 = પહેલો, 1 = બીજો, 2 = ત્રીજો, 3 = ચોથો) }
+   ============================================================ */
+const QUESTIONS = [
+  { q: "અનાજ (ઘઉં, ચોખા, મકાઈ)માંથી આપણને મુખ્યત્વે શું મળે છે?", o: ["પ્રોટીન", "કાર્બોદિત", "વિટામિન", "ચરબી"], a: 1 },
+  { q: "ચણા, વટાણા, અડદ અને મગ જેવા કઠોળમાંથી મુખ્યત્વે શું મળે છે?", o: ["કાર્બોદિત", "ચરબી", "પ્રોટીન", "ખનીજક્ષાર"], a: 2 },
+  { q: "સોયાબીન, મગફળી અને તલ જેવાં તેલીબિયાંમાંથી શું પ્રાપ્ત થાય છે?", o: ["તેલ", "ખનીજક્ષાર", "પાણી", "શર્કરા"], a: 0 },
+  { q: "નીચેનામાંથી કયો પાક ખરીફ પાક છે?", o: ["ઘઉં", "ચણા", "વટાણા", "સોયાબીન"], a: 3 },
+  { q: "નીચેનામાંથી કયો પાક રવી પાક છે?", o: ["ડાંગર", "કપાસ", "ઘઉં", "મકાઈ"], a: 2 },
+  { q: "ખરીફ પાકની ખેતી સામાન્ય રીતે કયા સમયગાળામાં થાય છે?", o: ["જૂનથી ઓક્ટોબર", "નવેમ્બરથી એપ્રિલ", "ફેબ્રુઆરીથી મે", "ડિસેમ્બરથી માર્ચ"], a: 0 },
+  { q: "રવી પાકની ખેતી સામાન્ય રીતે કયા સમયગાળામાં થાય છે?", o: ["જૂનથી ઓક્ટોબર", "નવેમ્બરથી એપ્રિલ", "મેથી ઓગસ્ટ", "જુલાઈથી સપ્ટેમ્બર"], a: 1 },
+  { q: "GMC નું પૂરું નામ શું છે?", o: ["Genetically Modified Crops", "General Manure Crops", "Green Maize Crops", "Good Marketing Crops"], a: 0 },
+  { q: "વનસ્પતિને હવામાંથી કયાં પોષકતત્ત્વો મળે છે?", o: ["હાઇડ્રોજન, ઓક્સિજન", "નાઇટ્રોજન, ફૉસ્ફરસ", "કાર્બન, ઓક્સિજન", "આયર્ન, ઝિંક"], a: 2 },
+  { q: "વનસ્પતિને પાણીમાંથી કયાં પોષકતત્ત્વો મળે છે?", o: ["કાર્બન, ઓક્સિજન", "હાઇડ્રોજન, ઓક્સિજન", "નાઇટ્રોજન, કાર્બન", "પોટેશિયમ, સલ્ફર"], a: 1 },
+  { q: "નીચેનામાંથી કયું બૃહદ (ગુરુ) પોષકતત્ત્વ છે?", o: ["આયર્ન", "ઝિંક", "બોરોન", "નાઇટ્રોજન"], a: 3 },
+  { q: "નીચેનામાંથી કયું સૂક્ષ્મ (લઘુ) પોષકતત્ત્વ છે?", o: ["ઝિંક", "નાઇટ્રોજન", "ફૉસ્ફરસ", "પોટેશિયમ"], a: 0 },
+  { q: "વર્મી-કમ્પોસ્ટ બનાવવા માટે કયા જીવોનો ઉપયોગ થાય છે?", o: ["કીડીઓ", "અળસિયાં", "ઊધઈ", "મધમાખી"], a: 1 },
+  { q: "લીલું જૈવિક ખાતર બનાવવા માટે કયા પાક ઉગાડીને જમીનમાં દબાવી દેવાય છે?", o: ["ઘઉં", "કપાસ", "શણ અને ગુવાર", "ડાંગર"], a: 2 },
+  { q: "રાસાયણિક ખાતર મુખ્યત્વે કયાં ત્રણ પોષકતત્ત્વો પૂરાં પાડે છે?", o: ["કાર્બન, હાઇડ્રોજન, ઓક્સિજન", "નાઇટ્રોજન, ફૉસ્ફરસ, પોટેશિયમ", "આયર્ન, ઝિંક, કોપર", "કેલ્શિયમ, સોડિયમ, ક્લોરિન"], a: 1 },
+  { q: "રાસાયણિક ખાતરનો સતત ઉપયોગ કરવાથી જમીનની ફળદ્રુપતાનું શું થાય છે?", o: ["વધે છે", "ઘટે છે", "બદલાતી નથી", "બમણી થાય છે"], a: 1 },
+  { q: "બે કે વધુ પાકને એક જ ખેતરમાં એકસાથે ઉગાડવામાં આવે તેને શું કહે છે?", o: ["મિશ્ર પાક", "આંતરપાક", "પાકની ફેરબદલી", "સંકરણ"], a: 0 },
+  { q: "બે કે વધુ પાકને નિશ્ચિત હાર (ચાસ)ની તરાહમાં ઉગાડવામાં આવે તેને શું કહે છે?", o: ["મિશ્ર પાક", "પાકની ફેરબદલી", "આંતરપાક (આંતરખેડ)", "સંકરણ"], a: 2 },
+  { q: "એક ખેતરમાં વિવિધ પાકને પૂર્વ આયોજિત અનુક્રમમાં ઉગાડવામાં આવે તેને શું કહે છે?", o: ["આંતરપાક", "મિશ્ર પાક", "જનીનિક રૂપાંતર", "પાકની ફેરબદલી"], a: 3 },
+  { q: "નીચેનામાંથી કયું નીંદણ છે?", o: ["ગાજરઘાસ (પાર્થેનિયમ)", "ઘઉં", "ચણા", "સોયાબીન"], a: 0 },
+  { q: "નીંદણના નિયંત્રણ માટે વપરાતાં રસાયણોને શું કહે છે?", o: ["કીટનાશક", "તૃણનાશક", "ફૂગનાશક", "સેન્દ્રિય ખાતર"], a: 1 },
+  { q: "અનાજના સંગ્રહમાં નુકસાન કરનાર અજૈવિક પરિબળ કયું છે?", o: ["ઉંદર", "ફૂગ", "ભેજ", "બૅક્ટેરિયા"], a: 2 },
+  { q: "ભારતીય પાલતુ પશુઓની બે મુખ્ય જાતિઓ કઈ છે?", o: ["ગાય અને ભેંસ", "ઘેટાં અને બકરી", "ગાય અને ઘેટાં", "ભેંસ અને બકરી"], a: 0 },
+  { q: "ખેતી સંલગ્ન શ્રમકાર્ય માટે ઉપયોગી પશુઓને શું કહે છે?", o: ["દુધાળા પશુઓ", "ભારવાહક પશુઓ", "પાલતુ પક્ષીઓ", "જંગલી પશુઓ"], a: 1 },
+  { q: "ગાયનું વૈજ્ઞાનિક નામ શું છે?", o: ["Bos bubalis", "Apis cerana", "Bos indicus", "Apis mellifera"], a: 2 },
+  { q: "બચ્ચાંના જન્મ પછી દૂધ ઉત્પાદનના સમયગાળાને શું કહે છે?", o: ["દુગ્ધસ્રવણકાળ", "પ્રજનનકાળ", "ઋતુકાળ", "પરિપક્વતાકાળ"], a: 0 },
+  { q: "નીચેનામાંથી કઈ ગાયની વિદેશી જાત છે?", o: ["સાહિવાલ", "રાતી સિંધી", "જર્સી", "એસીલ"], a: 2 },
+  { q: "મરઘાંની કઈ જાત ભારતીય (દેશી) છે?", o: ["લેગહોર્ન", "એસીલ", "જર્સી", "બ્રાઉન સ્વિસ"], a: 1 },
+  { q: "માંસ માટે ઉછેરવામાં આવતાં મરઘાંને શું કહે છે?", o: ["લેઅર", "બ્રૉઈલર", "એસીલ", "લેગહોર્ન"], a: 1 },
+  { q: "ઈંડાં મેળવવા માટે ઉછેરવામાં આવતી મરઘીઓને શું કહે છે?", o: ["બ્રૉઈલર", "લેઅર", "ભારવાહક", "દુધાળા"], a: 1 },
+  { q: "પ્રાકૃતિક સ્રોતમાંથી માછલી પકડવાની પદ્ધતિને શું કહે છે?", o: ["મત્સ્ય-સંવર્ધન", "મત્સ્ય-શિકાર", "મધમાખી-ઉછેર", "પશુપાલન"], a: 1 },
+  { q: "નીચેનામાંથી કઈ દરિયાઈ માછલી છે?", o: ["રોહુ", "કટલા", "પોમ્ફ્રેટ", "ગ્રાસ કાર્પ"], a: 2 },
+  { q: "મિશ્ર મત્સ્ય-સંવર્ધનમાં રોહુ માછલી તળાવના કયા ભાગમાંથી ખોરાક લે છે?", o: ["સપાટી", "મધ્ય વિસ્તાર", "તળિયું", "કિનારો"], a: 1 },
+  { q: "ગ્રાસ કાર્પ માછલી શું ખાય છે?", o: ["માંસ", "નીંદણ", "મધ", "ઈંડાં"], a: 1 },
+  { q: "ઇટાલીની મધમાખીનું વૈજ્ઞાનિક નામ કયું છે?", o: ["Apis cerana indica", "Apis dorsata", "Apis mellifera", "Apis florea"], a: 2 },
+  { q: "મધમાખીઓ ફૂલોમાંથી શું એકત્રિત કરે છે?", o: ["માત્ર પાણી", "મધુરસ અને પરાગ", "પર્ણો", "મૂળ"], a: 1 },
+  { q: "મધ ઉપરાંત મધમાખી પાસેથી શું મળે છે, જેનો ઉપયોગ ઔષધ બનાવવામાં થાય છે?", o: ["મીણ", "રેશમ", "લાખ", "દૂધ"], a: 0 },
+  { q: "શ્વેતક્રાંતિથી શાનું ઉત્પાદન વધ્યું?", o: ["અનાજ", "દૂધ", "ઈંડાં", "માછલી"], a: 1 }
+];
+
+/* ============================================================
+   નીચેનો ભાગ બદલવાની જરૂર નથી
+   ============================================================ */
+const $ = (id) => document.getElementById(id);
+const LETTERS = ["A", "B", "C", "D"];
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+let player = "";
+let list = [];
+let idx = 0;
+let score = 0;
+let locked = false;
+let nextTimer = null;
+let stageTimer = null;
+let certCanvas = null;
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function show(id) {
+  ["screenStart", "screenGame", "screenResult"].forEach((s) => { $(s).hidden = s !== id; });
+  window.scrollTo(0, 0);
+}
+
+/* ---------- તારાવાળું બેકગ્રાઉન્ડ ---------- */
+(function stars() {
+  const c = $("stars");
+  const x = c.getContext("2d");
+  let W = 0, H = 0, S = [];
+  function size() {
+    W = c.width = window.innerWidth;
+    H = c.height = window.innerHeight;
+    S = Array.from({ length: Math.round(W * H / 6500) }, () => ({
+      x: Math.random() * W, y: Math.random() * H,
+      r: Math.random() * 1.5 + 0.4, p: Math.random() * 6.28, s: 0.5 + Math.random() * 1.5
+    }));
+  }
+  function draw(t) {
+    x.clearRect(0, 0, W, H);
+    for (const s of S) {
+      const a = reduceMotion ? 0.8 : 0.45 + 0.55 * Math.sin(t / 700 * s.s + s.p);
+      x.globalAlpha = Math.max(0.1, a);
+      x.fillStyle = "#fff6d6";
+      x.beginPath(); x.arc(s.x, s.y, s.r, 0, 6.283); x.fill();
+    }
+    x.globalAlpha = 1;
+    if (!reduceMotion) requestAnimationFrame(draw);
+  }
+  size(); draw(0);
+  window.addEventListener("resize", () => { size(); if (reduceMotion) draw(0); });
+})();
+
+/* ---------- અવાજ (Web Audio, બહારની ફાઈલ નહીં) ---------- */
+let AC = null;
+let soundOn = true;
+
+function ensureAudio() {
+  try {
+    if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === "suspended") AC.resume();
+  } catch (e) { AC = null; }
+}
+function tone(freq, t0, dur, type, gain, slideTo) {
+  if (!AC || !soundOn) return;
+  const t = AC.currentTime + t0;
+  const o = AC.createOscillator();
+  const g = AC.createGain();
+  o.type = type;
+  o.frequency.setValueAtTime(freq, t);
+  if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(gain, t + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(AC.destination);
+  o.start(t); o.stop(t + dur + 0.05);
+}
+function noise(t0, dur, gain, freq) {
+  if (!AC || !soundOn) return;
+  const t = AC.currentTime + t0;
+  const len = Math.max(1, Math.floor(AC.sampleRate * dur));
+  const buf = AC.createBuffer(1, len, AC.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+  const src = AC.createBufferSource();
+  src.buffer = buf;
+  const f = AC.createBiquadFilter();
+  f.type = "bandpass"; f.frequency.value = freq; f.Q.value = 0.8;
+  const g = AC.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(gain, t + 0.01);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  src.connect(f); f.connect(g); g.connect(AC.destination);
+  src.start(t);
+}
+function playCorrect() {
+  // વિજય ફેનફેર + તાળીઓ
+  [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+    tone(f, i * 0.11, 0.22, "square", 0.1);
+    tone(f, i * 0.11, 0.22, "triangle", 0.16);
+  });
+  [523.25, 659.25, 783.99, 1046.5].forEach((f) => {
+    tone(f, 0.5, 1.1, "sawtooth", 0.05);
+    tone(f * 2, 0.5, 1.1, "sine", 0.05);
+  });
+  tone(1318.5, 0.62, 0.9, "triangle", 0.08);
+  noise(0.45, 1.5, 0.07, 2600);
+  for (let i = 0; i < 16; i++) noise(0.5 + Math.random() * 1.3, 0.05, 0.12, 1800 + Math.random() * 2500);
+}
+function playWrong() {
+  // "વા-વા-વા-વાઆ" નિરાશાજનક અવાજ + બઝર
+  tone(392, 0.00, 0.34, "sawtooth", 0.16, 330);
+  tone(370, 0.38, 0.34, "sawtooth", 0.16, 310);
+  tone(349, 0.76, 0.34, "sawtooth", 0.16, 290);
+  tone(330, 1.14, 0.9, "sawtooth", 0.18, 160);
+  tone(110, 0.00, 0.45, "square", 0.07, 80);
+}
+function playFinish(good) {
+  if (good) {
+    playCorrect();
+  } else {
+    [392, 330, 262].forEach((f, i) => tone(f, i * 0.25, 0.5, "triangle", 0.16));
+  }
+}
+
+$("soundBtn").addEventListener("click", () => {
+  soundOn = !soundOn;
+  $("soundBtn").textContent = soundOn ? "અવાજ: ચાલુ" : "અવાજ: બંધ";
+  $("soundBtn").setAttribute("aria-pressed", String(soundOn));
+  if (soundOn) ensureAudio();
+});
+
+/* ---------- કોન્ફેટી ---------- */
+function confetti() {
+  const c = $("confetti");
+  const x = c.getContext("2d");
+  c.width = window.innerWidth; c.height = window.innerHeight;
+  const cols = ["#f5c542", "#ff5d73", "#4ad8a0", "#6aa8ff", "#c77dff", "#ffffff"];
+  const n = reduceMotion ? 40 : 150;
+  const P = Array.from({ length: n }, () => ({
+    x: Math.random() * c.width, y: -20 - Math.random() * c.height * 0.5,
+    w: 6 + Math.random() * 7, h: 10 + Math.random() * 8,
+    vy: 2 + Math.random() * 4, vx: -2 + Math.random() * 4,
+    r: Math.random() * 6, vr: -0.25 + Math.random() * 0.5,
+    col: cols[Math.floor(Math.random() * cols.length)]
+  }));
+  const t0 = performance.now();
+  (function frame(t) {
+    x.clearRect(0, 0, c.width, c.height);
+    for (const p of P) {
+      p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      x.save(); x.translate(p.x, p.y); x.rotate(p.r);
+      x.fillStyle = p.col; x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      x.restore();
+    }
+    if (t - t0 < 3200) requestAnimationFrame(frame);
+    else x.clearRect(0, 0, c.width, c.height);
+  })(t0);
+}
+
+/* ---------- ગેમ શરૂ ---------- */
+$("subTitle").textContent = CONFIG.subTitle;
+
+$("startForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = $("nameInput").value.trim();
+  if (!name) {
+    $("nameErr").textContent = "કૃપા કરીને પહેલા તમારું નામ લખો.";
+    const inp = $("nameInput");
+    inp.classList.remove("shake"); void inp.offsetWidth; inp.classList.add("shake");
+    inp.focus();
+    return;
+  }
+  $("nameErr").textContent = "";
+  player = name;
+  ensureAudio();               // મોબાઈલમાં પહેલા ટચ પછી જ અવાજ ચાલુ થાય છે
+  tone(784, 0, 0.18, "triangle", 0.12);
+  tone(1046.5, 0.12, 0.3, "triangle", 0.12);
+  startGame();
+});
+
+function startGame() {
+  let pool = QUESTIONS.map((q) => ({ q: q.q, opts: q.o.map((t, i) => ({ t, c: i === q.a })) }));
+  if (CONFIG.shuffleQuestions) pool = shuffle(pool);
+  list = pool.slice(0, Math.min(CONFIG.perGame, pool.length));
+  if (CONFIG.shuffleOptions) list.forEach((q) => { q.opts = shuffle(q.opts); });
+  idx = 0; score = 0;
+  show("screenGame");
+  renderQuestion();
+}
+
+function renderQuestion() {
+  locked = false;
+  clearTimeout(nextTimer); clearTimeout(stageTimer);
+  const q = list[idx];
+  $("qNo").textContent = "પ્રશ્ન " + (idx + 1) + " / " + list.length;
+  $("scoreNow").textContent = "ગુણ: " + score;
+  $("barFill").style.width = (idx / list.length * 100) + "%";
+  $("qText").textContent = q.q;
+  $("feedback").hidden = true;
+  const box = $("opts");
+  box.textContent = "";
+  q.opts.forEach((op, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "opt";
+    b.innerHTML = '<span class="in"><span class="k"></span><span class="t"></span></span>';
+    b.querySelector(".k").textContent = LETTERS[i] + ":";
+    b.querySelector(".t").textContent = op.t;
+    b.addEventListener("click", () => answer(i));
+    box.appendChild(b);
+  });
+}
+
+function answer(i) {
+  if (locked) return;
+  locked = true;
+  ensureAudio();
+  const q = list[idx];
+  const btns = Array.from($("opts").children);
+  const right = q.opts.findIndex((o) => o.c);
+  const isRight = i === right;
+  btns.forEach((b) => { b.disabled = true; });
+
+  if (isRight) {
+    score++;
+    btns[i].classList.add("ok", "pop");
+    btns.forEach((b, k) => { if (k !== i) b.classList.add("dim"); });
+    playCorrect();
+    showStage("ok", "વાહ! શાબાશ!");
+    confetti();
+  } else {
+    btns[i].classList.add("bad");
+    btns.forEach((b, k) => { if (k !== i) b.classList.add("dim"); });
+    playWrong();
+    showStage("bad", "ઓહ! ડક આઉટ!");
+  }
+  $("scoreNow").textContent = "ગુણ: " + score;
+
+  // એનિમેશન પછી સાચો જવાબ બતાવો અને આગળનો પ્રશ્ન ખોલો
+  stageTimer = setTimeout(() => {
+    hideStage();
+    if (!isRight) {
+      btns[right].classList.remove("dim");
+      btns[right].classList.add("ok");
+    }
+    const fb = $("fbText");
+    if (isRight) {
+      fb.className = "good";
+      fb.textContent = "બરાબર! તમારો જવાબ સાચો છે.";
+    } else {
+      fb.className = "oops";
+      fb.innerHTML = 'સાચો જવાબ: <span class="ans"></span>';
+      fb.querySelector(".ans").textContent = LETTERS[right] + ") " + q.opts[right].t;
+    }
+    $("nextBtn").textContent = idx === list.length - 1 ? "પરિણામ જુઓ" : "આગળનો પ્રશ્ન";
+    $("feedback").hidden = false;
+    $("feedback").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
+    const bar = $("autoBar");
+    bar.classList.remove("run");
+    bar.style.setProperty("--auto", CONFIG.autoNextMs + "ms");
+    void bar.offsetWidth;
+    bar.classList.add("run");
+    nextTimer = setTimeout(goNext, CONFIG.autoNextMs);
+  }, CONFIG.stageMs);
+}
+
+function showStage(mode, msg) {
+  const s = $("stage");
+  s.dataset.mode = mode;
+  $("stageMsg").textContent = msg;
+  // એનિમેશન ફરીથી શરૂ કરવા
+  const d = s.querySelector(".duck-actor");
+  d.style.animation = "none"; void d.offsetWidth; d.style.animation = "";
+  s.hidden = false;
+}
+function hideStage() { $("stage").hidden = true; }
+$("stage").addEventListener("click", () => { if (!$("stage").hidden) { clearTimeout(stageTimer); stageTimer = null; finishStageNow(); } });
+
+function finishStageNow() {
+  // ટચ કરવાથી એનિમેશન તરત પૂરું કરવું
+  hideStage();
+  if (!locked) return;
+  if ($("feedback").hidden) {
+    // બાકીની ક્રિયા જે setTimeout માં થવાની હતી તે અહીં ચલાવો
+    const q = list[idx];
+    const btns = Array.from($("opts").children);
+    const right = q.opts.findIndex((o) => o.c);
+    const wrongPicked = btns.some((b) => b.classList.contains("bad"));
+    if (wrongPicked) { btns[right].classList.remove("dim"); btns[right].classList.add("ok"); }
+    const fb = $("fbText");
+    if (wrongPicked) {
+      fb.className = "oops";
+      fb.innerHTML = 'સાચો જવાબ: <span class="ans"></span>';
+      fb.querySelector(".ans").textContent = LETTERS[right] + ") " + q.opts[right].t;
+    } else {
+      fb.className = "good";
+      fb.textContent = "બરાબર! તમારો જવાબ સાચો છે.";
+    }
+    $("nextBtn").textContent = idx === list.length - 1 ? "પરિણામ જુઓ" : "આગળનો પ્રશ્ન";
+    $("feedback").hidden = false;
+    const bar = $("autoBar");
+    bar.classList.remove("run");
+    bar.style.setProperty("--auto", CONFIG.autoNextMs + "ms");
+    void bar.offsetWidth;
+    bar.classList.add("run");
+    clearTimeout(nextTimer);
+    nextTimer = setTimeout(goNext, CONFIG.autoNextMs);
+  }
+}
+
+function goNext() {
+  clearTimeout(nextTimer);
+  if (idx < list.length - 1) {
+    idx++;
+    renderQuestion();
+  } else {
+    finish();
+  }
+}
+$("nextBtn").addEventListener("click", goNext);
+
+/* ---------- પરિણામ અને સર્ટિફિકેટ ---------- */
+function verdictFor(pct) {
+  if (pct >= 90) return "જ્ઞાનપતિ — ઉત્કૃષ્ટ પ્રદર્શન!";
+  if (pct >= 70) return "વિદ્વાન — ખૂબ સરસ!";
+  if (pct >= 50) return "જિજ્ઞાસુ — સારો પ્રયત્ન!";
+  return "પ્રયત્નશીલ — ફરી રમીને વધુ ગુણ મેળવો!";
+}
+
+async function finish() {
+  $("barFill").style.width = "100%";
+  const total = list.length;
+  const pct = Math.round(score / total * 100);
+  $("resName").textContent = player + ", અભિનંદન!";
+  $("resScore").textContent = score + " / " + total;
+  $("resVerdict").textContent = "ટકાવારી: " + pct + "% • " + verdictFor(pct);
+  show("screenResult");
+  ensureAudio();
+  playFinish(pct >= 50);
+  if (pct >= 50) confetti();
+  await drawCertificate(player, score, total);
+}
+
+function today() {
+  const d = new Date();
+  const p = (n) => String(n).padStart(2, "0");
+  return p(d.getDate()) + "/" + p(d.getMonth() + 1) + "/" + d.getFullYear();
+}
+
+// લખાણ જગ્યામાં બેસે ત્યાં સુધી ફોન્ટ નાનો કરો
+function fitText(ctx, text, maxW, size, weight, family) {
+  let s = size;
+  do {
+    ctx.font = weight + " " + s + 'px ' + family;
+    if (ctx.measureText(text).width <= maxW) break;
+    s -= 2;
+  } while (s > 18);
+  return s;
+}
+
+async function drawCertificate(name, sc, total) {
+  const SERIF = '"Noto Serif Gujarati","Shruti",serif';
+  const SANS = '"Hind Vadodara","Noto Sans Gujarati","Shruti",sans-serif';
+  try {
+    // કેનવાસમાં ગુજરાતી અક્ષરો બરાબર આવે તે માટે ફોન્ટ લોડ થવા દો
+    await Promise.all([
+      document.fonts.load('900 60px "Noto Serif Gujarati"', "પ્રમાણપત્ર"),
+      document.fonts.load('700 40px "Noto Serif Gujarati"', "પ્રમાણપત્ર"),
+      document.fonts.load('400 30px "Hind Vadodara"', "ગુણ"),
+      document.fonts.load('700 30px "Hind Vadodara"', "ગુણ")
+    ]);
+  } catch (e) { /* ફોન્ટ ન મળે તો સિસ્ટમ ફોન્ટ વપરાશે */ }
+
+  const c = certCanvas || (certCanvas = document.createElement("canvas"));
+  const W = 1600, H = 1130;
+  c.width = W; c.height = H;
+  const x = c.getContext("2d");
+  x.textAlign = "center";
+  x.textBaseline = "alphabetic";
+
+  // પાર્શ્વભૂમિ
+  const bg = x.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, "#0d0838"); bg.addColorStop(0.5, "#241268"); bg.addColorStop(1, "#0a0530");
+  x.fillStyle = bg; x.fillRect(0, 0, W, H);
+  for (let i = 0; i < 160; i++) {
+    x.globalAlpha = 0.25 + Math.random() * 0.6;
+    x.fillStyle = "#fff6d6";
+    x.beginPath(); x.arc(Math.random() * W, Math.random() * H, Math.random() * 2 + 0.5, 0, 6.283); x.fill();
+  }
+  x.globalAlpha = 1;
+
+  // સોનેરી બેવડી ધાર
+  const gold = x.createLinearGradient(0, 0, W, H);
+  gold.addColorStop(0, "#ffe9a0"); gold.addColorStop(0.5, "#f5c542"); gold.addColorStop(1, "#a8741a");
+  x.strokeStyle = gold; x.lineWidth = 16; x.strokeRect(36, 36, W - 72, H - 72);
+  x.lineWidth = 4; x.strokeRect(70, 70, W - 140, H - 140);
+  x.fillStyle = gold;
+  [[70, 70], [W - 70, 70], [70, H - 70], [W - 70, H - 70]].forEach(([px, py]) => {
+    x.save(); x.translate(px, py); x.rotate(Math.PI / 4); x.fillRect(-16, -16, 32, 32); x.restore();
+  });
+
+  // ગોળ લોગો
+  const cx = W / 2, cy = 210, R = 108;
+  x.save();
+  x.shadowColor = "rgba(245,197,66,.7)"; x.shadowBlur = 36;
+  x.beginPath(); x.arc(cx, cy, R, 0, 6.283);
+  x.fillStyle = gold; x.fill();
+  x.restore();
+  const disc = x.createRadialGradient(cx - 30, cy - 36, 10, cx, cy, R);
+  disc.addColorStop(0, "#6a38d6"); disc.addColorStop(0.6, "#22126b"); disc.addColorStop(1, "#0d0640");
+  x.beginPath(); x.arc(cx, cy, R - 12, 0, 6.283); x.fillStyle = disc; x.fill();
+  x.strokeStyle = "rgba(245,197,66,.75)"; x.lineWidth = 2;
+  x.beginPath(); x.arc(cx, cy, R - 24, 0, 6.283); x.stroke();
+  x.fillStyle = "#f6f2ff";
+  fitText(x, "કોન બનેગા", 150, 32, 700, SERIF);
+  x.fillText("કોન બનેગા", cx, cy - 8);
+  x.fillStyle = "#ffd75e";
+  fitText(x, "જ્ઞાનપતિ", 150, 52, 900, SERIF);
+  x.fillText("જ્ઞાનપતિ", cx, cy + 50);
+
+  // શીર્ષક
+  x.fillStyle = gold;
+  x.font = "900 104px " + SERIF;
+  x.fillText("પ્રમાણપત્ર", W / 2, 440);
+
+  x.fillStyle = "#e6defc";
+  x.font = "400 38px " + SANS;
+  x.fillText("આ પ્રમાણપત્ર એનાયત કરવામાં આવે છે", W / 2, 508);
+
+  // વિદ્યાર્થીનું નામ
+  x.fillStyle = "#fff1b8";
+  const ns = fitText(x, name, 1100, 112, 900, SERIF);
+  x.fillText(name, W / 2, 640);
+  x.strokeStyle = gold; x.lineWidth = 4;
+  x.beginPath(); x.moveTo(W / 2 - 520, 668); x.lineTo(W / 2 + 520, 668); x.stroke();
+
+  x.fillStyle = "#e6defc";
+  x.font = "400 36px " + SANS;
+  x.fillText("જેમણે “કોન બનેગા જ્ઞાનપતિ” ક્વિઝમાં ભાગ લીધો", W / 2, 734);
+  const sub = CONFIG.subTitle;
+  fitText(x, sub, 1200, 36, 600, SANS);
+  x.fillStyle = "#ffd75e";
+  x.fillText(sub, W / 2, 786);
+
+  // ગુણ
+  const pct = Math.round(sc / total * 100);
+  x.fillStyle = "#e6defc";
+  x.font = "600 40px " + SANS;
+  x.fillText("કુલ ગુણ", W / 2, 866);
+  x.fillStyle = gold;
+  x.font = "900 112px " + SERIF;
+  x.fillText(sc + " / " + total, W / 2, 976);
+  x.fillStyle = "#e6defc";
+  x.font = "600 38px " + SANS;
+  x.fillText("ટકાવારી: " + pct + "%  •  " + verdictFor(pct).split(" — ")[0], W / 2, 1034);
+
+  // તારીખ અને સહી
+  x.textAlign = "left";
+  x.fillStyle = "#e6defc";
+  x.font = "400 32px " + SANS;
+  x.fillText("તારીખ: " + today(), 130, 1040);
+  x.textAlign = "right";
+  x.fillText("શિક્ષકની સહી", W - 130, 1040);
+  x.strokeStyle = "rgba(245,197,66,.8)"; x.lineWidth = 2;
+  x.beginPath(); x.moveTo(W - 430, 1000); x.lineTo(W - 130, 1000); x.stroke();
+
+  $("certImg").src = c.toDataURL("image/png");
+}
+
+$("dlBtn").addEventListener("click", () => {
+  const c = certCanvas;
+  if (!c) return;
+  c.toBlob((b) => {
+    if (!b) return;
+    const u = URL.createObjectURL(b);
+    const a = document.createElement("a");
+    a.href = u;
+    a.download = "Gyanpati-Certificate.png";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(u), 3000);
+  }, "image/png");
+});
+
+$("againBtn").addEventListener("click", () => {
+  $("nameInput").value = player;
+  show("screenStart");
+});
+</script>
+</body>
+</html>

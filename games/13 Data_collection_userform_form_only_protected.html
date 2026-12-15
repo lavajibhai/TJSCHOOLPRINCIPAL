@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>User Form - Data Collection</title>
+<style>
+:root{font-family:Arial,"Noto Sans Gujarati",sans-serif;color:#172033;background:#f3f6fb}
+*{box-sizing:border-box}body{margin:0;padding:20px}.wrap{max-width:900px;margin:auto}
+header{background:#173b72;color:white;padding:22px;border-radius:16px 16px 0 0}
+header h1{margin:0 0 8px;font-size:26px}header p{margin:0;opacity:.92}
+nav{display:flex;gap:8px;flex-wrap:wrap;background:white;padding:12px;border:1px solid #d9e1ef}
+button,.btn{border:0;border-radius:8px;padding:10px 15px;cursor:pointer;font-weight:700;background:#2457a7;color:white}
+button.secondary{background:#e7edf7;color:#173b72}button.danger{background:#a52a2a}
+.panel{background:white;padding:20px;border:1px solid #d9e1ef;border-top:0;border-radius:0 0 16px 16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}
+label{font-weight:700;font-size:14px}input,select,textarea{font:inherit;padding:10px;border:1px solid #b9c5d8;border-radius:8px;width:100%;background:#fff}
+.choices{display:flex;gap:14px;flex-wrap:wrap;padding:8px 0}.choices label{font-weight:400}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.notice{margin:14px 0;padding:12px;border-radius:8px;background:#eef4ff;white-space:pre-wrap}
+.notice.error{background:#fff0f0;color:#8a1d1d}.notice.ok{background:#eaf8ef;color:#145c2e}
+.hidden{display:none!important}.small{font-size:12px;color:#5a6678}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:12px}th,td{border:1px solid #d5ddeb;padding:8px;text-align:left;vertical-align:top}th{background:#edf2fa}
+.tablewrap{overflow:auto}.topline{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+@media(max-width:620px){body{padding:8px}.grid{grid-template-columns:1fr}.field.full{grid-column:auto}header h1{font-size:22px}}
+</style>
+<script>
+/*
+  Blocks the page's right-click context menu and common source/devtools shortcuts.
+  This is only a deterrent: it cannot stop someone who has the .html file from
+  opening or editing that file in Notepad or another text editor.
+*/
+(function () {
+  "use strict";
+
+  function blockContextMenu(event) {
+    event.preventDefault();
+    event.stopPropagation();
+    if (typeof event.stopImmediatePropagation === "function") {
+      event.stopImmediatePropagation();
+    }
+    return false;
+  }
+
+  window.addEventListener("contextmenu", blockContextMenu, true);
+  document.addEventListener("contextmenu", blockContextMenu, true);
+
+  window.addEventListener("keydown", function (event) {
+    var key = String(event.key || "").toLowerCase();
+    var ctrlOrMeta = event.ctrlKey || event.metaKey;
+    var shouldBlock =
+      key === "f12" ||
+      (ctrlOrMeta && key === "u") ||
+      (ctrlOrMeta && key === "s") ||
+      (ctrlOrMeta && key === "p") ||
+      (ctrlOrMeta && event.shiftKey && ["i", "j", "c"].indexOf(key) !== -1);
+
+    if (shouldBlock) {
+      event.preventDefault();
+      event.stopPropagation();
+      if (typeof event.stopImmediatePropagation === "function") {
+        event.stopImmediatePropagation();
+      }
+      return false;
+    }
+  }, true);
+})();
+</script>
+</head>
+<body oncontextmenu="return false;">
+<div class="wrap">
+<header>
+  <h1>USER FORM</h1>
+  <p>ફોર્મની વિગતો Google Sheets માં સાચવવા માટે</p>
+</header>
+<nav>
+  <button type="button" id="showFormBtn">નવું ફોર્મ</button>
+  <button type="button" class="secondary" id="showAdminBtn">Admin / ડેટા જુઓ</button>
+</nav>
+<section class="panel" id="formPanel">
+  <div class="notice">ફોર્મ ભર્યા પછી Submit કરો. ફોટો અપલોડ માટે JPG, PNG અથવા WEBP ફાઇલ પસંદ કરો. ફોટો Google Drive માં સાચવાશે.</div>
+  <form id="userForm">
+    <div class="grid">
+      <div class="field"><label for="firstname">First Name / પ્રથમ નામ *</label><input id="firstname" name="firstname" required maxlength="100"></div>
+      <div class="field"><label for="lastname">Last Name / અટક *</label><input id="lastname" name="lastname" required maxlength="100"></div>
+      <div class="field"><label for="fathername">Father Name / પિતાનું નામ</label><input id="fathername" name="fathername" maxlength="150"></div>
+      <div class="field"><label for="contact">Contact No. / મોબાઇલ નંબર *</label><input id="contact" name="contact" type="tel" inputmode="tel" pattern="[0-9+() -]{7,20}" required maxlength="20"></div>
+      <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" maxlength="150"></div>
+      <div class="field"><label>Gender / જાતિ</label><div class="choices">
+        <label><input type="radio" name="gender" value="Male"> Male</label>
+        <label><input type="radio" name="gender" value="Female"> Female</label>
+        <label><input type="radio" name="gender" value="Other"> Other</label>
+      </div></div>
+      <div class="field"><label>Category / કેટેગરી</label><div class="choices">
+        <label><input type="radio" name="category" value="Gen"> Gen</label>
+        <label><input type="radio" name="category" value="OBC"> OBC</label>
+        <label><input type="radio" name="category" value="SC"> SC</label>
+        <label><input type="radio" name="category" value="ST"> ST</label>
+      </div></div>
+      <div class="field"><label>Hobbies / શોખ</label><div class="choices">
+        <label><input type="checkbox" name="hobbies" value="Hockey"> Hockey</label>
+        <label><input type="checkbox" name="hobbies" value="Cricket"> Cricket</label>
+        <label><input type="checkbox" name="hobbies" value="Singing"> Singing</label>
+        <label><input type="checkbox" name="hobbies" value="Book Reading"> Book Reading</label>
+      </div></div>
+      <div class="field full"><label for="photo">Photo / ફોટો (વૈકલ્પિક)</label><input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp"><div class="small">વધુમાં વધુ 2 MB. ફોટો Google Drive માં સાચવાશે.</div></div>
+      <div class="field full"><label for="address">Address / સરનામું</label><textarea id="address" name="address" rows="3" maxlength="1000"></textarea></div>
+      <div class="field"><label for="city">City / શહેર</label><input id="city" name="city" maxlength="100"></div>
+      <div class="field"><label for="state">State / રાજ્ય</label><select id="state" name="state">
+        <option value="">પસંદ કરો</option><option>Gujarat</option><option>Rajasthan</option><option>Maharashtra</option><option>Madhya Pradesh</option><option>Uttar Pradesh</option><option>Delhi</option><option>Punjab</option><option>Other</option>
+      </select></div>
+    </div>
+    <div class="actions"><button type="submit" id="submitBtn">Submit / મોકલો</button><button type="reset" class="secondary">Reset</button></div>
+  </form>
+  <div id="submitNotice" class="notice hidden" role="status"></div>
+  <iframe name="submitFrame" id="submitFrame" class="hidden" title="submission target"></iframe>
+</section>
+
+<section class="panel hidden" id="adminPanel">
+  <h2>Admin Panel</h2>
+  <p class="small">Admin PIN Apps Script કોડમાં સેટ કરેલી કિંમત સાથે મેળ ખાતો હોવો જોઈએ. આ પેનલ ખાનગી ઉપયોગ માટે છે; જાહેર વેબસાઇટ પર PIN ને મજબૂત authentication નો વિકલ્પ ન માનો.</p>
+  <div class="grid">
+    <div class="field"><label for="adminPin">Admin PIN</label><input id="adminPin" type="password" autocomplete="current-password"></div>
+    <div class="field"><label for="searchBox">શોધ (નામ, શહેર, મોબાઇલ, ઈમેલ)</label><input id="searchBox" placeholder="શોધવા માટે લખો"></div>
+  </div>
+  <div class="actions"><button type="button" id="loadBtn">ડેટા લાવો</button><button type="button" class="secondary" id="exportBtn">Excel માટે CSV ડાઉનલોડ</button></div>
+  <div id="adminNotice" class="notice hidden" role="status"></div>
+  <div class="tablewrap" id="tableWrap"></div>
+</section>
+</div>
+
+<script>
+/*
+SETUP: આ URL ને તમારી Google Apps Script Web App URL થી બદલો.
+URL નો અંત /exec હોવો જોઈએ.
+*/
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw880zf5a0cmN7C6jkKnVHFN0sB9gggLFA86yoW9d5s50rK8RulWqgFcRpdkU737TbK/exec";
+let records = [];
+let adminLoaded = false;
+
+const $ = (id) => document.getElementById(id);
+function showNotice(id, text, type="") {
+  const el=$(id); el.textContent=text; el.className="notice"+(type ? " "+type : "");
+  el.classList.remove("hidden");
+}
+function checkConfig() {
+  if (!SCRIPT_URL.startsWith("https://script.google.com/macros/s/") || SCRIPT_URL.includes("PASTE_YOUR")) {
+    showNotice("submitNotice","સેટઅપ બાકી છે: HTML કોડમાં SCRIPT_URL માં Google Apps Script Web App URL મૂકો.","error");
+    return false;
+  }
+  return true;
+}
+$("showFormBtn").onclick=()=>{$("formPanel").classList.remove("hidden");$("adminPanel").classList.add("hidden")};
+$("showAdminBtn").onclick=()=>{$("adminPanel").classList.remove("hidden");$("formPanel").classList.add("hidden")};
+
+function fileToDataUrl(file) {
+  return new Promise((resolve,reject)=>{
+    const r=new FileReader(); r.onload=()=>resolve(String(r.result)); r.onerror=reject; r.readAsDataURL(file);
+  });
+}
+$("userForm").addEventListener("submit", async (ev)=>{
+  ev.preventDefault();
+  if(!checkConfig()) return;
+  const form=$("userForm"), btn=$("submitBtn"), file=$("photo").files[0];
+  if(file && !["image/jpeg","image/png","image/webp"].includes(file.type)){showNotice("submitNotice","ફક્ત JPG, PNG અથવા WEBP ફોટો પસંદ કરો.","error");return}
+  if(file && file.size>2*1024*1024){showNotice("submitNotice","ફોટો 2 MB કરતાં નાનો હોવો જોઈએ.","error");return}
+  btn.disabled=true; btn.textContent="મોકલી રહ્યા છીએ…";
+  try {
+    const data={
+      action:"submit",
+      firstname:form.firstname.value.trim(), lastname:form.lastname.value.trim(),
+      fathername:form.fathername.value.trim(), contact:form.contact.value.trim(),
+      email:form.email.value.trim(), gender:form.querySelector('input[name="gender"]:checked')?.value||"",
+      category:form.querySelector('input[name="category"]:checked')?.value||"",
+      hobbies:[...form.querySelectorAll('input[name="hobbies"]:checked')].map(x=>x.value).join(", "),
+      address:form.address.value.trim(), city:form.city.value.trim(), state:form.state.value,
+      photoData:file?await fileToDataUrl(file):"", photoName:file?file.name:""
+    };
+    // Google Apps Script web apps have cross-origin restrictions for local HTML.
+    // Hidden form POST works without requiring browser CORS permission.
+    const postForm=document.createElement("form");
+    postForm.method="POST"; postForm.action=SCRIPT_URL; postForm.target="submitFrame"; postForm.style.display="none";
+    Object.entries(data).forEach(([k,v])=>{const i=document.createElement("input");i.type="hidden";i.name=k;i.value=v;postForm.appendChild(i)});
+    document.body.appendChild(postForm);
+    let completed=false;
+    const frame=$("submitFrame");
+    const onLoad=()=>{if(completed)return;completed=true;showNotice("submitNotice","વિનંતી મોકલાઈ છે. Google Sheet તપાસીને ખાતરી કરો કે રેકોર્ડ સાચવાયો છે. નેટવર્ક અથવા સેટિંગ્સની ભૂલ હોય તો Apps Script Executions જુઓ.","ok");btn.disabled=false;btn.textContent="Submit / મોકલો";postForm.remove();frame.removeEventListener("load",onLoad)};
+    frame.addEventListener("load",onLoad);
+    postForm.submit();
+    setTimeout(()=>{if(!completed){completed=true;showNotice("submitNotice","વિનંતી મોકલવામાં આવી. રેકોર્ડની ખાતરી Google Sheet માં કરો.","ok");btn.disabled=false;btn.textContent="Submit / મોકલો";postForm.remove();frame.removeEventListener("load",onLoad)}},3500);
+  } catch(err) {
+    showNotice("submitNotice","ડેટા તૈયાર કરવામાં સમસ્યા: "+err.message,"error");
+    btn.disabled=false;btn.textContent="Submit / મોકલો";
+  }
+});
+
+function jsonp(url) {
+  return new Promise((resolve,reject)=>{
+    const cb="jsonp_"+Date.now()+"_"+Math.random().toString(36).slice(2);
+    const script=document.createElement("script");
+    const timer=setTimeout(()=>{cleanup();reject(new Error("જવાબ મળ્યો નથી. URL, deployment અને PIN તપાસો."))},20000);
+    function cleanup(){clearTimeout(timer);delete window[cb];script.remove()}
+    window[cb]=(data)=>{cleanup();resolve(data)};
+    script.onerror=()=>{cleanup();reject(new Error("Google Apps Script સાથે જોડાણ નિષ્ફળ થયું."))};
+    script.src=url+(url.includes("?")?"&":"?")+"callback="+cb;
+    document.body.appendChild(script);
+  });
+}
+async function fetchAdmin() {
+  if(!checkConfig())return;
+  const pin=$("adminPin").value.trim();
+  if(!pin){showNotice("adminNotice","Admin PIN દાખલ કરો.","error");return}
+  showNotice("adminNotice","ડેટા લાવી રહ્યા છીએ…");
+  try {
+    const url=SCRIPT_URL+"?action=list&pin="+encodeURIComponent(pin);
+    const result=await jsonp(url);
+    if(!result.ok)throw new Error(result.error||"અનુમતિ ન મળી.");
+    records=result.records||[];adminLoaded=true;renderTable();
+    showNotice("adminNotice",records.length+" રેકોર્ડ મળ્યા.","ok");
+  } catch(e){records=[];adminLoaded=false;$("tableWrap").innerHTML="";showNotice("adminNotice",e.message,"error")}
+}
+$("loadBtn").onclick=fetchAdmin;
+$("searchBox").addEventListener("input",renderTable);
+function renderTable() {
+  if(!adminLoaded){$("tableWrap").innerHTML="";return}
+  const q=$("searchBox").value.toLowerCase().trim();
+  const filtered=records.filter(r=>Object.values(r).join(" ").toLowerCase().includes(q));
+  if(!filtered.length){$("tableWrap").innerHTML="<p>કોઈ રેકોર્ડ મળ્યો નથી.</p>";return}
+  const cols=["timestamp","firstname","lastname","fathername","contact","email","gender","category","hobbies","address","city","state","photoUrl"];
+  const headers=["Date/Time","First Name","Last Name","Father Name","Contact","Email","Gender","Category","Hobbies","Address","City","State","Photo"];
+  let out="<table><thead><tr>"+headers.map(h=>"<th>"+escapeHtml(h)+"</th>").join("")+"</tr></thead><tbody>";
+  filtered.forEach(r=>{out+="<tr>"+cols.map(c=>{let v=r[c]||"";if(c==="photoUrl"&&v)v='<a href="'+escapeAttr(v)+'" target="_blank" rel="noopener">View photo</a>';else v=escapeHtml(String(v));return "<td>"+v+"</td>"}).join("")+"</tr>"});
+  $("tableWrap").innerHTML=out+"</tbody></table>";
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function escapeAttr(s){return escapeHtml(s)}
+function csvCell(v){return '"'+String(v??"").replace(/"/g,'""')+'"'}
+$("exportBtn").onclick=()=>{
+  if(!adminLoaded){showNotice("adminNotice","પહેલાં PIN દાખલ કરીને ડેટા લાવો.","error");return}
+  const cols=["timestamp","firstname","lastname","fathername","contact","email","gender","category","hobbies","address","city","state","photoUrl"];
+  const headers=["Date/Time","First Name","Last Name","Father Name","Contact","Email","Gender","Category","Hobbies","Address","City","State","Photo URL"];
+  const q=$("searchBox").value.toLowerCase().trim();
+  const rows=records.filter(r=>Object.values(r).join(" ").toLowerCase().includes(q));
+  const csv="\uFEFF"+[headers,...rows.map(r=>cols.map(c=>r[c]||""))].map(row=>row.map(csvCell).join(",")).join("\r\n");
+  const blob=new Blob([csv],{type:"text/csv;charset=utf-8;"}), url=URL.createObjectURL(blob);
+  const a=document.createElement("a");a.href=url;a.download="userform_records.csv";a.click();URL.revokeObjectURL(url);
+};
+</script>
+</body>
+</html>

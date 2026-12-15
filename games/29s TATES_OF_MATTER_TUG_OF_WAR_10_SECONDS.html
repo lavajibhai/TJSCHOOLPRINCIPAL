@@ -1,0 +1,340 @@
+ટી.જે હાઇસ્કૂલ મહેસાણા <!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ટગ ઓફ વોર - એન. એલ. પટેલ હાઇસ્કૂલ</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            background: linear-gradient(to bottom, #FFDEE9, #B5FFFC);
+            margin: 0;
+            padding: 20px;
+            color: #333;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            border: 5px solid #fff;
+        }
+        h1 { color: #2c3e50; margin-bottom: 5px; font-size: 28px; }
+        h2 { color: #8e44ad; font-size: 20px; margin-top: 0; }
+
+        .scoreboard {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+            padding: 15px;
+            background: #fff;
+            border-radius: 15px;
+        }
+        .boys-score { color: #2980b9; font-size: 26px; font-weight: bold; }
+        .girls-score { color: #c0392b; font-size: 26px; font-weight: bold; }
+
+        .tug-lane {
+            height: 80px;
+            background: #d4a373;
+            margin: 30px 0;
+            border-radius: 40px;
+            position: relative;
+            border: 4px solid #a67c52;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+        .rope-line {
+            width: 100%;
+            height: 12px;
+            background: repeating-linear-gradient(90deg, #f1c40f, #f1c40f 15px, #d4ac0d 30px);
+        }
+        #funny-char {
+            position: absolute;
+            left: 50%;
+            font-size: 55px;
+            transition: left 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform: translateX(-50%);
+            z-index: 5;
+        }
+
+        .question-area {
+            font-size: 26px;
+            margin-bottom: 25px;
+            min-height: 80px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border-left: 8px solid #3498db;
+            color: #2c3e50;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        button {
+            padding: 18px;
+            font-size: 22px;
+            cursor: pointer;
+            border: none;
+            border-radius: 15px;
+            background: #1abc9c;
+            color: white;
+            box-shadow: 0 6px #16a085;
+            transition: 0.2s;
+        }
+        button:active { transform: translateY(4px); box-shadow: 0 2px #16a085; }
+
+        #turn-msg {
+            font-weight: bold;
+            font-size: 22px;
+            margin-bottom: 15px;
+            padding: 12px;
+            border-radius: 50px;
+        }
+
+        .winner-overlay {
+            display: none;
+            position: fixed;
+            top:0; left:0; width:100%; height:100%;
+            background: rgba(0,0,0,0.95);
+            color: white;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            animation: fadeIn 1s;
+        }
+        
+        @keyframes fadeIn { from {opacity: 0;} to {opacity: 1;} }
+
+        .creator-tag {
+            position: fixed;
+            bottom: 10px;
+            right: 15px;
+            font-size: 14px;
+            background: rgba(44, 62, 80, 0.8);
+            color: #ecf0f1;
+            padding: 5px 12px;
+            border-radius: 20px;
+            border: 1px solid #f1c40f;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>ટી.જે હાઇસ્કૂલ મહેસાણા</h1>
+    <h2>વિજ્ઞાન ક્વિઝ: પદાર્થની અવસ્થાઓ ઓળખો</h2>
+
+    <div id="turn-msg" style="background:#2980b9; color:white;">છોકરાઓનો વારો 👦</div>
+
+    <div class="scoreboard">
+        <div class="boys-score">છોકરાઓ: <span id="b-pts">0</span></div>
+        <div class="girls-score">છોકરીઓ: <span id="g-pts">0</span></div>
+    </div>
+
+    <div class="tug-lane">
+        <div class="rope-line"></div>
+        <div id="funny-char">🏃‍♂️</div>
+    </div>
+
+    <div class="question-area" id="q-text">પ્રશ્ન લોડ થઈ રહ્યો છે...</div>
+    <div style="width:100%; height:14px; background:#ddd; border-radius:10px; overflow:hidden; margin:-10px 0 20px 0; border:1px solid #bbb;">
+        <div id="timer-bar" style="width:100%; height:100%; background:#2ecc71; transition:width 1s linear;"></div>
+    </div>
+    <div id="timer-text" style="font-size:22px; font-weight:bold; color:#e67e22; margin-bottom:15px;">સમય: 10 સેકન્ડ</div>
+    <div class="options-grid" id="opt-grid"></div>
+</div>
+
+<div class="creator-tag">Creator: L S CHAUDHARI</div>
+
+<div id="win-screen" class="winner-overlay">
+    <h1 style="font-size: 80px; margin: 0;">🎊 🏆 🎊</h1>
+    <h1 id="win-msg" style="color: #f1c40f;">વિજેતા</h1>
+    <p style="font-size:32px; font-weight: bold;">ખૂબ ખૂબ અભિનંદન! 🎉</p>
+    <button onclick="location.reload()" style="background:#f1c40f; color:#000; padding:20px 60px; font-weight: bold; border-radius: 50px; cursor: pointer;">ફરીથી રમો</button>
+</div>
+
+<audio id="bg-music" loop src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3"></audio>
+<audio id="correct-sfx" src="https://actions.google.com/sounds/v1/cartoon/clapping.ogg"></audio>
+<audio id="wrong-sfx" src="https://actions.google.com/sounds/v1/cartoon/boing.ogg"></audio>
+<audio id="victory-music" src="https://actions.google.com/sounds/v1/alarms/bugle_tune.ogg"></audio>
+
+<script>
+    const allQuestions = [
+        { q: "શુદ્ધ પાણી સામાન્ય તાપમાને કઈ અવસ્થામાં હોય છે?", a: "પ્રવાહી", o: ["ઘન", "પ્રવાહી", "વાયુ", "પ્લાઝમા"] },
+        { q: "લોખંડનો સળિયો પદાર્થની કઈ અવસ્થા દર્શાવે છે?", a: "ઘન", o: ["વાયુ", "પ્રવાહી", "ઘન", "ધુમાડો"] },
+        { q: "અગરબત્તી સળગાવતા નીકળતો ધુમાડો કઈ અવસ્થા છે?", a: "વાયુ", o: ["ઘન", "પ્રવાહી", "વાયુ", "બરફ"] },
+        { q: "બરફ એ પદાર્થની કઈ અવસ્થાનું ઉદાહરણ છે?", a: "ઘન", o: ["પ્રવાહી", "ઘન", "વાયુ", "વરાળ"] },
+        { q: "LPG સિલિન્ડરમાંથી બહાર આવે ત્યારે કઈ અવસ્થામાં હોય છે?", a: "વાયુ", o: ["ઘન", "પ્રવાહી", "વાયુ", "બરફ"] },
+        { q: "કેરોસીન એ પદાર્થની કઈ અવસ્થા છે?", a: "પ્રવાહી", o: ["ઘન", "વાયુ", "પ્રવાહી", "વરાળ"] },
+        { q: "લાકડાનું ટેબલ કઈ અવસ્થા ધરાવે છે?", a: "ઘન", o: ["વાયુ", "પ્રવાહી", "ઘન", "વરાળ"] },
+        { q: "દૂધ એ પદાર્થની કઈ અવસ્થાનું ઉદાહરણ છે?", a: "પ્રવાહી", o: ["ઘન", "પ્રવાહી", "વાયુ", "ધુમાડો"] },
+        { q: "હવામાં રહેલો નાઈટ્રોજન વાયુ કઈ અવસ્થા છે?", a: "વાયુ", o: ["ઘન", "પ્રવાહી", "વાયુ", "લોખંડ"] },
+        { q: "પથ્થર કઈ અવસ્થામાં જોવા મળે છે?", a: "ઘન", o: ["ઘન", "પ્રવાહી", "વાયુ", "વરાળ"] },
+        { q: "વાહનોમાં વપરાતું ડીઝલ કઈ અવસ્થા છે?", a: "પ્રવાહી", o: ["વાયુ", "ઘન", "પ્રવાહી", "પ્લાસ્ટિક"] },
+        { q: "ફુગ્ગામાં ભરેલી હવા કઈ અવસ્થા છે?", a: "વાયુ", o: ["પ્રવાહી", "ઘન", "વાયુ", "તેલ"] },
+        { q: "કાચનો ટુકડો કઈ અવસ્થામાં ગણાય?", a: "ઘન", o: ["પ્રવાહી", "ઘન", "વાયુ", "વરાળ"] },
+        { q: "નદી કે તળાવનું પાણી કઈ અવસ્થા છે?", a: "પ્રવાહી", o: ["વાયુ", "ઘન", "પ્રવાહી", "બરફ"] },
+        { q: "વરસાદનું ટીપું પદાર્થનું કયું સ્વરૂપ છે?", a: "પ્રવાહી", o: ["ઘન", "વાયુ", "પ્રવાહી", "ધુમ્મસ"] },
+        { q: "કોલસો પદાર્થની કઈ અવસ્થામાં હોય છે?", a: "ઘન", o: ["ઘન", "પ્રવાહી", "વાયુ", "વરાળ"] },
+        { q: "ધુમ્મસ એ હવામાં લટકેલા પાણીના બિંદુઓ છે, તે કઈ અવસ્થા જેવું વર્તે છે?", a: "વાયુ", o: ["ઘન", "પ્રવાહી", "વાયુ", "પ્લાઝમા"] },
+        { q: "ખાંડના નાના સ્ફટિક (દાણા) કઈ અવસ્થા છે?", a: "ઘન", o: ["પ્રવાહી", "વાયુ", "ઘન", "રસ"] },
+        { q: "શિયાળામાં જામી ગયેલું ઘી કઈ અવસ્થામાં હોય?", a: "ઘન", o: ["વાયુ", "ઘન", "પ્રવાહી", "ધુમાડો"] },
+        { q: "સૂર્ય અને તારાઓમાં કઈ અવસ્થા હોય છે?", a: "પ્લાઝમા", o: ["ઘન", "પ્રવાહી", "વાયુ", "પ્લાઝમા"] },
+        { q: "પેટ્રોલ એ પદાર્થની કઈ અવસ્થા છે?", a: "પ્રવાહી", o: ["ઘન", "વાયુ", "પ્રવાહી", "વરાળ"] },
+        { q: "ચોકનો ટુકડો પદાર્થની કઈ અવસ્થા ગણાય?", a: "ઘન", o: ["ઘન", "પ્રવાહી", "વાયુ", "વરાળ"] }
+    ];
+
+    let unusedQuestions = [...allQuestions];
+    let scores = { boys: 0, girls: 0 };
+    let turn = 'boys';
+    let musicStarted = false;
+    let questionTimer = null;
+    let answerLocked = false;
+    const TIME_PER_QUESTION = 10; // દરેક પ્રશ્ન માટે 10 સેકન્ડ
+
+    function startMusic() {
+        if (!musicStarted) {
+            const music = document.getElementById('bg-music');
+            music.volume = 0.15;
+            music.play();
+            musicStarted = true;
+        }
+    }
+
+    function nextQuestion() {
+        clearInterval(questionTimer);
+        answerLocked = false;
+
+        if (unusedQuestions.length === 0) unusedQuestions = [...allQuestions];
+        const index = Math.floor(Math.random() * unusedQuestions.length);
+        const qData = unusedQuestions.splice(index, 1)[0];
+
+        document.getElementById('q-text').innerText = qData.q;
+        const grid = document.getElementById('opt-grid');
+        grid.innerHTML = '';
+
+        qData.o.sort(() => Math.random() - 0.5);
+
+        qData.o.forEach(opt => {
+            const btn = document.createElement('button');
+            btn.innerText = opt;
+            btn.onclick = () => { startMusic(); handleAnswer(opt, qData.a); };
+            grid.appendChild(btn);
+        });
+
+        startQuestionTimer();
+    }
+
+    function startQuestionTimer() {
+        let timeLeft = TIME_PER_QUESTION;
+        const bar = document.getElementById('timer-bar');
+        const text = document.getElementById('timer-text');
+
+        bar.style.width = '100%';
+        bar.style.background = '#2ecc71';
+        text.innerText = `સમય: ${timeLeft} સેકન્ડ`;
+
+        clearInterval(questionTimer);
+        questionTimer = setInterval(() => {
+            timeLeft--;
+            bar.style.width = (timeLeft / TIME_PER_QUESTION * 100) + '%';
+            text.innerText = `સમય: ${timeLeft} સેકન્ડ`;
+
+            if (timeLeft <= 3) {
+                bar.style.background = '#e74c3c';
+            } else if (timeLeft <= 5) {
+                bar.style.background = '#f39c12';
+            }
+
+            if (timeLeft <= 0) {
+                clearInterval(questionTimer);
+                handleAnswer(null, null, true);
+            }
+        }, 1000);
+    }
+
+    function handleAnswer(selected, correct, timedOut = false) {
+        if (answerLocked) return;
+        answerLocked = true;
+        clearInterval(questionTimer);
+
+        // સમય પૂરો થયો હોય તો 0 પોઇન્ટ અને બીજી ટીમનો વારો
+        if (timedOut) {
+            document.getElementById('wrong-sfx').play();
+            document.getElementById('timer-text').innerText =
+                `સમય પૂરો! ${turn === 'boys' ? 'છોકરાઓ' : 'છોકરીઓ'}ને 0 પોઇન્ટ.`;
+        } else if (selected === correct) {
+            scores[turn] += 10;
+            document.getElementById('correct-sfx').play();
+            updateUI();
+        } else {
+            document.getElementById('wrong-sfx').play();
+            alert("ખોટો જવાબ! " + (turn==='boys'?'છોકરાઓને':'છોકરીઓને') + " 0 પોઇન્ટ.");
+        }
+
+        // બધા વિકલ્પો નિષ્ક્રિય
+        document.querySelectorAll('#opt-grid button').forEach(b => b.disabled = true);
+
+        if (scores.boys >= 100 || scores.girls >= 100) {
+            gameOver();
+        } else {
+            // સાચો/ખોટો જવાબ કે સમય પૂરો — હવે બીજી ટીમનો વારો
+            turn = (turn === 'boys') ? 'girls' : 'boys';
+            updateTurnUI();
+            setTimeout(nextQuestion, 500);
+        }
+    }
+
+    function updateUI() {
+        document.getElementById('b-pts').innerText = scores.boys;
+        document.getElementById('g-pts').innerText = scores.girls;
+        const diff = scores.boys - scores.girls;
+        let pos = 50 + (diff / 2.5); 
+        if (pos < 10) pos = 10;
+        if (pos > 90) pos = 90;
+        const char = document.getElementById('funny-char');
+        char.style.left = pos + "%";
+        char.innerText = turn === 'boys' ? "🏃‍♂️" : "🏃‍♀️";
+    }
+
+    function updateTurnUI() {
+        const msg = document.getElementById('turn-msg');
+        if (turn === 'boys') {
+            msg.innerText = "છોકરાઓનો વારો 👦";
+            msg.style.background = "#2980b9";
+        } else {
+            msg.innerText = "છોકરીઓનો વારો 👧";
+            msg.style.background = "#c0392b";
+        }
+    }
+
+    function gameOver() {
+        clearInterval(questionTimer);
+        const winDiv = document.getElementById('win-screen');
+        const winMsg = document.getElementById('win-msg');
+        const winnerName = scores.boys >= 100 ? "છોકરાઓ (Boys Team)" : "છોકરીઓ (Girls Team)";
+        
+        // બેકગ્રાઉન્ડ મ્યુઝિક બંધ કરો અને વિજય મ્યુઝિક શરૂ કરો
+        document.getElementById('bg-music').pause();
+        const vMusic = document.getElementById('victory-music');
+        vMusic.volume = 0.5;
+        vMusic.play();
+
+        winMsg.innerHTML = `અભિનંદન! 🎉<br>વિજેતા ટીમ: ${winnerName}`;
+        winDiv.style.display = 'flex';
+    }
+
+    nextQuestion();
+</script>
+
+</body>
+</html>

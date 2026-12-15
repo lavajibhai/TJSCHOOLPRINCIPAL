@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ટી.જે. હાઇસ્કૂલ, મહેસાણા - ક્વીઝ</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;min-height:100%;font-family:"Noto Sans Gujarati","Shruti","Gujarati MT",Arial,sans-serif;background:#111}
+body{display:flex;justify-content:center;align-items:flex-start;padding:8px}
+.quiz-page{width:min(700px,100%);min-height:720px;position:relative;overflow:hidden;border:3px solid #111;background:
+ radial-gradient(circle at 15% 20%,rgba(255,150,0,.48),transparent 28%),
+ radial-gradient(circle at 88% 28%,rgba(255,255,255,.72),transparent 30%),
+ radial-gradient(circle at 88% 85%,rgba(0,190,70,.55),transparent 35%),
+ linear-gradient(135deg,#ffd27a 0%,#fff8e9 48%,#d9f2df 100%);box-shadow:0 0 0 2px #eee}
+.quiz-page:after{content:"महાત્મા ગાંધી";position:absolute;inset:150px 0 auto 0;text-align:center;font-size:90px;font-weight:800;color:rgba(80,80,80,.045);transform:rotate(-8deg);pointer-events:none}
+.header{position:relative;z-index:2;text-align:center;background:rgba(255,255,255,.86);border-bottom:2px solid #222;padding:8px 10px 7px}
+.school{font-size:23px;font-weight:800;line-height:1.25}.quiz-title{font-size:20px;font-weight:800;line-height:1.25}.subject{font-size:18px;font-weight:700}.subject span{font-weight:500}
+.topline{height:3px;background:#111}
+.progress{height:32px;background:#eee;border:2px solid #111;border-top:0;position:relative}.progress-fill{height:100%;width:10%;background:#ff9800}.progress-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;color:#111}
+.nav{margin:10px 14px 5px;padding:9px 7px;border:3px dotted #111;background:rgba(255,255,255,.82);display:flex;gap:10px;justify-content:center;flex-wrap:nowrap;position:relative;z-index:2}
+.nav button{width:42px;height:42px;border-radius:50%;border:2px solid #222;background:#fafafa;font-size:17px;cursor:pointer;box-shadow:0 2px 3px rgba(0,0,0,.18)}
+.nav button.active{box-shadow:0 0 0 2px #555 inset,0 2px 4px rgba(0,0,0,.3);background:#fff}
+.nav button.answered{background:#e9f6eb}
+.timer{text-align:center;font-size:16px;border-bottom:1px solid rgba(0,0,0,.22);padding:4px 0 7px;position:relative;z-index:2}
+.quiz{padding:18px 34px 25px;position:relative;z-index:2}
+.counter{text-align:right;font-size:16px;margin-bottom:24px}.question{font-size:20px;font-weight:600;line-height:1.55;margin:0 0 22px}
+.option{display:flex;align-items:center;width:100%;min-height:50px;border:2px solid #9a6cc8;border-radius:2px;background:rgba(255,255,255,.32);margin:10px 0;cursor:pointer;padding:7px 12px;font-size:18px;transition:.15s}
+.option:hover{background:rgba(255,255,255,.7)}.option input{width:20px;height:20px;margin:0 12px 0 0;accent-color:#555}.option.selected{background:rgba(255,255,255,.78);box-shadow:0 0 0 1px #555 inset}
+.actions{display:flex;justify-content:center;gap:12px;margin-top:26px}.actions button{min-width:105px;padding:10px 24px;border:1px solid #333;border-radius:3px;background:#bbb;color:#000;font-size:18px;font-weight:700;cursor:pointer}.actions button:hover{background:#ccc}.actions button:disabled{opacity:.5;cursor:not-allowed}
+.start-screen{text-align:center;padding:38px 20px 28px}
+.start-screen h2{margin:0 0 8px;font-size:25px}
+.start-screen p{margin:0 0 20px;font-size:17px}
+.name-input{width:min(430px,100%);padding:12px 14px;border:2px solid #777;border-radius:4px;font-size:18px;text-align:center;background:#fff}
+.start-btn{margin-top:16px;padding:11px 30px;border:1px solid #333;border-radius:4px;background:#bbb;font-size:18px;font-weight:700;cursor:pointer}
+.start-btn:hover{background:#ccc}
+.result{text-align:center;padding:35px 20px;font-size:21px}.score{font-size:34px;font-weight:800;margin:15px}.restart{margin-top:15px}
+@media(max-width:600px){body{padding:0}.quiz-page{width:100%;min-height:100vh;border-width:2px}.school{font-size:19px}.quiz-title{font-size:17px}.subject{font-size:16px}.nav{gap:5px;margin-left:6px;margin-right:6px}.nav button{width:31px;height:31px;font-size:13px}.quiz{padding:15px 16px 22px}.question{font-size:18px}.option{font-size:16px}.quiz-page:after{font-size:55px}}
+
+.import-menu{position:relative;display:flex;justify-content:center;margin:8px auto 0;z-index:20}
+.import-btn{border:0;border-radius:8px;padding:8px 15px;background:#ffffff;color:#1f2937;font-weight:800;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.import-panel{display:none;width:min(720px,94vw);background:#fff;border:1px solid #d1d5db;border-radius:12px;padding:16px;margin:8px auto 0;box-shadow:0 8px 28px rgba(0,0,0,.18);text-align:left}
+.import-panel.open{display:block}
+.import-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.import-row label{font-weight:700}
+.import-panel input[type="text"]{flex:1;min-width:220px;padding:9px;border:1px solid #bbb;border-radius:7px}
+.import-panel input[type="file"]{max-width:100%}
+.import-action{border:0;border-radius:7px;padding:9px 14px;font-weight:800;cursor:pointer;background:#2563eb;color:#fff}
+.import-help{font-size:13px;color:#555;line-height:1.5;margin-top:8px}
+.import-status{font-weight:700;margin-top:8px}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+<div class="quiz-page">
+  <div class="header">
+    <div class="school">ટી.જે. હાઇસ્કૂલ, મહેસાણા</div>
+    <div class="quiz-title">ક્વીઝ</div>
+    <!-- વિષયનું નામ અહીં બદલો -->
+    <div class="subject">વિષયનું નામ : <span id="subjectName">મહાત્મા ગાંધીજી</span></div>
+  </div>
+  <div class="import-menu">
+    <button class="import-btn" id="importMenuBtn" type="button">⚙ Import / Quiz બદલવો</button>
+  </div>
+  <div class="import-panel" id="importPanel">
+    <div class="import-row">
+      <label for="quizTitleInput">Quiz નું નામ:</label>
+      <input id="quizTitleInput" type="text" value="મહાત્મા ગાંધીજી" placeholder="Quiz નું નામ લખો">
+      <button class="import-action" id="applyTitleBtn" type="button">નામ બદલો</button>
+    </div>
+    <div class="import-row">
+      <label for="excelFile">Excel Import:</label>
+      <input id="excelFile" type="file" accept=".xlsx,.xls,.csv">
+      <button class="import-action" id="importExcelBtn" type="button">Import કરો</button>
+    </div>
+    <div class="import-help">
+      Excelમાં કૉલમ આ પ્રમાણે રાખો: <b>Quiz Name, Question, Option A, Option B, Option C, Option D, Answer, Time</b>.<br>
+      Answerમાં <b>A/B/C/D</b> લખો. Time સેકન્ડમાં લખો. Sample Excel ફાઇલ સાથે આપવામાં આવી છે.
+    </div>
+    <div class="import-status" id="importStatus"></div>
+  </div>
+  <div class="topline"></div>
+  <div class="progress"><div class="progress-fill" id="progressFill"></div><div class="progress-label" id="progressLabel">1/10</div></div>
+  <div class="nav" id="nav"></div>
+  <div class="timer" id="timer">05:00</div>
+  <main class="quiz" id="quiz"></main>
+</div>
+<script>
+/*
+  GOOGLE SHEET RESULT SETTINGS
+  1) Deploy the Apps Script as a Web App.
+  2) Copy its /exec URL below.
+  3) Paste that URL between the quotes.
+*/
+const GOOGLE_SHEET_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzSTvjecC1Cbjj5HqcOw4fW6442Oz0zEx4b6qaARGffEyYg6VSCc4EjJy17nhzhdKZPXg/exec";
+
+let questions = [
+ {q:'બ્રિટનના કયા મહાન રાજદ્વારીએ મહાત્મા ગાંધીને અર્ધનગ્ન ફકીર કહ્યા?',o:['રાણી એલિઝાબેથ','રાણી વિક્ટોરિયા','વિન્સ્ટન ચર્ચિલ','કિંગ જયોર્જ ચોથો'],a:2},
+ {q:'મહાત્મા ગાંધીજીનું સમાધિસ્થળ કઈ નદીના કિનારે આવેલું છે ?',o:['ગંગા','ગોદાવરી','નર્મદા','યમુના'],a:3},
+ {q:'ગાંધીજીના રાજકીય ગુરુ કોણ હતા ?',o:['લોકમાન્ય ટિળક','મહાદેવભાઇ દેસાઇ','ગોપાલકૃષ્ણ ગોખલે','લાલા લજપતરાય'],a:2},
+ {q:'ગાંધીજીએ દક્ષિણ આફ્રિકામાં સ્થાપેલ આશ્રમનું નામ જણાવો .',o:['ડરબન ફાર્મ','પ્રિટોરિયા ફાર્મ','આપેલ પૈકી એક પણ નહી','ટોલસ્ટોય ફાર્મ'],a:3},
+ {q:'ગાંધેજીએ કઇ ગોળમેજી પરિષદમાં હાજરી આપી હતી?',o:['દ્વિતિય','તૃતિય','આપેલ બધીજ','પ્રથમ'],a:0},
+ {q:'ગાંધીજીએ કયા સ્વાતંત્ર્ય સેનાની મહિલાને શસ્ત્ર રાખવાની છૂટ આપી હતી ?',o:['સરોજિની નાયડુ','પૂર્ણિમાબેન પકવાસા','મેડમ ભિખાજી કામા','અરુણા આસફ અલી'],a:1},
+ {q:'ગાંધીજી પાસે ફર્સ્ટ ક્લાસની રેલવેની ટિકિટ હોવા  છતાં બિનગોરા હોવાના કારણે ક્યા રેલવે સ્ટેશન ઉપર તેમને ઉતારી મૂકવામાં આવેલા ?',o:['ડરબન','જોહનિસ્બર્ગ','પ્રિટોરિયા','પીટર મારિત્ઝબર્ગ'],a:3},
+ {q:'ગાંધીજીનો જન્મ ક્યારે થયો હતો ?',o:['30 જાન્યુઆરી, 1879','2 ઓકટોબર, 1879','30 જાન્યુઆરી, 1889','2 ઓકટોબર, 1869'],a:3},
+ {q:'મહાત્મા ગાંધીજીનું સમાધિસ્થળ કયા નામે ઓળખાય છે ?',o:['અભયઘાટ','શકિતઘાટ','રાજઘાટ','વિરભૂમિ'],a:2},
+ {q:'ગાંધીજી કોને પોતાનો પાંચમો પુત્ર ગણતા હતા ?',o:['મોહનલાલ પંડ્યા','મોતીભાઈ અમીન','નાનજી કાલિદાસ મહેતા','જમનાલાલ બજાજ'],a:3}
+];
+let current=0, answers=Array(questions.length).fill(null), time=300, finished=false;
+let participantName="";
+let defaultTimePerQuestion = 30;
+
+const importMenuBtn = document.getElementById('importMenuBtn');
+const importPanel = document.getElementById('importPanel');
+const quizTitleInput = document.getElementById('quizTitleInput');
+const applyTitleBtn = document.getElementById('applyTitleBtn');
+const excelFile = document.getElementById('excelFile');
+const importExcelBtn = document.getElementById('importExcelBtn');
+const importStatus = document.getElementById('importStatus');
+
+importMenuBtn.onclick = () => importPanel.classList.toggle('open');
+
+function setQuizTitle(name){
+  const title = String(name || '').trim();
+  if(!title) return;
+  document.getElementById('subjectName').textContent = title;
+  quizTitleInput.value = title;
+  document.title = title + " - ક્વીઝ";
+}
+
+applyTitleBtn.onclick = () => {
+  setQuizTitle(quizTitleInput.value);
+  importStatus.textContent = "✓ Quiz નું નામ બદલાઈ ગયું.";
+};
+
+function answerIndex(v){
+  const s = String(v ?? '').trim().toUpperCase();
+  if(s === 'A' || s === '1') return 0;
+  if(s === 'B' || s === '2') return 1;
+  if(s === 'C' || s === '3') return 2;
+  if(s === 'D' || s === '4') return 3;
+  return Number.isFinite(Number(v)) ? Number(v) : -1;
+}
+
+function cleanCell(v){ return String(v ?? '').trim(); }
+
+function importQuestionsFromRows(rows){
+  const imported = [];
+  for(let i=0;i<rows.length;i++){
+    const r = rows[i];
+    const q = cleanCell(r["Question"]);
+    if(!q) continue;
+    const opts = [
+      cleanCell(r["Option A"]),
+      cleanCell(r["Option B"]),
+      cleanCell(r["Option C"]),
+      cleanCell(r["Option D"])
+    ];
+    if(opts.some(x => !x)) continue;
+
+    const a = answerIndex(r["Answer"]);
+    if(a < 0 || a > 3) continue;
+
+    imported.push({
+      q:q,
+      o:opts,
+      a:a,
+      time:Math.max(5, Number(r["Time"] || defaultTimePerQuestion) || defaultTimePerQuestion)
+    });
+  }
+  return imported;
+}
+
+importExcelBtn.onclick = () => {
+  const file = excelFile.files[0];
+  if(!file){
+    importStatus.textContent = "⚠️ પહેલા Excel/CSV ફાઇલ પસંદ કરો.";
+    return;
+  }
+
+  const reader = new FileReader();
+  reader.onload = function(e){
+    try{
+      const data = new Uint8Array(e.target.result);
+      const wb = XLSX.read(data, {type:'array'});
+      const ws = wb.Sheets[wb.SheetNames[0]];
+      const rows = XLSX.utils.sheet_to_json(ws, {defval:""});
+      const imported = importQuestionsFromRows(rows);
+
+      if(!imported.length){
+        importStatus.textContent = "❌ યોગ્ય પ્રશ્નો મળ્યા નથી. Sample Excelનું column format તપાસો.";
+        return;
+      }
+
+      questions = imported;
+      answers = Array(questions.length).fill(null);
+      current = 0;
+      finished = false;
+
+      const firstTitle = cleanCell(rows[0]["Quiz Name"]);
+      if(firstTitle) setQuizTitle(firstTitle);
+
+      buildNav();
+      showStartScreen();
+      importPanel.classList.remove('open');
+
+      importStatus.textContent = `✓ ${questions.length} પ્રશ્નો Import થયા.`;
+    }catch(err){
+      importStatus.textContent = "❌ Excel Importમાં ભૂલ: " + err.message;
+    }
+  };
+  reader.readAsArrayBuffer(file);
+};
+const quiz=document.getElementById('quiz'),nav=document.getElementById('nav');
+function buildNav(){nav.innerHTML='';questions.forEach((_,i)=>{const b=document.createElement('button');b.textContent=i+1;b.onclick=()=>show(i);nav.appendChild(b)});updateNav()}
+function updateNav(){[...nav.children].forEach((b,i)=>{b.classList.toggle('active',i===current);b.classList.toggle('answered',answers[i]!==null)})}
+function show(i){if(finished)return;current=i;const x=questions[i];quiz.innerHTML=`<div class="counter">${i+1} / ${questions.length}</div><div class="question">${x.q}</div><div style="font-size:13px;color:#666;margin:6px 0 12px">સમય: ${x.time || defaultTimePerQuestion} સેકન્ડ</div><div id="options">${x.o.map((v,j)=>`<label class="option ${answers[i]===j?'selected':''}"><input type="radio" name="answer" value="${j}" ${answers[i]===j?'checked':''}>${String.fromCharCode(65+j)}) ${v}</label>`).join('')}</div><div class="actions"><button id="prev" ${i===0?'disabled':''}>Prev</button><button id="next">${i===questions.length-1?'Finish':'Next'}</button></div>`;
+quiz.querySelectorAll('input').forEach(inp=>inp.addEventListener('change',e=>{answers[i]=Number(e.target.value);show(i)}));
+quiz.querySelector('#prev').onclick=()=>show(current-1);quiz.querySelector('#next').onclick=()=>{if(answers[current]===null){alert('કૃપા કરીને જવાબ પસંદ કરો.');return} if(current<questions.length-1)show(current+1);else finish()};
+updateNav();document.getElementById('progressFill').style.width=((i+1)/questions.length*100)+'%';document.getElementById('progressLabel').textContent=(i+1)+'/'+questions.length}
+function finish(){
+  if(finished)return;
+  finished=true;
+  clearInterval(clock); clearInterval(window.quizClock);
+
+  let score=answers.reduce((n,v,i)=>n+(v===questions[i].a?1:0),0);
+  let percentage=Math.round(score/questions.length*100);
+
+  quiz.innerHTML=`<div class="result">
+    <h2>ક્વીઝ પૂર્ણ!</h2>
+    <div style="font-size:20px;font-weight:700">${escapeHtml(participantName)}</div>
+    <div class="score">${score} / ${questions.length}</div>
+    <div>સાચા જવાબ: ${score} | ટકાવારી: ${percentage}%</div>
+    <div id="saveStatus" style="margin-top:14px;font-size:16px">પરિણામ સાચવાઈ રહ્યું છે...</div>
+    <div class="actions restart"><button onclick="location.reload()">ફરીથી શરૂ કરો</button></div>
+  </div>`;
+
+  saveResult(participantName, score, questions.length, percentage);
+}
+
+function escapeHtml(str){
+  return String(str).replace(/[&<>"']/g, function(m){
+    return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'})[m];
+  });
+}
+
+function saveResult(name, score, total, percentage){
+  const status=document.getElementById('saveStatus');
+
+  if(!GOOGLE_SHEET_WEB_APP_URL || GOOGLE_SHEET_WEB_APP_URL.includes("PASTE_YOUR_")){
+    status.textContent="ક્વીઝ પૂર્ણ થઈ. Google Sheetમાં સાચવવા માટે Web App URL ઉમેરવો જરૂરી છે.";
+    return;
+  }
+
+  const data={
+    name:name,
+    score:score,
+    total:total,
+    percentage:percentage,
+    quiz:document.getElementById("subjectName").textContent + " ક્વીઝ"
+  };
+
+  fetch(GOOGLE_SHEET_WEB_APP_URL,{
+    method:"POST",
+    mode:"no-cors",
+    headers:{"Content-Type":"text/plain;charset=utf-8"},
+    body:JSON.stringify(data)
+  }).then(()=>{
+    status.textContent="✓ તમારું પરિણામ Google Sheetમાં સાચવવામાં આવ્યું છે.";
+  }).catch(()=>{
+    status.textContent="પરિણામ મોકલવામાં સમસ્યા આવી. કૃપા કરીને ફરી પ્રયાસ કરો.";
+  });
+}
+function tick(){
+  if(!participantName || finished)return;
+  time--;
+  if(time<0){finish();return}
+  document.getElementById('timer').textContent=formatTime(time);
+}
+const clock=setInterval(tick,1000);
+buildNav();
+showStartScreen();
+
+function showStartScreen(){
+  clearInterval(clock); clearInterval(window.quizClock);
+  quiz.innerHTML=`<div class="start-screen">
+    <h2>ક્વિઝ શરૂ કરવા માટે નામ લખો</h2>
+    <p>તમારું નામ પરિણામ સાથે Google Sheetમાં સાચવવામાં આવશે.</p>
+    <input class="name-input" id="participantName" type="text" maxlength="80" placeholder="તમારું પૂરું નામ લખો" autocomplete="name">
+    <br>
+    <button class="start-btn" id="startQuizBtn">ક્વિઝ શરૂ કરો</button>
+  </div>`;
+  document.getElementById('progressFill').style.width='0%';
+  document.getElementById('progressLabel').textContent='0/'+questions.length;
+  document.getElementById('timer').textContent=formatTime(totalQuizSeconds());
+
+  document.getElementById('startQuizBtn').onclick=startQuiz;
+  document.getElementById('participantName').addEventListener('keydown',e=>{
+    if(e.key==='Enter')startQuiz();
+  });
+}
+
+function totalQuizSeconds(){
+  return questions.reduce((sum,x)=>sum + Math.max(5, Number(x.time || defaultTimePerQuestion) || defaultTimePerQuestion), 0);
+}
+function formatTime(sec){
+  sec=Math.max(0,Math.floor(sec));
+  return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');
+}
+function startQuiz(){
+  const input=document.getElementById('participantName');
+  const name=input.value.trim();
+  if(!name){
+    alert('કૃપા કરીને તમારું નામ લખો.');
+    input.focus();
+    return;
+  }
+  participantName=name;
+  current=0;
+  answers=Array(questions.length).fill(null);
+  time=300;
+  finished=false;
+  document.getElementById('timer').textContent=formatTime(totalQuizSeconds());
+  show(0);
+  // Restart countdown after the participant starts.
+  window.quizClockStarted=true;
+  if(!window.quizClock){
+    window.quizClock=setInterval(()=>{
+      if(finished)return;
+      tick();
+    },1000);
+  }
+}
+</script>
+</body>
+</html>

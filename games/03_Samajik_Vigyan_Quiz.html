@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="gu" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ધોરણ 10 - સામાજિક વિજ્ઞાન ટી.જે હાઇસ્કૂલ મહેસાણા </title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%;font-family:"Noto Sans Gujarati","Shruti","Nirmala UI",Arial,sans-serif;background:#f4f6fa;color:#fff}
+  body{display:flex;justify-content:center;align-items:center;padding:18px}
+  .game{width:min(760px,100%);background:#fff;border-radius:22px;padding:18px;box-shadow:0 8px 30px rgba(0,0,0,.12)}
+  .title{text-align:center;color:#2f67a2;font-size:28px;font-weight:800;margin:2px 0 5px}
+  .counter{text-align:center;color:#737b87;font-size:16px;font-weight:700;margin-bottom:16px}
+  .card-wrap{perspective:1200px}
+  .card{position:relative;width:100%;min-height:330px;cursor:pointer;transform-style:preserve-3d;transition:transform .55s ease;border-radius:22px;outline:none}
+  .card.flipped{transform:rotateY(180deg)}
+  .side{position:absolute;inset:0;min-height:330px;border-radius:22px;display:flex;align-items:center;justify-content:center;text-align:center;padding:42px 28px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 8px 18px rgba(31,66,117,.16)}
+  .front{background:linear-gradient(135deg,#254b86,#315f9f)}
+  .back{background:linear-gradient(135deg,#0b8d67,#27aa83);transform:rotateY(180deg)}
+  .label{position:absolute;top:16px;left:20px;background:rgba(0,0,0,.18);border-radius:18px;padding:8px 14px;font-size:14px;font-weight:800}
+  .text{font-size:27px;line-height:1.7;font-weight:800;text-shadow:0 1px 1px rgba(0,0,0,.12)}
+  .hint{position:absolute;bottom:16px;font-size:13px;opacity:.9;font-weight:600}
+  .controls{display:flex;justify-content:center;margin-top:18px}
+  button{border:0;border-radius:12px;background:#3388c9;color:#fff;font:inherit;font-size:18px;font-weight:800;padding:14px 34px;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.12);transition:.2s}
+  button:hover{transform:translateY(-1px);background:#277bb9}
+  button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+  .finish{display:none;text-align:center;color:#333;padding:45px 20px}
+  .finish h2{color:#2f67a2;font-size:30px;margin:0 0 12px}
+  .finish p{font-size:19px;color:#666}
+  .finish button{margin-top:10px}
+  @media(max-width:600px){body{padding:10px}.game{padding:12px;border-radius:17px}.title{font-size:22px}.counter{font-size:14px}.side,.card{min-height:390px}.side{padding:38px 20px}.text{font-size:21px;line-height:1.75}button{width:100%;font-size:17px}}
+</style>
+</head>
+<body>
+<main class="game">
+  <div id="gameArea">
+    <div class="title">ધોરણ 10 - સામાજિક વિજ્ઞાન</div>
+    <div id="counter" class="counter">પ્રશ્ન: 1 / 60</div>
+    <div class="card-wrap">
+      <div id="card" class="card" role="button" tabindex="0" aria-label="ઉત્તર જોવા માટે ક્લિક કરો">
+        <section class="side front">
+          <div class="label">પ્રશ્ન</div>
+          <div id="question" class="text"></div>
+          <div class="hint">ઉત્તર જોવા માટે સ્ક્રીન પર ક્લિક કરો</div>
+        </section>
+        <section class="side back">
+          <div class="label">ઉત્તર</div>
+          <div id="answer" class="text"></div>
+          <div class="hint">આગળના પ્રશ્ન માટે નીચેનું બટન દબાવો</div>
+        </section>
+      </div>
+    </div>
+    <div class="controls"><button id="next">આગળ →</button></div>
+  </div>
+  <div id="finish" class="finish">
+    <h2>🎉 પ્રશ્નોત્તરી પૂર્ણ!</h2>
+    <p>બધા પ્રશ્નો પૂર્ણ થયા.</p>
+    <button id="restart">ફરીથી શરૂ કરો</button>
+  </div>
+</main>
+<script>
+const qaData = [{"q": "કોના દ્વારા અનેક ભૂમિદ્રશ્યોનું સર્જન જોવા મળે છે?", "a": "ભૂમિ-આકારો દ્વારા"}, {"q": "આપણે નદીને શાનું બહુમાન આપ્યું છે?", "a": "લોકમાતાનું"}, {"q": "કઈ પ્રજા 'કિરાત' તરીકે ઓળખાતી હતી?", "a": "મોંગોલૉઇડ"}, {"q": "અમદાવાદમાં કઈ જાણીતી મસ્જિદ આવેલી છે?", "a": "જામા મસ્જિદ"}, {"q": "શામળાજીનું મંદિર ગુજરાતના કયા જિલ્લામાં આવેલું છે?", "a": "અરવલ્લી"}, {"q": "ભારતમાં જરીકામના હુન્નર માટે કયું શહેર જાણીતું છે?", "a": "સુરત"}, {"q": "નૃત્યકલાના આદિદેવ કોણ મનાય છે?", "a": "ભગવાન શિવ-નટરાજ"}, {"q": "ગુજરાતની નાટ્યકલામાં કોનું નામ મોખરાનું છે?", "a": "જયશંકર 'સુંદરી'નું"}, {"q": "કશ્મીરનું કયું ભરત જાણીતું છે?", "a": "કશ્મીરી"}, {"q": "સંગીતનાં અંગો સમજવા માટે કયો ગ્રંથ બેજોડ ગણાય છે?", "a": "સંગીત રત્નાકર"}, {"q": "સંસ્કૃત ભાષામાં સ્થાપત્ય માટે બીજો કયો શબ્દ વપરાય છે?", "a": "વાસ્તુ"}, {"q": "મોહેં-જો-દડોનો શો અર્થ થાય છે?", "a": "મરેલાંનો ટેકરો"}, {"q": "ધોળાવીરાની કઈ વ્યવસ્થા અદ્ભુત હતી?", "a": "પાણીના શુદ્ધીકરણની"}, {"q": "કયો યુગ કલાનો 'સુવર્ણયુગ' કહેવાય છે?", "a": "ગુપ્તયુગ"}, {"q": "મસ્જિદનું પ્રાંગણ શું કહેવાય છે?", "a": "સહન"}, {"q": "કયા વેદને યજ્ઞનો વેદ કહે છે?", "a": "યજુર્વેદને"}, {"q": "કયા સમયની લિપિ આજે પણ ઉકેલી શકાઈ નથી?", "a": "હડપ્પા સમયની"}, {"q": "ઉપનિષદો કયા સ્વરૂપમાં છે?", "a": "સંવાદના"}, {"q": "શંકરાચાર્યની મુખ્ય કૃતિ કઈ છે?", "a": "ભાષ્ય"}, {"q": "સંસ્કૃત ભાષાના મહાન વ્યાકરણશાસ્ત્રી કોણ હતા?", "a": "મહર્ષિ પાણિનિ"}, {"q": "ભાસ્કરાચાર્યે કયા ગ્રંથો લખ્યા હતા?", "a": "લીલાવતી ગણિત અને બીજગણિત"}, {"q": "દેવોના પ્રથમ સ્થપતિ કોને માનવામાં આવે છે?", "a": "વિશ્વકર્માને"}, {"q": "ભારતીય સંસ્કૃતિનું મૂળભૂત લક્ષણ કયું છે?", "a": "વિવિધતામાં એકતા"}, {"q": "ભારતની રસાયણવિદ્યાનો ઉત્તમ નમૂનો કયો છે?", "a": "લોહસ્તંભ (વિજયસ્તંભ), દિલ્લી"}, {"q": "શાસ્ત્રોમાં કયું શાસ્ત્ર સૌથી પ્રાચીન છે?", "a": "ખગોળશાસ્ત્ર"}, {"q": "માનવીની ખોરાકની જરૂરિયાત શામાંથી પૂરી થાય છે?", "a": "વિવિધ સંસાધનોમાંથી"}, {"q": "કઈ જમીન કપાસની જમીન તરીકે પણ ઓળખાય છે?", "a": "કાળી જમીન"}, {"q": "લેટેરાઈટ જમીનનો લાલ રંગ શાને કારણે હોય છે?", "a": "લોહ ઑક્સાઇડને કારણે"}, {"q": "કઈ જમીનનું સ્તર પાતળું અને અપરિપક્વ હોય છે?", "a": "પર્વતીય જમીનનું"}, {"q": "પૃથ્વીના પોપડાની સૌથી ઉપરની સપાટી કે પડને આપણે શું કહીએ છીએ?", "a": "જમીન"}, {"q": "જેનો ઉછેર કુદરતી રીતે થયો હોય તેને કઈ વનસ્પતિ કહે છે?", "a": "અક્ષત"}, {"q": "નિર્વનીકરણ એટલે શું?", "a": "જંગલોનું નષ્ટ થવું"}, {"q": "વિશ્વમાં પશુ-પક્ષીઓની લગભગ કેટલી પ્રજાતિઓ છે?", "a": "15 લાખ"}, {"q": "ભારતનાં જંગલોમાંથી કયું પ્રાણી સંપૂર્ણપણે નષ્ટ થયું છે?", "a": "ચિત્તો"}, {"q": "કયું પક્ષી કુદરતનો સફાઈ કામદાર ગણાય છે?", "a": "ગીધ"}, {"q": "ભારતની અર્થવ્યવસ્થા શાના પર આધારિત છે?", "a": "ખેતી પર"}, {"q": "કઈ ખેતીમાં હેક્ટરદીઠ ઉત્પાદન ખૂબ થાય છે?", "a": "સઘન ખેતીમાં"}, {"q": "કયો પાક અનાજનો રાજા ગણાય છે?", "a": "ઘઉં"}, {"q": "શાકાહારી લોકો માટે પ્રોટીનનો મુખ્ય સ્રોત કયો છે?", "a": "કઠોળ"}, {"q": "ઉષ્ણ અને સમશીતોષ્ણ કટિબંધીય છોડ કયો છે?", "a": "ચા"}, {"q": "જળ-પ્રદૂષણના મુખ્ય સ્રોતો ક્યા કયા છે?", "a": "ઘરેલુ અને ઔદ્યોગિક એકમોનાં મલિન જળ"}, {"q": "ચંબલ ખીણ બહુહેતુક યોજનાનાં લાભાન્વિત રાજ્યો ક્યાં છે?", "a": "મધ્ય પ્રદેશ અને રાજસ્થાન"}, {"q": "સરદાર સરોવર યોજનાનાં લાભાન્વિત રાજ્યો જેવાં કે ગુજરાત, મહારાષ્ટ્ર, મધ્ય પ્રદેશ તેમજ અન્ય કયું રાજ્ય છે?", "a": "રાજસ્થાન"}, {"q": "'ગામનું પાણી ગામમાં, સીમનું પાણી સીમમાં' વરસાદી પાણીનો સંગ્રહ કરી કયા ગામે પાણીની સમસ્યા ઉકેલી?", "a": "બેડજ ગામ (અરવલ્લી જિલ્લો)"}, {"q": "પૃથ્વી પર જળ સંસાધનનો મૂળ સ્રોત કયો છે?", "a": "વૃષ્ટિ"}, {"q": "વિકાસશીલ રાષ્ટ્રોની મુખ્ય આર્થિક પ્રવૃત્તિ કઈ હોય છે?", "a": "ખેતી"}, {"q": "ક્યા દેશોની રાષ્ટ્રીય આવક નીચી જોવા મળે છે?", "a": "વિકાસશીલ દેશોની"}, {"q": "બજાર પદ્ધતિને બીજા કયા નામે પણ ઓળખવામાં આવે છે?", "a": "મૂડીવાદી પદ્ધતિ"}, {"q": "કયા દેશોએ પોતાનો આર્થિક વિકાસ બજાર પદ્ધતિથી કર્યો છે?", "a": "અમેરિકાએ, જાપાને અને ઇંગ્લૅન્ડે"}, {"q": "ટાંકણીથી લઈને મોટાં મોટાં યંત્રો સુધીનું ઉત્પાદન કયા ક્ષેત્રમાં કરવામાં આવે છે?", "a": "માધ્યમિક ક્ષેત્રમાં"}, {"q": "સુપોષિત વિકાસ એટલે શું?", "a": "ટકાઉ વિકાસ"}, {"q": "વિશ્વમાં એક દેશને બીજા દેશ સાથે વ્યાપારી ઝઘડો થાય, તો તેનું નિવારણ કઈ સંસ્થા કરશે?", "a": "વિશ્વ-વ્યાપાર સંગઠન (WTO)"}, {"q": "સરકાર ઔદ્યોગિક નીતિ દ્વારા ખાનગીક્ષેત્ર પરના અંકુશો અને નિયંત્રણોને ક્રમશઃ ઘટાડો કરી વિકાસને પ્રોત્સાહિત કરતી નીતિનું નામ શું છે?", "a": "આર્થિક ઉદારીકરણની નીતિ"}, {"q": "ઈ. સ. 1972માં સ્વિડનના કયા શહેરમાં પ્રથમ વખત 'પૃથ્વી પરિષદ'નું આયોજન પર્યાવરણની સુરક્ષા માટે યોજાયું હતું?", "a": "સ્ટૉકહોમ શહેરમાં"}, {"q": "WTOનું પૂરું નામ લખો.", "a": "World Trade Organisation"}, {"q": "ભારતમાં સૌથી ઓછી ગરીબી ધરાવતું રાજ્ય કયું છે?", "a": "ગોવા"}, {"q": "'આપણા ગામમાં આપણું કામ, સાથે મળે છે વાજબી દામ' એ કયા રોજગારલક્ષી કાર્યક્રમનું સૂત્ર છે?", "a": "મનરેગા (MGNREGA)"}, {"q": "વિશ્વના દેશો પોતાના શ્રમિકોનું આદાન-પ્રદાન કરે છે, તેને શું કહેવામાં આવે છે?", "a": "વિશ્વ-શ્રમબજાર"}, {"q": "ભારતીય અર્થતંત્ર કેવું છે?", "a": "પછાત અને રૂઢિચુસ્ત"}, {"q": "ગરીબીનું મુખ્ય કારણ કયું છે?", "a": "બેરોજગારી"}];
+let current = 0;
+const card = document.getElementById('card');
+const question = document.getElementById('question');
+const answer = document.getElementById('answer');
+const counter = document.getElementById('counter');
+const next = document.getElementById('next');
+const gameArea = document.getElementById('gameArea');
+const finish = document.getElementById('finish');
+
+function render(){
+  card.classList.remove('flipped');
+  question.textContent = qaData[current].q;
+  answer.textContent = qaData[current].a;
+  counter.textContent = `પ્રશ્ન: ${current+1} / ${qaData.length}`;
+  next.textContent = current === qaData.length-1 ? 'પૂર્ણ →' : 'આગળ →';
+}
+function flip(){ card.classList.toggle('flipped'); }
+card.addEventListener('click', flip);
+card.addEventListener('keydown', e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip();}});
+next.addEventListener('click', ()=>{
+  if(current < qaData.length-1){ current++; render(); window.scrollTo({top:0,behavior:'smooth'}); }
+  else { gameArea.style.display='none'; finish.style.display='block'; }
+});
+document.getElementById('restart').addEventListener('click',()=>{current=0;finish.style.display='none';gameArea.style.display='block';render();});
+render();
+</script>
+</body>
+</html>

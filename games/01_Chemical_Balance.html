@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>રાસાયણિક સમીકરણ સમતોલિત કરો - L S CHAUDHARI</title>
+    <style>
+        :root { --primary: #4f46e5; --success: #10b981; --bg: #f3f4f6; }
+        body { font-family: 'Segoe UI', Arial, sans-serif !important; background: var(--bg); margin: 0; padding: 15px; display: flex; justify-content: center; }
+        .container { background: white; max-width: 700px; width: 100%; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; border: 4px solid #e5e7eb; }
+        .header { background: var(--primary); color: white; padding: 20px; text-align: center; }
+        .stats { display: flex; justify-content: space-around; padding: 15px; background: #fff; border-bottom: 2px solid #eee; font-weight: bold; }
+        .equation-card { padding: 30px; text-align: center; }
+        .equation-text { font-size: 1.6rem; line-height: 2.5; margin-bottom: 25px; background: #f9fafb; padding: 20px; border-radius: 15px; border: 1px solid #ddd; }
+        input { width: 55px; padding: 10px; font-size: 1.2rem; text-align: center; border: 2px solid #bdc3c7; border-radius: 8px; margin: 0 5px; outline: none; }
+        input:focus { border-color: var(--primary); background: #eef2ff; }
+        .check-btn { background: var(--primary); color: white; border: none; padding: 15px 45px; font-size: 1.2rem; border-radius: 10px; cursor: pointer; transition: 0.3s; font-weight: bold; }
+        .check-btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(79, 70, 229, 0.4); }
+        #msg { margin-top: 20px; font-weight: bold; font-size: 1.3rem; min-height: 30px; }
+        .sub { font-size: 0.7em; vertical-align: sub; color: #2563eb; }
+        .footer { padding: 20px; background: #f8fafc; border-top: 1px solid #eee; text-align: center; }
+        .special-link { color: #4338ca; font-weight: bold; text-decoration: none; border-bottom: 2px solid #4338ca; transition: 0.3s; }
+        .special-link:hover { color: #f59e0b; border-color: #f59e0b; }
+        .audio-controls { margin-top: 10px; font-size: 0.8rem; color: #666; }
+    </style>
+</head>
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3" type="audio/mpeg">
+</audio>
+<audio id="successSound">
+    <source src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.mp3" type="audio/mpeg">
+</audio>
+<audio id="errorSound">
+    <source src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <div class="header">
+        <h2 style="margin:0">રાસાયણિક સમીકરણ સમતોલિત કરો 🧪</h2>
+        <div style="font-size:0.9rem; margin-top:5px">Creator: L.S CHAUDHARI</div>
+    </div>
+
+    <div class="stats">
+        <div id="lvl">પ્રશ્ન: 1 / 20</div>
+        <div id="scr" style="color:var(--success)">સ્કોર: 0</div>
+    </div>
+
+    <div class="equation-card" id="game-box">
+        <div class="equation-text" id="eq-display"></div>
+        <button class="check-btn" onclick="check()">જવાબ ચકાસો</button>
+        <div id="msg"></div>
+    
+    </div>
+
+    <div class="footer">
+        <div style="margin-bottom:10px; font-size:0.8rem; color:#666;">L.S CHAUDHARI - Educational Content 2026</div>
+        
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { ans: [2, 1, 2], d: "___ Mg + ___ O₂ → ___ MgO" },
+        { ans: [2, 1, 2], d: "___ H₂ + ___ O₂ → ___ H₂O" },
+        { ans: [1, 2, 1, 2], d: "___ CH₄ + ___ O₂ → ___ CO₂ + ___ H₂O" },
+        { ans: [3, 4, 1, 4], d: "___ Fe + ___ H₂O → ___ Fe₃O₄ + ___ H₂" },
+        { ans: [1, 3, 2], d: "___ N₂ + ___ H₂ → ___ NH₃" },
+        { ans: [2, 1, 1, 2], d: "___ NaOH + ___ H₂SO₄ → ___ Na₂SO₄ + ___ H₂O" },
+        { ans: [2, 1, 2], d: "___ CO + ___ O₂ → ___ CO₂" },
+        { ans: [2, 1, 2, 1], d: "___ NaCl + ___ F₂ → ___ NaF + ___ Cl₂" }, 
+        { ans: [1, 1, 1, 1], d: "___ HCl + ___ NaOH → ___ NaCl + ___ H₂O" },
+        { ans: [2, 1, 2], d: "___ Na + ___ Cl₂ → ___ NaCl" },
+        { ans: [2, 2, 2, 1], d: "___ K + ___ H₂O → ___ KOH + ___ H₂" },
+        { ans: [1, 2, 1, 1], d: "___ Mg + ___ HCl → ___ MgCl₂ + ___ H₂" },
+        { ans: [2, 1, 2], d: "___ SO₂ + ___ O₂ → ___ SO₃" },
+        { ans: [1, 1, 1], d: "___ CaO + ___ H₂O → ___ Ca(OH)₂" },
+        { ans: [2, 2, 1], d: "___ AgBr → ___ Ag + ___ Br₂" },
+        { ans: [1, 1, 1, 1], d: "___ Zn + ___ CuSO₄ → ___ ZnSO₄ + ___ Cu" },
+        { ans: [1, 1, 1, 2], d: "___ BaCl₂ + ___ Na₂SO₄ → ___ BaSO₄ + ___ NaCl" },
+        { ans: [2, 1, 2], d: "___ Cu + ___ O₂ → ___ CuO" },
+        { ans: [4, 3, 2], d: "___ Al + ___ O₂ → ___ Al₂O₃" },
+        { ans: [2, 2, 3], d: "___ KClO₃ → ___ KCl + ___ O₂" }
+    ];
+
+    let current = 0, score = 0;
+    const bgMusic = document.getElementById('bgMusic');
+    const successSound = document.getElementById('successSound');
+    const errorSound = document.getElementById('errorSound');
+
+    function load() {
+        if (current >= questions.length) {
+            document.getElementById('game-box').innerHTML = `<h2>અભિનંદન! 🎉</h2><p>તમે બધા જ ૨૦ સમીકરણો સમતોલિત કર્યા છે.</p><p>તમારો સ્કોર: ${score}</p><button class="check-btn" onclick="location.reload()">ફરી રમો</button>`;
+            return;
+        }
+        document.getElementById('lvl').innerText = `પ્રશ્ન: ${current + 1} / 20`;
+        let html = questions[current].d.replace(/(\d+)/g, '<span class="sub">$1</span>').replace(/___/g, '<input type="number" class="val" placeholder="?">');
+        document.getElementById('eq-display').innerHTML = html;
+        document.getElementById('msg').innerText = "";
+    }
+
+    function check() {
+        // મ્યુઝિક શરૂ કરો (યુઝરના પ્રથમ ઇન્ટરેક્શન પર)
+        if (bgMusic.paused) {
+            bgMusic.volume = 0.2;
+            bgMusic.play();
+        }
+
+        let inputs = document.querySelectorAll('.val');
+        let user = Array.from(inputs).map(i => parseInt(i.value) || 1);
+        let correct = questions[current].ans;
+
+        if (user.every((v, i) => v === correct[i])) {
+            score += 10;
+            successSound.play();
+            document.getElementById('scr').innerText = `સ્કોર: ${score}`;
+            document.getElementById('msg').innerText = "સાચું છે! શાબાશ! ✨";
+            document.getElementById('msg').style.color = "#10b981";
+            current++;
+            setTimeout(load, 1200);
+        } else {
+            errorSound.play();
+            document.getElementById('msg').innerText = "ખોટું છે, ફરી ગણતરી કરો! ❌";
+            document.getElementById('msg').style.color = "#ef4444";
+        }
+    }
+
+    load();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1686 @@
+<!--DOCTYPE html-->
+<html lang="gu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preposition - લવજીભાઈ ચૌધરી</title>
+  <style id="standalone-reset">html,body{margin:0!important;padding:0!important;width:100%!important;min-height:100%!important;}body{overflow-x:hidden!important;}</style><style>
+    :root {
+      --bg: #f5f3ff;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      
+      --c-place: #ec4899;     /* Deep Pink */
+      --c-time: #f59e0b;      /* Bright Amber */
+      --c-direction: #06b6d4; /* Vivid Cyan */
+      --c-agency: #8b5cf6;    /* Vibrant Purple */
+      --c-test: #10b981;      /* Emerald Green */
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #fdf4ff 0%, #e0e7ff 50%, #f0fdf4 100%);
+      color: var(--text);
+      padding: 16px;
+      min-height: 100vh;
+      -webkit-overflow-scrolling: touch; /* Smooth scrolling for iOS */
+    }
+
+    .app-container {
+      max-width: 1160px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(99, 102, 241, 0.15);
+      border: 2px solid #ffffff;
+    }
+
+    .app-container:fullscreen,
+    .app-container:-webkit-full-screen {
+      max-width: 100% !important;
+      width: 100% !important;
+      height: 100% !important;
+      border-radius: 0 !important;
+      border: none !important;
+      overflow-y: auto !important;
+    }
+
+    header {
+      background: linear-gradient(135deg, #6366f1, #d946ef, #f43f5e);
+      color: white;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-radius: 18px 18px 0 0;
+      box-shadow: 0 4px 15px rgba(217, 70, 239, 0.3);
+    }
+
+    header h1 {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: linear-gradient(to right, #ffffff, #fef08a, #ffffff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.25));
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .creator-badge {
+      background: rgba(255, 255, 255, 0.22);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      border: 1.5px solid rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(6px);
+    }
+
+    .creator-badge strong {
+      color: #fde047;
+    }
+
+    .btn-fullscreen {
+      background: #ffffff;
+      color: #7c3aed;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      transition: all 0.2s ease;
+    }
+
+    .btn-fullscreen:hover {
+      background: #fdf08a;
+      color: #1e1b4b;
+    }
+
+    /* Desktop Layout */
+    .workspace {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      min-height: 640px;
+    }
+
+    .sidebar {
+      background: #f8fafc;
+      border-right: 2px solid #e0e7ff;
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 780px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .main-category {
+      border-radius: 12px;
+      background: white;
+      overflow: hidden;
+      border: 2px solid #f1f5f9;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+
+    .cat-place .main-cat-btn { color: var(--c-place); background: #fdf2f8; }
+    .cat-time .main-cat-btn { color: #d97706; background: #fffbeb; }
+    .cat-direction .main-cat-btn { color: #0891b2; background: #ecfeff; }
+    .cat-agency .main-cat-btn { color: var(--c-agency); background: #f5f3ff; }
+    .cat-test .main-cat-btn { color: #047857; background: #ecfdf5; font-weight: 800; }
+
+    .main-cat-btn {
+      width: 100%;
+      border: none;
+      padding: 12px 14px;
+      text-align: left;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .main-cat-btn .arrow {
+      font-size: 12px;
+      transition: transform 0.25s ease;
+    }
+
+    .main-category.open .arrow {
+      transform: rotate(180deg);
+    }
+
+    .sub-items-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      padding: 8px;
+      background: #ffffff;
+      border-top: 1px dashed #e2e8f0;
+    }
+
+    .main-category.open .sub-items-drawer {
+      display: flex;
+    }
+
+    .sub-item-btn {
+      background: #f8fafc;
+      border: 1px solid #f1f5f9;
+      padding: 8px 12px;
+      text-align: left;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #334155;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.15s ease;
+    }
+
+    .sub-item-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .cat-place .sub-item-btn.active {
+      background: linear-gradient(135deg, #ec4899, #db2777);
+      color: white;
+      box-shadow: 0 3px 10px rgba(236, 72, 153, 0.35);
+    }
+    .cat-time .sub-item-btn.active {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: white;
+      box-shadow: 0 3px 10px rgba(245, 158, 11, 0.35);
+    }
+    .cat-direction .sub-item-btn.active {
+      background: linear-gradient(135deg, #06b6d4, #0891b2);
+      color: white;
+      box-shadow: 0 3px 10px rgba(6, 182, 212, 0.35);
+    }
+    .cat-agency .sub-item-btn.active {
+      background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+      color: white;
+      box-shadow: 0 3px 10px rgba(139, 92, 246, 0.35);
+    }
+
+    .sub-item-btn span.guj-tag {
+      font-size: 11.5px;
+      opacity: 0.9;
+      font-weight: normal;
+    }
+
+    .display-area {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      background: #ffffff;
+      max-height: 780px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .stage-wrapper {
+      display: flex;
+      justify-content: center;
+    }
+
+    .stage {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      height: 220px;
+      background: radial-gradient(circle, #f0fdf4 0%, #ede9fe 100%);
+      border-radius: 16px;
+      border: 2px dashed #c084fc;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.03);
+    }
+
+    .box {
+      width: 95px;
+      height: 95px;
+      background: rgba(14, 165, 233, 0.22);
+      border: 3px solid #0284c7;
+      border-radius: 12px;
+      position: absolute;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: 800;
+      color: #0369a1;
+      z-index: 2;
+    }
+
+    .box-alt {
+      width: 65px;
+      height: 90px;
+      background: #fed7aa;
+      border: 2px solid #f97316;
+      position: absolute;
+      display: none;
+      border-radius: 8px;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: bold;
+      color: #c2410c;
+    }
+
+    .road-line {
+      position: absolute;
+      width: 100%;
+      height: 6px;
+      background: linear-gradient(90deg, #fbbf24, #f59e0b);
+      top: 130px;
+      display: none;
+      border-radius: 4px;
+    }
+
+    .tunnel {
+      width: 150px;
+      height: 70px;
+      background: linear-gradient(135deg, #475569, #1e293b);
+      border-radius: 10px;
+      position: absolute;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      color: #fde047;
+      font-weight: bold;
+      opacity: 0.95;
+      z-index: 4;
+    }
+
+    .ball {
+      width: 38px;
+      height: 38px;
+      background: radial-gradient(circle at 12px 12px, #f43f5e, #be123c);
+      border-radius: 50%;
+      position: absolute;
+      z-index: 3;
+      transition: all 0.5s ease-in-out;
+      box-shadow: 0 5px 12px rgba(225, 29, 72, 0.4);
+    }
+
+    .crowd-dot {
+      width: 24px;
+      height: 24px;
+      background: linear-gradient(135deg, #a855f7, #7e22ce);
+      border-radius: 50%;
+      position: absolute;
+      display: none;
+    }
+
+    .graphic-card {
+      display: none;
+      text-align: center;
+      background: linear-gradient(135deg, #ffffff, #fffbeb);
+      padding: 14px 24px;
+      border-radius: 14px;
+      border: 2px solid #fef08a;
+      box-shadow: 0 8px 16px rgba(245, 158, 11, 0.12);
+    }
+
+    .graphic-card .icon {
+      font-size: 38px;
+      margin-bottom: 4px;
+    }
+
+    .graphic-card .caption {
+      font-size: 17px;
+      font-weight: 800;
+      color: #b45309;
+    }
+
+    .graphic-card .sub-caption {
+      font-size: 13px;
+      color: #78350f;
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    .details-box {
+      background: #fdf4ff;
+      border-left: 6px solid #d946ef;
+      border-top: 1px solid #fae8ff;
+      border-right: 1px solid #fae8ff;
+      border-bottom: 1px solid #fae8ff;
+      padding: 18px 20px;
+      border-radius: 12px;
+    }
+
+    .details-box h3 {
+      font-size: 19px;
+      color: #a21caf;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge {
+      background: #fce7f3;
+      color: #be185d;
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-weight: 800;
+    }
+
+    .detail-row {
+      margin-bottom: 12px;
+      font-size: 14.5px;
+      line-height: 1.5;
+    }
+
+    .examples-wrapper {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1.5px dashed #f0abfc;
+    }
+
+    .examples-scroll-list {
+      max-height: 280px;
+      overflow-y: auto;
+      padding-right: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .example-item {
+      background: #ffffff;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border-left: 4px solid #06b6d4;
+      font-size: 13.5px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+    }
+
+    .example-item:nth-child(even) { border-left-color: #10b981; }
+    .example-item:nth-child(3n) { border-left-color: #f59e0b; }
+
+    .example-item span.guj {
+      color: #64748b;
+      display: block;
+      margin-top: 2px;
+      font-size: 12.5px;
+    }
+
+    /* Quiz CSS */
+    #quiz-container {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .quiz-header {
+      background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+      border: 2px solid #10b981;
+      padding: 16px 20px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .quiz-header h2 {
+      font-size: 18px;
+      color: #065f46;
+    }
+
+    .timer-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 2px solid #10b981;
+      padding: 8px 18px;
+      border-radius: 50px;
+      font-size: 18px;
+      font-weight: 900;
+      color: #065f46;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    .timer-badge.warning {
+      border-color: #ef4444;
+      color: #dc2626;
+      background: #fef2f2;
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .quiz-header-buttons {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-new-test {
+      background: #10b981;
+      color: white;
+      border: none;
+      padding: 9px 16px;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-finish-test {
+      background: #6366f1;
+      color: white;
+      border: none;
+      padding: 9px 16px;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .q-card {
+      background: white;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+
+    .q-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 4px;
+    }
+
+    .q-guj-hint {
+      font-size: 13px;
+      color: #64748b;
+      margin-bottom: 12px;
+    }
+
+    .q-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 8px;
+    }
+
+    .opt-btn {
+      padding: 9px 12px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      color: #334155;
+      text-align: center;
+    }
+
+    .opt-btn.correct {
+      background: #10b981 !important;
+      color: white !important;
+      border-color: #059669 !important;
+    }
+
+    .opt-btn.wrong {
+      background: #ef4444 !important;
+      color: white !important;
+      border-color: #dc2626 !important;
+    }
+
+    .q-feedback {
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: bold;
+      display: none;
+    }
+
+    .score-banner {
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      color: white;
+      padding: 22px;
+      border-radius: 14px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: bold;
+      box-shadow: 0 6px 20px rgba(59, 130, 246, 0.35);
+      margin-top: 10px;
+    }
+
+    .time-taken-badge {
+      display: inline-block;
+      margin-top: 8px;
+      background: rgba(255, 255, 255, 0.25);
+      padding: 4px 14px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: normal;
+    }
+
+    /* ---------------- CRITICAL MOBILE FIXES (મ&#2763;બ&#2750;ઇલ સ&#2765;ક&#2765;ર&#2763;લ&#2751;&#2690;ગ મ&#2750;ટ&#2759;) ---------------- */
+    @media (max-width: 860px) {
+      body {
+        padding: 6px;
+      }
+      .app-container {
+        border-radius: 12px;
+      }
+      header {
+        padding: 12px 14px;
+        border-radius: 10px 10px 0 0;
+      }
+      header h1 {
+        font-size: 22px;
+      }
+      .workspace {
+        grid-template-columns: 1fr; /* સ&#2751;&#2690;ગલ ક&#2761;લમ લ&#2759;આઉટ */
+        min-height: auto;
+      }
+      /* મ&#2763;બ&#2750;ઇલ પર ફ&#2751;ક&#2765;સ હ&#2750;ઇટ હટ&#2750;વ&#2752;ન&#2759; પ&#2754;ર&#2750; પ&#2759;જન&#2753;&#2690; સ&#2765;ક&#2765;ર&#2763;લ ચ&#2750;લ&#2753; ર&#2750;ખવ&#2753;&#2690; */
+      .sidebar {
+        max-height: none !important;
+        overflow-y: visible !important;
+        border-right: none;
+        border-bottom: 2px solid #e0e7ff;
+        padding: 12px 10px;
+      }
+      .display-area {
+        max-height: none !important;
+        overflow-y: visible !important;
+        padding: 16px 12px;
+      }
+      .examples-scroll-list {
+        max-height: 350px; /* ઉદ&#2750;હરણ&#2763; મ&#2750;ટ&#2759; સરળ ટચ સ&#2765;ક&#2765;ર&#2763;લ */
+      }
+      .stage {
+        height: 190px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-container" id="mainContainer">
+  <header>
+    <h1>Preposition</h1>
+    <div class="header-actions">
+      <button class="btn-fullscreen" id="fsBtn" onclick="toggleFullscreen()">
+        <span id="fsIcon">&#9974;</span> <span id="fsText">ફ&#2753;લસ&#2765;ક&#2765;ર&#2752;ન</span>
+      </button>
+      <div class="creator-badge">Creator: <strong>લવજીભાઈ ચૌધરી</strong></div>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <nav class="sidebar">
+      <!-- 1. Place -->
+      <div class="main-category cat-place open" id="cat-place">
+        <button class="main-cat-btn" onclick="toggleCategory('cat-place')">
+          <span>📍 1. Place & Position (સ&#2765;થળ)</span>
+          <span class="arrow">&#9660;</span>
+        </button>
+        <div class="sub-items-drawer">
+          <button class="sub-item-btn active" onclick="loadItem('in')">IN <span class="guj-tag">અ&#2690;દર</span></button>
+          <button class="sub-item-btn" onclick="loadItem('on')">ON <span class="guj-tag">ઉપર (અડ&#2752;ન&#2759;)</span></button>
+          <button class="sub-item-btn" onclick="loadItem('under')">UNDER <span class="guj-tag">ન&#2752;ચ&#2759;</span></button>
+          <button class="sub-item-btn" onclick="loadItem('above')">ABOVE <span class="guj-tag">થ&#2752; ઉપર</span></button>
+          <button class="sub-item-btn" onclick="loadItem('below')">BELOW <span class="guj-tag">થ&#2752; ન&#2752;ચ&#2759;</span></button>
+          <button class="sub-item-btn" onclick="loadItem('behind')">BEHIND <span class="guj-tag">પ&#2750;છળ</span></button>
+          <button class="sub-item-btn" onclick="loadItem('in_front')">IN FRONT OF <span class="guj-tag">આગળ / સ&#2750;મ&#2759;</span></button>
+          <button class="sub-item-btn" onclick="loadItem('between')">BETWEEN <span class="guj-tag">બ&#2759;ન&#2752; વચ&#2765;ચ&#2759;</span></button>
+          <button class="sub-item-btn" onclick="loadItem('among')">AMONG <span class="guj-tag">સમ&#2754;હ વચ&#2765;ચ&#2759;</span></button>
+        </div>
+      </div>
+
+      <!-- 2. Time -->
+      <div class="main-category cat-time" id="cat-time">
+        <button class="main-cat-btn" onclick="toggleCategory('cat-time')">
+          <span>&#9200; 2. Time & Duration (સમય)</span>
+          <span class="arrow">&#9660;</span>
+        </button>
+        <div class="sub-items-drawer">
+          <button class="sub-item-btn" onclick="loadItem('at_time')">AT <span class="guj-tag">ચ&#2763;ક&#2765;કસ સમય&#2759;</span></button>
+          <button class="sub-item-btn" onclick="loadItem('on_day')">ON <span class="guj-tag">વ&#2750;ર / ત&#2750;ર&#2752;ખ&#2759;</span></button>
+          <button class="sub-item-btn" onclick="loadItem('in_year')">IN <span class="guj-tag">મહ&#2751;ન&#2763; / વર&#2765;ષ</span></button>
+          <button class="sub-item-btn" onclick="loadItem('since')">SINCE <span class="guj-tag">આ સમયથ&#2752; શર&#2754;</span></button>
+          <button class="sub-item-btn" onclick="loadItem('for_time')">FOR <span class="guj-tag">સમયગ&#2750;ળ&#2763;</span></button>
+          <button class="sub-item-btn" onclick="loadItem('during')">DURING <span class="guj-tag">દરમ&#2751;ય&#2750;ન</span></button>
+        </div>
+      </div>
+
+      <!-- 3. Direction -->
+      <div class="main-category cat-direction" id="cat-direction">
+        <button class="main-cat-btn" onclick="toggleCategory('cat-direction')">
+          <span>🚀 3. Direction & Motion (ગત&#2751;)</span>
+          <span class="arrow">&#9660;</span>
+        </button>
+        <div class="sub-items-drawer">
+          <button class="sub-item-btn" onclick="loadItem('into')">INTO <span class="guj-tag">અ&#2690;દર તરફ ગત&#2751;</span></button>
+          <button class="sub-item-btn" onclick="loadItem('out_of')">OUT OF <span class="guj-tag">બહ&#2750;ર તરફ ગત&#2751;</span></button>
+          <button class="sub-item-btn" onclick="loadItem('towards')">TOWARDS <span class="guj-tag">તરફ જવ&#2753;&#2690;</span></button>
+          <button class="sub-item-btn" onclick="loadItem('through')">THROUGH <span class="guj-tag">મ&#2750;&#2690;થ&#2752; આરપ&#2750;ર</span></button>
+          <button class="sub-item-btn" onclick="loadItem('across')">ACROSS <span class="guj-tag">સ&#2750;મ&#2759; છ&#2759;ડ&#2759; જવ&#2753;&#2690;</span></button>
+          <button class="sub-item-btn" onclick="loadItem('along')">ALONG <span class="guj-tag">સમ&#2750;&#2690;તર ક&#2750;&#2690;ઠ&#2759;</span></button>
+        </div>
+      </div>
+
+      <!-- 4. Agency -->
+      <div class="main-category cat-agency" id="cat-agency">
+        <button class="main-cat-btn" onclick="toggleCategory('cat-agency')">
+          <span>🛠&#65039; 4. Agency & Means (સ&#2750;ધન)</span>
+          <span class="arrow">&#9660;</span>
+        </button>
+        <div class="sub-items-drawer">
+          <button class="sub-item-btn" onclick="loadItem('by_agent')">BY <span class="guj-tag">દ&#2765;વ&#2750;ર&#2750; / વ&#2750;હન</span></button>
+          <button class="sub-item-btn" onclick="loadItem('with_tool')">WITH <span class="guj-tag">સ&#2750;ધન ક&#2759; ઓજ&#2750;ર</span></button>
+          <button class="sub-item-btn" onclick="loadItem('of_relation')">OF <span class="guj-tag">ન&#2763; / ન&#2752; / ન&#2753;&#2690; / ન&#2750;</span></button>
+          <button class="sub-item-btn" onclick="loadItem('off_sep')">OFF <span class="guj-tag">સપ&#2750;ટ&#2752;થ&#2752; અલગ</span></button>
+        </div>
+      </div>
+
+      <!-- 5. Quiz Tab -->
+      <div class="main-category cat-test" id="cat-test">
+        <button class="main-cat-btn" onclick="openQuizMode()">
+          <span>📝 5. Quiz & Practice Test</span>
+          <span style="font-size: 16px;">&#10132;</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main Workspace -->
+    <main class="display-area">
+      <!-- Normal Learn View -->
+      <div id="learn-view">
+        <div class="stage-wrapper">
+          <div class="stage" id="stage">
+            <div class="box" id="mainBox">BOX</div>
+            <div class="box-alt" id="boxLeft">BOX A</div>
+            <div class="box-alt" id="boxRight">BOX B</div>
+            <div class="tunnel" id="tunnel">TUNNEL</div>
+            <div class="road-line" id="roadLine"></div>
+
+            <div class="ball" id="ball"></div>
+
+            <div class="crowd-dot" id="cd1" style="top:45px; left:130px;"></div>
+            <div class="crowd-dot" id="cd2" style="top:145px; left:140px;"></div>
+            <div class="crowd-dot" id="cd3" style="top:55px; left:300px;"></div>
+            <div class="crowd-dot" id="cd4" style="top:135px; left:310px;"></div>
+
+            <div class="graphic-card" id="graphicCard">
+              <div class="icon" id="cardIcon">&#9200;</div>
+              <div class="caption" id="cardCaption">At 5:00 PM</div>
+              <div class="sub-caption" id="cardSubCaption">ચ&#2763;ક&#2765;કસ સમય બ&#2751;&#2690;દ&#2753;</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="details-box" style="margin-top: 14px;">
+          <h3 id="displayTitle">IN <span class="badge" id="typeBadge">Place</span></h3>
+          <div class="detail-row">
+            <strong>ન&#2751;યમ / સમજ&#2754;ત&#2752;:</strong> <span id="ruleText">ચ&#2750;ર&#2759;ય તરફથ&#2752; બ&#2690;ધ&#2751;ય&#2750;ર ક&#2765;ષ&#2759;ત&#2765;રન&#2752; અ&#2690;દર વસ&#2765;ત&#2753; સ&#2765;થ&#2751;ર રહ&#2759;લ&#2752; હ&#2763;ય ત&#2765;ય&#2750;ર&#2759; વપર&#2750;ય.</span>
+          </div>
+
+          <div class="examples-wrapper">
+            <strong style="color: #9333ea; display:block; margin-bottom: 6px;">&#10024; ૧૦ વ&#2765;યવહ&#2750;ર&#2754; ઉદ&#2750;હરણ&#2763; (10 Real-Life Examples):</strong>
+            <div class="examples-scroll-list" id="examplesList"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quiz View Container -->
+      <div id="quiz-container">
+        <div class="quiz-header">
+          <div>
+            <h2>🎯 Preposition Mock Test (૧૦ પ&#2765;રશ&#2765;ન&#2763;)</h2>
+            <small style="color: #065f46;">સમય મર&#2765;ય&#2750;દ&#2750;: ૧૦:૦૦ મ&#2751;ન&#2751;ટ | વહ&#2759;લ&#2750; સબમ&#2751;ટ કરવ&#2750; પર પણ સ&#2765;ક&#2763;ર મળશ&#2759;</small>
+          </div>
+
+          <div class="timer-badge" id="quizTimer">
+            <span>&#9201;&#65039;</span>
+            <span id="timeDisplay">10:00</span>
+          </div>
+
+          <div class="quiz-header-buttons">
+            <button class="btn-finish-test" onclick="finishQuizEarly()">
+              🏁 સબમ&#2751;ટ ટ&#2759;સ&#2765;ટ
+            </button>
+            <button class="btn-new-test" onclick="generateNewQuiz()">
+              🔄 નવ&#2752; ટ&#2759;સ&#2765;ટ
+            </button>
+          </div>
+        </div>
+
+        <div id="quizQuestionsList"></div>
+        <div id="quizScoreCard" style="display:none;" class="score-banner"></div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+  // ---------------- FULLSCREEN LOGIC ----------------
+  function toggleFullscreen() {
+    const elem = document.getElementById("mainContainer");
+    const fsIcon = document.getElementById("fsIcon");
+    const fsText = document.getElementById("fsText");
+
+    if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+      if (elem.requestFullscreen) {
+        elem.requestFullscreen();
+      } else if (elem.webkitRequestFullscreen) {
+        elem.webkitRequestFullscreen();
+      }
+      fsIcon.innerHTML = "&#10005;";
+      fsText.innerHTML = "એક&#2765;ઝ&#2751;ટ ફ&#2753;લસ&#2765;ક&#2765;ર&#2752;ન";
+    } else {
+      if (document.exitFullscreen) {
+        document.exitFullscreen();
+      } else if (document.webkitExitFullscreen) {
+        document.webkitExitFullscreen();
+      }
+      fsIcon.innerHTML = "&#9974;";
+      fsText.innerHTML = "ફ&#2753;લસ&#2765;ક&#2765;ર&#2752;ન";
+    }
+  }
+
+  document.addEventListener("fullscreenchange", updateFsButton);
+  document.addEventListener("webkitfullscreenchange", updateFsButton);
+
+  function updateFsButton() {
+    const fsIcon = document.getElementById("fsIcon");
+    const fsText = document.getElementById("fsText");
+    if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+      fsIcon.innerHTML = "&#9974;";
+      fsText.innerHTML = "ફ&#2753;લસ&#2765;ક&#2765;ર&#2752;ન";
+    } else {
+      fsIcon.innerHTML = "&#10005;";
+      fsText.innerHTML = "એક&#2765;ઝ&#2751;ટ ફ&#2753;લસ&#2765;ક&#2765;ર&#2752;ન";
+    }
+  }
+
+  // 10 EXAMPLES PER PREPOSITION
+  const data = {
+    in: {
+      title: "IN (મ&#2750;&#2690; / અ&#2690;દર)", type: "Place",
+      rule: "ચ&#2750;ર&#2759;ય તરફથ&#2752; બ&#2690;ધ&#2751;ય&#2750;ર જગ&#2765;ય&#2750;, ર&#2754;મ ક&#2759; ભ&#2764;ગ&#2763;લ&#2751;ક વ&#2751;સ&#2765;ત&#2750;રન&#2752; અ&#2690;દર સ&#2765;થ&#2751;ર સ&#2765;થ&#2751;ત&#2751; દર&#2765;શ&#2750;વવ&#2750; વપર&#2750;ય.",
+      mode: 'ball_pos', top: '92px', left: '220px', zIndex: 1,
+      examples: [
+        { en: "The students are sitting <b>in</b> the classroom.", gu: "વ&#2751;દ&#2765;ય&#2750;ર&#2765;થ&#2752;ઓ વર&#2765;ગખ&#2690;ડમ&#2750;&#2690; બ&#2759;ઠ&#2750; છ&#2759;." },
+        { en: "Keep your mobile phone <b>in</b> your pocket.", gu: "તમ&#2750;ર&#2763; મ&#2763;બ&#2750;ઇલ તમ&#2750;ર&#2750; ખ&#2751;સ&#2765;સ&#2750;મ&#2750;&#2690; ર&#2750;ખ&#2763;." },
+        { en: "There is fresh water <b>in</b> the glass.", gu: "ગ&#2765;લ&#2750;સમ&#2750;&#2690; ત&#2750;જ&#2753;&#2690; પ&#2750;ણ&#2752; છ&#2759;." },
+        { en: "We live <b>in</b> Gujarat.", gu: "અમ&#2759; ગ&#2753;જર&#2750;તમ&#2750;&#2690; રહ&#2752;એ છ&#2752;એ." },
+        { en: "The science teacher is <b>in</b> the laboratory.", gu: "વ&#2751;જ&#2765;ઞ&#2750;ન શ&#2751;ક&#2765;ષક પ&#2765;રય&#2763;ગશ&#2750;ળ&#2750;મ&#2750;&#2690; છ&#2759;." },
+        { en: "Fish swim <b>in</b> the pond.", gu: "મ&#2750;છલ&#2752;ઓ તળ&#2750;વમ&#2750;&#2690; તર&#2759; છ&#2759;." },
+        { en: "The apples are kept <b>in</b> the fruit basket.", gu: "સફરજન ફળ&#2763;ન&#2752; ટ&#2763;પલ&#2752;મ&#2750;&#2690; મ&#2754;ક&#2759;લ&#2750; છ&#2759;." },
+        { en: "He found his lost pen <b>in</b> the school bag.", gu: "ત&#2759;ન&#2759; ત&#2759;ન&#2752; ખ&#2763;વ&#2750;ય&#2759;લ&#2752; પ&#2759;ન સ&#2765;ક&#2754;લ બ&#2759;ગમ&#2750;&#2690;થ&#2752; મળ&#2752;." },
+        { en: "Birds are resting <b>in</b> their nest.", gu: "પક&#2765;ષ&#2752;ઓ ત&#2759;મન&#2750; મ&#2750;ળ&#2750;મ&#2750;&#2690; આર&#2750;મ કર&#2752; રહ&#2765;ય&#2750; છ&#2759;." },
+        { en: "She works <b>in</b> a bank.", gu: "ત&#2759;ણ&#2752; બ&#2759;&#2690;કમ&#2750;&#2690; ન&#2763;કર&#2752; કર&#2759; છ&#2759;." }
+      ]
+    },
+    on: {
+      title: "ON (ઉપર - સપ&#2750;ટ&#2752;ન&#2759; અડ&#2752;ન&#2759;)", type: "Place",
+      rule: "એક વસ&#2765;ત&#2753; બ&#2752;જ&#2752; સપ&#2750;ટ&#2752;ન&#2759; સ&#2765;પર&#2765;શ&#2752;ન&#2759; ત&#2759;ન&#2752; ઉપર સ&#2765;થ&#2751;ર હ&#2763;ય ત&#2765;ય&#2750;ર&#2759; 'On' વપર&#2750;ય.",
+      mode: 'ball_pos', top: '22px', left: '220px', zIndex: 3,
+      examples: [
+        { en: "Teacher kept the register <b>on</b> the table.", gu: "શ&#2751;ક&#2765;ષક&#2759; રજ&#2752;સ&#2765;ટર ટ&#2759;બલ પર મ&#2754;ક&#2765;ય&#2753;&#2690;." },
+        { en: "There is an important notice <b>on</b> the bulletin board.", gu: "ન&#2763;ટ&#2751;સ બ&#2763;ર&#2765;ડ પર અગત&#2765;યન&#2752; સ&#2754;ચન&#2750; લ&#2750;ગ&#2759;લ&#2752; છ&#2759;." },
+        { en: "Sit comfortably <b>on</b> the chair.", gu: "ખ&#2753;રશ&#2752; પર આર&#2750;મથ&#2752; બ&#2759;સ&#2763;." },
+        { en: "The laptop is kept <b>on</b> the study desk.", gu: "લ&#2759;પટ&#2763;પ સ&#2765;ટડ&#2752; ડ&#2759;સ&#2765;ક પર ર&#2750;ખ&#2759;લ&#2753;&#2690; છ&#2759;." },
+        { en: "A spider is crawling <b>on</b> the wall.", gu: "કર&#2763;ળ&#2751;ય&#2763; દ&#2752;વ&#2750;લ પર સરક&#2752; રહ&#2765;ય&#2763; છ&#2759;." },
+        { en: "He wrote his name <b>on</b> the first page.", gu: "ત&#2759;ણ&#2759; પહ&#2759;લ&#2750; પ&#2750;ન&#2750; પર પ&#2763;ત&#2750;ન&#2753;&#2690; ન&#2750;મ લખ&#2765;ય&#2753;&#2690;." },
+        { en: "The cat is sleeping <b>on</b> the soft mat.", gu: "બ&#2751;લ&#2750;ડ&#2752; મ&#2753;લ&#2750;યમ ચટ&#2750;ઈ પર સ&#2754;ઈ રહ&#2752; છ&#2759;." },
+        { en: "There is a beautiful picture <b>on</b> the wall.", gu: "દ&#2752;વ&#2750;લ પર એક સ&#2753;&#2690;દર ચ&#2751;ત&#2765;ર છ&#2759;." },
+        { en: "Put the stamp <b>on</b> the envelope.", gu: "કવર પર ટપ&#2750;લ ટ&#2751;ક&#2751;ટ લગ&#2750;વ&#2763;." },
+        { en: "The tea cup is placed <b>on</b> the saucer.", gu: "ચ&#2750;ન&#2763; કપ રક&#2750;બ&#2752; પર મ&#2754;ક&#2759;લ&#2763; છ&#2759;." }
+      ]
+    },
+    under: {
+      title: "UNDER (બર&#2750;બર ન&#2752;ચ&#2759;)", type: "Place",
+      rule: "ક&#2763;ઈ વસ&#2765;ત&#2753;ન&#2752; બર&#2750;બર ન&#2752;ચ&#2759; ક&#2759; છ&#2750;ય&#2750; ન&#2752;ચ&#2759; ઢ&#2690;ક&#2750;ય&#2759;લ&#2752; સ&#2765;થ&#2751;ત&#2751; દર&#2765;શ&#2750;વવ&#2750; 'Under' વપર&#2750;ય.",
+      mode: 'ball_pos', top: '160px', left: '220px', zIndex: 3,
+      examples: [
+        { en: "The dog is resting <b>under</b> the shady tree.", gu: "ક&#2754;તર&#2763; છ&#2750;ય&#2750;વ&#2750;ળ&#2750; ઝ&#2750;ડ ન&#2752;ચ&#2759; આર&#2750;મ કર&#2759; છ&#2759;." },
+        { en: "Your school bag is <b>under</b> the bench.", gu: "તમ&#2750;ર&#2752; સ&#2765;ક&#2754;લ બ&#2759;ગ બ&#2759;ન&#2765;ચન&#2752; ન&#2752;ચ&#2759; છ&#2759;." },
+        { en: "The boat passed <b>under</b> the railway bridge.", gu: "હ&#2763;ડ&#2752; ર&#2759;લ&#2765;વ&#2759; પ&#2753;લ ન&#2752;ચ&#2759;થ&#2752; પસ&#2750;ર થઈ." },
+        { en: "Shoes should be kept <b>under</b> the shoe rack.", gu: "પગરખ&#2750;&#2690; સ&#2765;ટ&#2759;ન&#2765;ડન&#2752; ન&#2752;ચ&#2759; મ&#2754;કવ&#2750; જ&#2763;ઈએ." },
+        { en: "The cat hid itself <b>under</b> the wooden bed.", gu: "બ&#2751;લ&#2750;ડ&#2752; લ&#2750;કડ&#2750;ન&#2750; પલ&#2690;ગ ન&#2752;ચ&#2759; સ&#2690;ત&#2750;ઈ ગઈ." },
+        { en: "A small ball rolled <b>under</b> the sofa.", gu: "એક ન&#2750;ન&#2763; દડ&#2763; સ&#2763;ફ&#2750; ન&#2752;ચ&#2759; ગબડ&#2752; ગય&#2763;." },
+        { en: "We stood <b>under</b> an umbrella during heavy rain.", gu: "ભ&#2750;ર&#2759; વરસ&#2750;દમ&#2750;&#2690; અમ&#2759; છત&#2765;ર&#2752; ન&#2752;ચ&#2759; ઊભ&#2750; રહ&#2765;ય&#2750;." },
+        { en: "The farmer sat <b>under</b> the banyan tree.", gu: "ખ&#2759;ડ&#2754;ત વડન&#2750; ઝ&#2750;ડ ન&#2752;ચ&#2759; બ&#2759;ઠ&#2763;." },
+        { en: "Keep the dustbin <b>under</b> the washbasin.", gu: "કચર&#2750;પ&#2759;ટ&#2752; વ&#2763;શબ&#2759;સ&#2751;ન ન&#2752;ચ&#2759; ર&#2750;ખ&#2763;." },
+        { en: "The mouse was hiding <b>under</b> the box.", gu: "ઉ&#2690;દર બ&#2763;ક&#2765;સ ન&#2752;ચ&#2759; છ&#2753;પ&#2750;ય&#2759;લ&#2763; હત&#2763;." }
+      ]
+    },
+    above: {
+      title: "ABOVE (થ&#2752; ઉપર - અડ&#2765;ય&#2750; વગર અધ&#2765;ધર)", type: "Place",
+      rule: "સપ&#2750;ટ&#2752;ન&#2759; સ&#2765;પર&#2765;શ કર&#2765;ય&#2750; વગર ઊ&#2690;ચ&#2750;ઈ પર હ&#2763;વ&#2753;&#2690; દર&#2765;શ&#2750;વવ&#2750; 'Above' વપર&#2750;ય.",
+      mode: 'ball_pos', top: '8px', left: '220px', zIndex: 3,
+      examples: [
+        { en: "The ceiling fan rotates <b>above</b> our heads.", gu: "છતન&#2763; પ&#2690;ખ&#2763; આપણ&#2750; મ&#2750;થ&#2750;થ&#2752; ઉપર ફર&#2759; છ&#2759;." },
+        { en: "The airplane is flying high <b>above</b> the white clouds.", gu: "વ&#2751;મ&#2750;ન સફ&#2759;દ વ&#2750;દળ&#2763;થ&#2752; ઉપર ઊડ&#2752; રહ&#2765;ય&#2753;&#2690; છ&#2759;." },
+        { en: "The sun rose <b>above</b> the green hills.", gu: "સ&#2754;ર&#2765;ય લ&#2752;લ&#2752; ટ&#2759;કર&#2752;ઓથ&#2752; ઉપર ઊગ&#2765;ય&#2763;." },
+        { en: "Hang the wall clock <b>above</b> the whiteboard.", gu: "વ&#2765;હ&#2750;ઇટ બ&#2763;ર&#2765;ડથ&#2752; ઉપર ઘડ&#2751;ય&#2750;ળ લટક&#2750;વ&#2763;." },
+        { en: "Water rose <b>above</b> the safety danger mark.", gu: "પ&#2750;ણ&#2752; ભયજનક સપ&#2750;ટ&#2752;થ&#2752; ઉપર પહ&#2763;&#2690;ચ&#2752; ગય&#2753;&#2690;." },
+        { en: "A bright star was shining <b>above</b> the mountain.", gu: "પર&#2765;વત ઉપર એક ત&#2759;જસ&#2765;વ&#2752; ત&#2750;ર&#2763; ચમક&#2752; રહ&#2765;ય&#2763; હત&#2763;." },
+        { en: "Birds are hovering <b>above</b> the calm lake.", gu: "પક&#2765;ષ&#2752;ઓ શ&#2750;&#2690;ત તળ&#2750;વથ&#2752; ઉપર મ&#2690;ડર&#2750;ઈ રહ&#2765;ય&#2750; છ&#2759;." },
+        { en: "Her marks were well <b>above</b> the average.", gu: "ત&#2759;ણ&#2752;ન&#2750; ગ&#2753;ણ સર&#2759;ર&#2750;શ કરત&#2750;&#2690; ઘણ&#2750; ઉપર હત&#2750;." },
+        { en: "The shelf is fixed <b>above</b> the study desk.", gu: "સ&#2765;ટડ&#2752; ડ&#2759;સ&#2765;કથ&#2752; ઉપર છ&#2750;જલ&#2752; લગ&#2750;વ&#2759;લ&#2752; છ&#2759;." },
+        { en: "Keep your hands <b>above</b> the table.", gu: "તમ&#2750;ર&#2750; હ&#2750;થ ટ&#2759;બલન&#2752; સપ&#2750;ટ&#2752;થ&#2752; ઉપર ર&#2750;ખ&#2763;." }
+      ]
+    },
+    below: {
+      title: "BELOW (થ&#2752; ન&#2752;ચ&#2759; - સ&#2765;તર ક&#2759; મ&#2750;પદ&#2690;ડ)", type: "Place",
+      rule: "ચ&#2763;ક&#2765;કસ સપ&#2750;ટ&#2752;, સ&#2765;તર ક&#2759; મ&#2750;પદ&#2690;ડથ&#2752; ન&#2752;ચ&#2759;ન&#2753;&#2690; સ&#2765;થ&#2750;ન દર&#2765;શ&#2750;વવ&#2750; 'Below' વપર&#2750;ય.",
+      mode: 'ball_pos', top: '180px', left: '220px', zIndex: 3,
+      examples: [
+        { en: "Please sign your name <b>below</b> the dotted line.", gu: "ત&#2754;ટક ર&#2759;ખ&#2750;ન&#2752; ન&#2752;ચ&#2759; તમ&#2750;ર&#2752; સહ&#2752; કર&#2763;." },
+        { en: "The temperature dropped <b>below</b> freezing point.", gu: "ત&#2750;પમ&#2750;ન થ&#2752;જબ&#2751;&#2690;દ&#2753;થ&#2752; ન&#2752;ચ&#2759; ગય&#2753;&#2690;." },
+        { en: "Read the rules given <b>below</b> carefully.", gu: "ન&#2752;ચ&#2759; આપ&#2759;લ&#2750; ન&#2751;યમ&#2763; ધ&#2765;ય&#2750;નથ&#2752; વ&#2750;&#2690;ચ&#2763;." },
+        { en: "The village is situated <b>below</b> the hill station.", gu: "ગ&#2750;મ હ&#2751;લ સ&#2765;ટ&#2759;શનથ&#2752; ન&#2752;ચ&#2750;ણવ&#2750;ળ&#2750; વ&#2751;સ&#2765;ત&#2750;રમ&#2750;&#2690; છ&#2759;." },
+        { en: "His score was <b>below</b> fifty percent.", gu: "ત&#2759;ન&#2763; સ&#2765;ક&#2763;ર પચ&#2750;સ ટક&#2750;થ&#2752; ન&#2752;ચ&#2759; હત&#2763;." },
+        { en: "The valley lies <b>below</b> the steep cliff.", gu: "ઊ&#2690;ડ&#2752; ખ&#2752;ણ ટ&#2759;કર&#2752;થ&#2752; ન&#2752;ચ&#2759; આવ&#2759;લ&#2752; છ&#2759;." },
+        { en: "Write your roll number <b>below</b> the title.", gu: "ટ&#2750;ઇટલન&#2752; ન&#2752;ચ&#2759; તમ&#2750;ર&#2763; ર&#2763;લ ન&#2690;બર લખ&#2763;." },
+        { en: "Fish swim deep <b>below</b> the surface of the sea.", gu: "મ&#2750;છલ&#2752;ઓ દર&#2751;ય&#2750;ન&#2752; સપ&#2750;ટ&#2752;થ&#2752; ન&#2752;ચ&#2759; ઊ&#2690;ડ&#2759; તર&#2759; છ&#2759;." },
+        { en: "The dead leaves fell <b>below</b> the plant.", gu: "સ&#2754;ક&#2750; પ&#2750;&#2690;દડ&#2750; છ&#2763;ડન&#2752; ન&#2752;ચ&#2759; પડ&#2765;ય&#2750;." },
+        { en: "Submarines travel <b>below</b> the water level.", gu: "સબમર&#2752;ન પ&#2750;ણ&#2752;ન&#2752; સપ&#2750;ટ&#2752;થ&#2752; ન&#2752;ચ&#2759; મ&#2753;સ&#2750;ફર&#2752; કર&#2759; છ&#2759;." }
+      ]
+    },
+    behind: {
+      title: "BEHIND (પ&#2750;છળ)", type: "Place",
+      rule: "ક&#2763;ઈ વ&#2765;યક&#2765;ત&#2751; ક&#2759; વસ&#2765;ત&#2753;ન&#2752; પ&#2750;છળન&#2752; બ&#2750;જ&#2753; (ઢ&#2690;ક&#2750;ય&#2759;લ&#2752; સ&#2765;થ&#2751;ત&#2751;) દર&#2765;શ&#2750;વવ&#2750; 'Behind' વપર&#2750;ય.",
+      mode: 'behind',
+      examples: [
+        { en: "The sun disappeared <b>behind</b> dark clouds.", gu: "સ&#2754;ર&#2765;ય ક&#2750;ળ&#2750; વ&#2750;દળ&#2763;ન&#2752; પ&#2750;છળ છ&#2753;પ&#2750;ઈ ગય&#2763;." },
+        { en: "A shy child stood <b>behind</b> mother.", gu: "શરમ&#2750;ળ બ&#2750;ળક મ&#2750;ત&#2750;ન&#2752; પ&#2750;છળ ઊભ&#2753;&#2690; રહ&#2765;ય&#2753;&#2690;." },
+        { en: "There is a green playground <b>behind</b> the school.", gu: "શ&#2750;ળ&#2750;ન&#2752; પ&#2750;છળ રમત&#2763;ન&#2753;&#2690; મ&#2759;દ&#2750;ન છ&#2759;." },
+        { en: "He parked his bicycle <b>behind</b> the garage.", gu: "ત&#2759;ણ&#2759; ગ&#2759;ર&#2759;જ પ&#2750;છળ સ&#2750;યકલ પ&#2750;ર&#2765;ક કર&#2752;." },
+        { en: "Who is standing <b>behind</b> that door?", gu: "ત&#2759; દરવ&#2750;જ&#2750; પ&#2750;છળ ક&#2763;ણ ઊભ&#2753;&#2690; છ&#2759;?" },
+        { en: "The thief hid <b>behind</b> a thick bush.", gu: "ચ&#2763;ર ઘટ&#2750;દ&#2750;ર ઝ&#2750;ડ&#2752; પ&#2750;છળ સ&#2690;ત&#2750;ઈ ગય&#2763;." },
+        { en: "He sat <b>behind</b> me in the examination hall.", gu: "ત&#2759; પર&#2752;ક&#2765;ષ&#2750; ખ&#2690;ડમ&#2750;&#2690; મ&#2750;ર&#2752; પ&#2750;છળ બ&#2759;ઠ&#2763; હત&#2763;." },
+        { en: "Don't leave anyone <b>behind</b> on the school tour.", gu: "શ&#2750;ળ&#2750;ન&#2750; પ&#2765;રવ&#2750;સમ&#2750;&#2690; ક&#2763;ઈન&#2759; પ&#2750;છળ છ&#2763;ડ&#2752; ન દ&#2759;શ&#2763;." },
+        { en: "The teacher stood <b>behind</b> the student to guide.", gu: "શ&#2751;ક&#2765;ષક વ&#2751;દ&#2765;ય&#2750;ર&#2765;થ&#2752;ન&#2759; મ&#2750;ર&#2765;ગદર&#2765;શન આપવ&#2750; પ&#2750;છળ ઊભ&#2750; રહ&#2765;ય&#2750;." },
+        { en: "The moon came out from <b>behind</b> the clouds.", gu: "ચ&#2690;દ&#2765;ર વ&#2750;દળ&#2763;ન&#2752; પ&#2750;છળથ&#2752; બહ&#2750;ર આવ&#2765;ય&#2763;." }
+      ]
+    },
+    in_front: {
+      title: "IN FRONT OF (ન&#2752; આગળ / સ&#2750;મ&#2759;)", type: "Place",
+      rule: "ક&#2763;ઈ વસ&#2765;ત&#2753;, વ&#2765;યક&#2765;ત&#2751; ક&#2759; ઇમ&#2750;રતન&#2752; બ&#2751;લક&#2753;લ સ&#2750;મ&#2759; રહ&#2759;લ&#2752; સ&#2765;થ&#2751;ત&#2751; દર&#2765;શ&#2750;વવ&#2750; વપર&#2750;ય.",
+      mode: 'in_front',
+      examples: [
+        { en: "The school bus stopped <b>in front of</b> the main gate.", gu: "સ&#2765;ક&#2754;લ બસ મ&#2753;ખ&#2765;ય દરવ&#2750;જ&#2750;ન&#2752; સ&#2750;મ&#2759; ઊભ&#2752; રહ&#2752;." },
+        { en: "The teacher is explaining <b>in front of</b> the blackboard.", gu: "શ&#2751;ક&#2765;ષક બ&#2765;લ&#2759;કબ&#2763;ર&#2765;ડન&#2752; સ&#2750;મ&#2759; ઊભ&#2750; રહ&#2752; સમજ&#2750;વ&#2759; છ&#2759;." },
+        { en: "There is a beautiful fountain <b>in front of</b> the garden.", gu: "બગ&#2752;ચ&#2750;ન&#2752; આગળ સ&#2753;&#2690;દર ફ&#2753;વ&#2750;ર&#2763; છ&#2759;." },
+        { en: "Don't park your vehicle <b>in front of</b> the hospital.", gu: "હ&#2763;સ&#2765;પ&#2751;ટલન&#2752; સ&#2750;મ&#2759; તમ&#2750;ર&#2753;&#2690; વ&#2750;હન પ&#2750;ર&#2765;ક ન કર&#2763;." },
+        { en: "He stood nervous <b>in front of</b> the microphone.", gu: "ત&#2759; મ&#2750;ઇક&#2765;ર&#2763;ફ&#2763;નન&#2752; સ&#2750;મ&#2759; ગભર&#2750;ય&#2759;લ&#2763; ઊભ&#2763; રહ&#2765;ય&#2763;." },
+        { en: "A huge banyan tree stands <b>in front of</b> the temple.", gu: "મ&#2690;દ&#2751;રન&#2752; આગળ એક વ&#2751;શ&#2750;ળ વડન&#2753;&#2690; ઝ&#2750;ડ છ&#2759;." },
+        { en: "She sat <b>in front of</b> the computer for online test.", gu: "ત&#2759;ણ&#2752; ઓનલ&#2750;ઈન ટ&#2759;સ&#2765;ટ મ&#2750;ટ&#2759; કમ&#2765;પ&#2765;ય&#2753;ટર સ&#2750;મ&#2759; બ&#2759;ઠ&#2752;." },
+        { en: "A police car was moving <b>in front of</b> the bus.", gu: "પ&#2763;લ&#2752;સ ક&#2750;ર બસન&#2752; આગળ ચ&#2750;લ&#2752; રહ&#2752; હત&#2752;." },
+        { en: "Put the dustbin <b>in front of</b> the entrance.", gu: "પ&#2765;રવ&#2759;શદ&#2765;વ&#2750;રન&#2752; આગળ કચર&#2750;પ&#2759;ટ&#2752; મ&#2754;ક&#2763;." },
+        { en: "The student presented the project <b>in front of</b> the judges.", gu: "વ&#2751;દ&#2765;ય&#2750;ર&#2765;થ&#2752;એ જજ&#2763;ન&#2752; સ&#2750;મ&#2759; પ&#2765;ર&#2763;જ&#2759;ક&#2765;ટ રજ&#2754; કર&#2765;ય&#2763;." }
+      ]
+    },
+    between: {
+      title: "BETWEEN (બ&#2759;ન&#2752; વચ&#2765;ચ&#2759;)", type: "Place",
+      rule: "મ&#2750;ત&#2765;ર બ&#2759; વ&#2765;યક&#2765;ત&#2751;, વસ&#2765;ત&#2753; ક&#2759; સ&#2765;થળન&#2752; મધ&#2765;યમ&#2750;&#2690; રહ&#2759;લ&#2752; સ&#2765;થ&#2751;ત&#2751; મ&#2750;ટ&#2759; વપર&#2750;ય.",
+      mode: 'between',
+      examples: [
+        { en: "Anand district lies <b>between</b> Vadodara and Ahmedabad.", gu: "આણ&#2690;દ જ&#2751;લ&#2765;લ&#2763; વડ&#2763;દર&#2750; અન&#2759; અમદ&#2750;વ&#2750;દ વચ&#2765;ચ&#2759; આવ&#2759;લ&#2763; છ&#2759;." },
+        { en: "The child was holding hands <b>between</b> father and mother.", gu: "બ&#2750;ળક&#2759; મ&#2750;ત&#2750; અન&#2759; પ&#2751;ત&#2750; વચ&#2765;ચ&#2759; બ&#2690;ન&#2759;ન&#2750; હ&#2750;થ પકડ&#2765;ય&#2750; હત&#2750;." },
+        { en: "School recess is <b>between</b> 11:00 AM and 11:30 AM.", gu: "શ&#2750;ળ&#2750;ન&#2752; ર&#2751;સ&#2759;સ ૧૧:૦૦ અન&#2759; ૧૧:૩૦ વ&#2750;ગ&#2765;ય&#2750;ન&#2752; વચ&#2765;ચ&#2759; છ&#2759;." },
+        { en: "The cricket ball passed <b>between</b> the two fielders.", gu: "દડ&#2763; બ&#2759; ફ&#2751;લ&#2765;ડર&#2763;ન&#2752; વચ&#2765;ચ&#2759;થ&#2752; ન&#2752;કળ&#2752; ગય&#2763;." },
+        { en: "Divide this red apple equally <b>between</b> two brothers.", gu: "આ સફરજન બ&#2759; ભ&#2750;ઈઓ વચ&#2765;ચ&#2759; સરખ&#2759; ભ&#2750;ગ&#2759; વહ&#2759;&#2690;ચ&#2763;." },
+        { en: "Keep a distance <b>between</b> the two study desks.", gu: "બ&#2759; ભણવ&#2750;ન&#2750; બ&#2759;ન&#2765;ચ વચ&#2765;ચ&#2759; અ&#2690;તર ર&#2750;ખ&#2763;." },
+        { en: "There is friendly match <b>between</b> Class 9 and Class 10.", gu: "ધ&#2763;રણ ૯ અન&#2759; ૧૦ વચ&#2765;ચ&#2759; મ&#2760;ત&#2765;ર&#2752;પ&#2754;ર&#2765;ણ મ&#2759;ચ છ&#2759;." },
+        { en: "The umpire stood exactly <b>between</b> the two wickets.", gu: "અમ&#2765;પ&#2750;યર બ&#2690;ન&#2759; વ&#2751;ક&#2759;ટ&#2763;ન&#2752; બર&#2750;બર વચ&#2765;ચ&#2759; ઊભ&#2750; રહ&#2765;ય&#2750;." },
+        { en: "Insert a comma <b>between</b> the two words.", gu: "બ&#2759; શબ&#2765;દ&#2763;ન&#2752; વચ&#2765;ચ&#2759; અલ&#2765;પવ&#2751;ર&#2750;મ મ&#2754;ક&#2763;." },
+        { en: "The river flows <b>between</b> Gujarat and Maharashtra.", gu: "નદ&#2752; ગ&#2753;જર&#2750;ત અન&#2759; મહ&#2750;ર&#2750;ષ&#2765;ટ&#2765;ર વચ&#2765;ચ&#2759; વહ&#2759; છ&#2759;." }
+      ]
+    },
+    among: {
+      title: "AMONG (બ&#2759; કરત&#2750;&#2690; વધ&#2750;ર&#2759; લ&#2763;ક&#2763;/વસ&#2765;ત&#2753;ઓ વચ&#2765;ચ&#2759;)", type: "Place",
+      rule: "સમ&#2754;હ, ટ&#2763;ળ&#2753;&#2690; ક&#2759; બ&#2759;થ&#2752; વધ&#2753; વ&#2765;યક&#2765;ત&#2751;ઓ વચ&#2765;ચ&#2759; સ&#2765;થ&#2751;ત&#2751; દર&#2765;શ&#2750;વવ&#2750; 'Among' વપર&#2750;ય.",
+      mode: 'among',
+      examples: [
+        { en: "Distribute the science project books <b>among</b> all students.", gu: "બધ&#2750; વ&#2751;દ&#2765;ય&#2750;ર&#2765;થ&#2752;ઓ વચ&#2765;ચ&#2759; વ&#2751;જ&#2765;ઞ&#2750;ન પ&#2765;ર&#2763;જ&#2759;ક&#2765;ટન&#2752; બ&#2753;ક&#2765;સ વહ&#2759;&#2690;ચ&#2763;." },
+        { en: "The red flower stands out <b>among</b> the green leaves.", gu: "લ&#2752;લ&#2750; પ&#2750;&#2690;દડ&#2750;ઓ વચ&#2765;ચ&#2759; લ&#2750;લ ફ&#2754;લ અલગ તર&#2752; આવ&#2759; છ&#2759;." },
+        { en: "He felt completely relaxed <b>among</b> his close friends.", gu: "ત&#2759;ણ&#2759; મ&#2751;ત&#2765;ર&#2763; વચ&#2765;ચ&#2759; સ&#2690;પ&#2754;ર&#2765;ણ હળવ&#2750;શ અન&#2753;ભવ&#2752;." },
+        { en: "She found her misplaced pen <b>among</b> a heap of papers.", gu: "ક&#2750;ગળ&#2763;ન&#2750; ઢગલ&#2750; વચ&#2765;ચ&#2759;થ&#2752; ત&#2759;ણ&#2752;ન&#2759; પ&#2759;ન મળ&#2752; આવ&#2752;." },
+        { en: "Divide the championship prize money <b>among</b> team players.", gu: "ટ&#2752;મન&#2750; ખ&#2759;લ&#2750;ડ&#2752;ઓ વચ&#2765;ચ&#2759; ઈન&#2750;મન&#2752; રકમ વહ&#2759;&#2690;ચ&#2763;." },
+        { en: "A small bird was singing merrily <b>among</b> tree branches.", gu: "ઝ&#2750;ડન&#2752; ડ&#2750;ળ&#2752;ઓ વચ&#2765;ચ&#2759; એક ન&#2750;ન&#2753;&#2690; પક&#2765;ષ&#2752; મધ&#2753;ર ગ&#2750;ત&#2753;&#2690; હત&#2753;&#2690;." },
+        { en: "The kind teacher walked <b>among</b> the curious children.", gu: "શ&#2751;ક&#2765;ષક ઉત&#2765;સ&#2753;ક બ&#2750;ળક&#2763; વચ&#2765;ચ&#2759; ચ&#2750;લ&#2765;ય&#2750;." },
+        { en: "There was healthy discussion <b>among</b> committee members.", gu: "કમ&#2751;ટ&#2752;ન&#2750; સભ&#2765;ય&#2763; વચ&#2765;ચ&#2759; સ&#2765;વસ&#2765;થ ચર&#2765;ચ&#2750; થઈ." },
+        { en: "He is respected as the leader <b>among</b> village farmers.", gu: "ગ&#2750;મન&#2750; ખ&#2759;ડ&#2754;ત&#2763; વચ&#2765;ચ&#2759; ત&#2759;ઓ આગ&#2759;વ&#2750;ન તર&#2752;ક&#2759; આદરણ&#2752;ય છ&#2759;." },
+        { en: "A tiny hut was hidden <b>among</b> tall pine trees.", gu: "ઊ&#2690;ચ&#2750; પ&#2750;ઇન વ&#2755;ક&#2765;ષ&#2763; વચ&#2765;ચ&#2759; ન&#2750;ન&#2752; ઝ&#2754;&#2690;પડ&#2752; છ&#2753;પ&#2750;ય&#2759;લ&#2752; હત&#2752;." }
+      ]
+    },
+    at_time: {
+      title: "AT (ચ&#2763;ક&#2765;કસ ઘડ&#2751;ય&#2750;ળ સમય)", type: "Time",
+      rule: "ઘડ&#2751;ય&#2750;ળન&#2763; ચ&#2763;ક&#2765;કસ સમય (5 PM), ર&#2750;ત (at night) ક&#2759; ચ&#2763;ક&#2765;કસ ક&#2765;ષણ મ&#2750;ટ&#2759; વપર&#2750;ય.",
+      mode: 'graphic', icon: '&#9200;', cap: 'at 7:30 AM / at Sunset', sub: 'ચ&#2763;ક&#2765;કસ સમય બ&#2751;&#2690;દ&#2753; (Point of Time)',
+      examples: [
+        { en: "Our school morning assembly starts sharp <b>at</b> 7:30 AM.", gu: "પ&#2765;ર&#2750;ર&#2765;થન&#2750; સવ&#2750;ર&#2759; ૭:૩૦ વ&#2750;ગ&#2765;ય&#2759; શર&#2754; થ&#2750;ય છ&#2759;." },
+        { en: "Farmers return peacefully home <b>at</b> sunset.", gu: "ખ&#2759;ડ&#2754;ત&#2763; સ&#2754;ર&#2765;ય&#2750;સ&#2765;ત સમય&#2759; શ&#2750;&#2690;ત&#2751;થ&#2752; ઘર&#2759; ફર&#2759; છ&#2759;." },
+        { en: "The stars shine brightly <b>at</b> night.", gu: "ર&#2750;ત&#2765;ર&#2759; ત&#2750;ર&#2750;ઓ ત&#2759;જસ&#2765;વ&#2752; ચમક&#2759; છ&#2759;." },
+        { en: "The afternoon bell rings loudly <b>at</b> 12:45 PM.", gu: "બપ&#2763;ર&#2759; ૧૨:૪૫ વ&#2750;ગ&#2765;ય&#2759; બ&#2759;લ વ&#2750;ગ&#2759; છ&#2759;." },
+        { en: "We celebrate with sweets <b>at</b> Diwali.", gu: "અમ&#2759; દ&#2751;વ&#2750;ળ&#2752;એ મ&#2752;ઠ&#2750;ઈઓથ&#2752; ઉજવણ&#2752; કર&#2752;એ છ&#2752;એ." },
+        { en: "I wake up early <b>at</b> 6:00 AM daily.", gu: "હ&#2753;&#2690; દરર&#2763;જ સવ&#2750;ર&#2759; ૬:૦૦ વ&#2750;ગ&#2765;ય&#2759; વહ&#2759;લ&#2763; ઊઠ&#2753;&#2690; છ&#2753;&#2690;." },
+        { en: "The doctor arrives <b>at</b> noon for checkup.", gu: "ડ&#2761;ક&#2765;ટર બપ&#2763;ર&#2759; તપ&#2750;સ મ&#2750;ટ&#2759; આવ&#2759; છ&#2759;." },
+        { en: "Train arrives on platform <b>at</b> midnight.", gu: "ટ&#2765;ર&#2759;ન મધ&#2765;યર&#2750;ત&#2765;ર&#2751;એ પ&#2765;લ&#2759;ટફ&#2763;ર&#2765;મ પર પહ&#2763;&#2690;ચ&#2759; છ&#2759;." },
+        { en: "He was silent <b>at</b> that critical moment.", gu: "ત&#2759; ત&#2759; ન&#2751;ર&#2765;ણ&#2750;યક ક&#2765;ષણ&#2759; એકદમ શ&#2750;&#2690;ત હત&#2763;." },
+        { en: "Students have their lunch <b>at</b> recess time.", gu: "વ&#2751;દ&#2765;ય&#2750;ર&#2765;થ&#2752;ઓ ર&#2751;સ&#2759;સન&#2750; સમય&#2759; ન&#2750;સ&#2765;ત&#2763; કર&#2759; છ&#2759;." }
+      ]
+    },
+    on_day: {
+      title: "ON (વ&#2750;ર અથવ&#2750; ચ&#2763;ક&#2765;કસ ત&#2750;ર&#2752;ખ)", type: "Time",
+      rule: "અઠવ&#2750;ડ&#2751;ય&#2750;ન&#2750; વ&#2750;ર (on Monday) અન&#2759; ચ&#2763;ક&#2765;કસ ત&#2750;ર&#2752;ખ&#2763; મ&#2750;ટ&#2759; વપર&#2750;ય.",
+      mode: 'graphic', icon: '📅', cap: 'on Saturday / on 15th August', sub: 'ચ&#2763;ક&#2765;કસ દ&#2751;વસ અન&#2759; ત&#2750;ર&#2752;ખ',
+      examples: [
+        { en: "We organize a special science quiz <b>on</b> every Saturday.", gu: "અમ&#2759; દર શન&#2751;વ&#2750;ર&#2759; વ&#2751;જ&#2765;ઞ&#2750;ન ક&#2765;વ&#2751;ઝ ય&#2763;જ&#2752;એ છ&#2752;એ." },
+        { en: "India became independent <b>on</b> 15th August, 1947.", gu: "ભ&#2750;રત ૧૫મ&#2752; ઓગસ&#2765;ટ, ૧૯૪૭ ન&#2750; ર&#2763;જ આઝ&#2750;દ થય&#2753;&#2690;." },
+        { en: "Schools celebrate Republic Day <b>on</b> 26th January.", gu: "શ&#2750;ળ&#2750;ઓ ૨૬મ&#2752; જ&#2750;ન&#2765;ય&#2753;આર&#2752;એ પ&#2765;રજ&#2750;સત&#2765;ત&#2750;ક દ&#2751;ન ઉજવ&#2759; છ&#2759;." },
+        { en: "The final exam starts <b>on</b> next Monday.", gu: "વ&#2750;ર&#2765;ષ&#2751;ક પર&#2752;ક&#2765;ષ&#2750; આવત&#2750; સ&#2763;મવ&#2750;ર&#2759; શર&#2754; થ&#2750;ય છ&#2759;." },
+        { en: "I celebrate my birthday <b>on</b> 10th October.", gu: "હ&#2753;&#2690; ૧૦મ&#2752; ઓક&#2765;ટ&#2763;બર&#2759; મ&#2750;ર&#2763; જન&#2765;મદ&#2751;વસ ઉજવ&#2753;&#2690; છ&#2753;&#2690;." },
+        { en: "Our school has sports day <b>on</b> Friday.", gu: "શ&#2750;ળ&#2750;મ&#2750;&#2690; શ&#2753;ક&#2765;રવ&#2750;ર&#2759; રમતગમત દ&#2751;વસ છ&#2759;." },
+        { en: "Gandhi Jayanti is celebrated <b>on</b> 2nd October.", gu: "ગ&#2750;&#2690;ધ&#2752; જય&#2690;ત&#2751; ૨જ&#2752; ઓક&#2765;ટ&#2763;બર&#2759; ઉજવ&#2750;ય છ&#2759;." },
+        { en: "He bought a new bicycle <b>on</b> Dhanteras.", gu: "ત&#2759;ણ&#2759; ધનત&#2759;રસ&#2759; નવ&#2752; સ&#2750;યકલ ખર&#2752;દ&#2752;." },
+        { en: "We will go for an educational picnic <b>on</b> Sunday.", gu: "અમ&#2759; રવ&#2751;વ&#2750;ર&#2759; શ&#2760;ક&#2765;ષણ&#2751;ક પ&#2765;રવ&#2750;સ&#2759; જઈશ&#2753;&#2690;." },
+        { en: "World Environment Day is observed <b>on</b> 5th June.", gu: "૫મ&#2752; જ&#2754;ન&#2759; વ&#2751;શ&#2765;વ પર&#2765;ય&#2750;વરણ દ&#2751;વસ મન&#2750;વ&#2750;ય છ&#2759;." }
+      ]
+    },
+    in_year: {
+      title: "IN (લ&#2750;&#2690;બ&#2763; સમયગ&#2750;ળ&#2763; - મહ&#2751;ન&#2763;/વર&#2765;ષ/ઋત&#2753;)", type: "Time",
+      rule: "મહ&#2751;ન&#2750;ઓ, વર&#2765;ષ&#2763;, ઋત&#2753;ઓ ક&#2759; સવ&#2750;ર/સ&#2750;&#2690;જ જ&#2759;વ&#2750; લ&#2750;&#2690;બ&#2750; ગ&#2750;ળ&#2750; મ&#2750;ટ&#2759; વપર&#2750;ય.",
+      mode: 'graphic', icon: '🗓&#65039;', cap: 'in June / in 2026', sub: 'મહ&#2751;ન&#2763;, ઋત&#2753; ક&#2759; આખ&#2753;&#2690; વર&#2765;ષ',
+      examples: [
+        { en: "Schools in Gujarat reopen <b>in</b> June.", gu: "ગ&#2753;જર&#2750;તમ&#2750;&#2690; શ&#2750;ળ&#2750;ઓ જ&#2754;ન મહ&#2751;ન&#2750;મ&#2750;&#2690; ખ&#2753;લ&#2759; છ&#2759;." },
+        { en: "Our digital smart boards started working <b>in</b> 2026.", gu: "અમ&#2750;ર&#2752; શ&#2750;ળ&#2750;ન&#2750; સ&#2765;મ&#2750;ર&#2765;ટ બ&#2763;ર&#2765;ડ ૨૦૨૬મ&#2750;&#2690; શર&#2754; થય&#2750;." },
+        { en: "It rains heavily <b>in</b> monsoon season.", gu: "ચ&#2763;મ&#2750;સ&#2750;ન&#2752; ઋત&#2753;મ&#2750;&#2690; ભ&#2750;ર&#2759; વરસ&#2750;દ પડ&#2759; છ&#2759;." },
+        { en: "We do yoga practice <b>in</b> the morning.", gu: "અમ&#2759; સવ&#2750;ર&#2759; ય&#2763;ગ&#2750;ભ&#2765;ય&#2750;સ કર&#2752;એ છ&#2752;એ." },
+        { en: "It feels cold and breezy <b>in</b> December.", gu: "ડ&#2751;સ&#2759;મ&#2765;બરમ&#2750;&#2690; ઠ&#2690;ડ&#2752; અન&#2759; પવનન&#2763; અન&#2753;ભવ થ&#2750;ય છ&#2759;." },
+        { en: "Mangoes ripen naturally <b>in</b> summer.", gu: "ઉન&#2750;ળ&#2750;મ&#2750;&#2690; ક&#2759;ર&#2752; ક&#2753;દરત&#2752; ર&#2752;ત&#2759; પ&#2750;ક&#2759; છ&#2759;." },
+        { en: "Man first landed on the moon <b>in</b> 1969.", gu: "મ&#2750;ણસ સ&#2764;પ&#2765;રથમ ૧૯૬૯ મ&#2750;&#2690; ચ&#2690;દ&#2765;ર પર પહ&#2763;&#2690;ચ&#2765;ય&#2763;." },
+        { en: "Flowers bloom beautifully <b>in</b> spring.", gu: "વસ&#2690;તઋત&#2753;મ&#2750;&#2690; ફ&#2754;લ&#2763; સ&#2753;&#2690;દર ર&#2752;ત&#2759; ખ&#2752;લ&#2759; છ&#2759;." },
+        { en: "Students prepare for board exams <b>in</b> March.", gu: "વ&#2751;દ&#2765;ય&#2750;ર&#2765;થ&#2752;ઓ મ&#2750;ર&#2765;ચ મહ&#2751;ન&#2750;મ&#2750;&#2690; બ&#2763;ર&#2765;ડ પર&#2752;ક&#2765;ષ&#2750;ન&#2752; ત&#2760;ય&#2750;ર&#2752; કર&#2759; છ&#2759;." },
+        { en: "We enjoy walking in the garden <b>in</b> the evening.", gu: "અમ&#2759; સ&#2750;&#2690;જ&#2759; બગ&#2752;ચ&#2750;મ&#2750;&#2690; ચ&#2750;લવ&#2750;ન&#2763; આન&#2690;દ લઈએ છ&#2752;એ." }
+      ]
+    },
+    since: {
+      title: "SINCE (ક&#2765;ર&#2751;ય&#2750; શર&#2754; થવ&#2750;ન&#2763; ચ&#2763;ક&#2765;કસ સમય)", type: "Time",
+      rule: "ભ&#2754;તક&#2750;ળન&#2750; ક&#2763;ઈ ચ&#2763;ક&#2765;કસ બ&#2751;&#2690;દ&#2753;થ&#2752; ક&#2765;ર&#2751;ય&#2750; શર&#2754; થઈન&#2759; હજ&#2753; ચ&#2750;લ&#2753; હ&#2763;ય ત&#2765;ય&#2750;ર&#2759; વપર&#2750;ય.",
+      mode: 'graphic', icon: '📍', cap: 'since 2012 / since morning', sub: 'શર&#2754;આતન&#2753;&#2690; બ&#2751;&#2690;દ&#2753; (Point of Time)',
+      examples: [
+        { en: "Alpesh Sir has been teaching science <b>since</b> 2012.", gu: "અલ&#2765;પ&#2759;શ સર ૨૦૧૨ થ&#2752; વ&#2751;જ&#2765;ઞ&#2750;ન ભણ&#2750;વ&#2752; રહ&#2765;ય&#2750; છ&#2759;." },
+        { en: "It has been raining continuously <b>since</b> 6 AM.", gu: "સવ&#2750;ર&#2759; ૬ વ&#2750;ગ&#2765;ય&#2750;થ&#2752; સતત વરસ&#2750;દ પડ&#2752; રહ&#2765;ય&#2763; છ&#2759;." },
+        { en: "She has been studying in this school <b>since</b> Grade 1.", gu: "ત&#2759;ણ&#2752; ધ&#2763;રણ ૧ થ&#2752; આ શ&#2750;ળ&#2750;મ&#2750;&#2690; અભ&#2765;ય&#2750;સ કર&#2752; રહ&#2752; છ&#2759;." },
+        { en: "India has been progressing rapidly <b>since</b> 1947.", gu: "ભ&#2750;રત ૧૯૪૭ થ&#2752; ઝડપથ&#2752; પ&#2765;રગત&#2751; કર&#2752; રહ&#2765;ય&#2753;&#2690; છ&#2759;." },
+        { en: "I have not seen my village friend <b>since</b> Monday.", gu: "મ&#2759;&#2690; સ&#2763;મવ&#2750;રથ&#2752; મ&#2750;ર&#2750; ગ&#2750;મન&#2750; મ&#2751;ત&#2765;રન&#2759; જ&#2763;ય&#2763; નથ&#2752;." },
+        { en: "The lab has been open <b>since</b> early morning.", gu: "લ&#2759;બ વહ&#2759;લ&#2752; સવ&#2750;રથ&#2752; ખ&#2753;લ&#2765;લ&#2752; છ&#2759;." },
+        { en: "He has lived peacefully in Anand <b>since</b> childhood.", gu: "ત&#2759; બ&#2750;ળપણથ&#2752; આણ&#2690;દમ&#2750;&#2690; શ&#2750;&#2690;ત&#2751;થ&#2752; રહ&#2759; છ&#2759;." },
+        { en: "They have been practicing dance <b>since</b> yesterday.", gu: "ત&#2759;ઓ ગઈક&#2750;લથ&#2752; ડ&#2750;ન&#2765;સ પ&#2765;ર&#2759;ક&#2765;ટ&#2751;સ કર&#2752; રહ&#2765;ય&#2750; છ&#2759;." },
+        { en: "The clock has stopped working <b>since</b> noon.", gu: "બપ&#2763;રથ&#2752; ઘડ&#2751;ય&#2750;ળ બ&#2690;ધ થઈ ગઈ છ&#2759;." },
+        { en: "The shop has been famous <b>since</b> 1995.", gu: "આ દ&#2753;ક&#2750;ન ૧૯૯૫ થ&#2752; પ&#2765;રખ&#2765;ય&#2750;ત છ&#2759;." }
+      ]
+    },
+    for_time: {
+      title: "FOR (સમયન&#2752; ક&#2753;લ ગણતર&#2752;/અવધ&#2751;)", type: "Time",
+      rule: "ક&#2765;ર&#2751;ય&#2750; ક&#2759;ટલ&#2763; સમય સ&#2753;ધ&#2752; ચ&#2750;લ&#2752; (ક&#2753;લ કલ&#2750;ક&#2763;, દ&#2751;વસ&#2763;, વર&#2765;ષ&#2763;) ત&#2759; દર&#2765;શ&#2750;વવ&#2750;.",
+      mode: 'graphic', icon: '&#9203;', cap: 'for 2 hours / for 3 years', sub: 'સમયન&#2752; ક&#2753;લ અવધ&#2751; (Period of Time)',
+      examples: [
+        { en: "The students practiced sports <b>for</b> two hours.", gu: "વ&#2751;દ&#2765;ય&#2750;ર&#2765;થ&#2752;ઓએ બ&#2759; કલ&#2750;ક રમતગમતન&#2752; પ&#2765;ર&#2759;ક&#2765;ટ&#2751;સ કર&#2752;." },
+        { en: "He has stayed in the school hostel <b>for</b> three years.", gu: "ત&#2759; ત&#2765;રણ વર&#2765;ષ મ&#2750;ટ&#2759; શ&#2750;ળ&#2750;ન&#2752; હ&#2763;સ&#2765;ટ&#2759;લમ&#2750;&#2690; રહ&#2765;ય&#2763; છ&#2759;." },
+        { en: "Wait here patiently <b>for</b> ten minutes.", gu: "અહ&#2752;&#2690; દસ મ&#2751;ન&#2751;ટ મ&#2750;ટ&#2759; ધ&#2752;રજથ&#2752; ર&#2750;હ જ&#2753;ઓ." },
+        { en: "The science exhibition remained open <b>for</b> five days.", gu: "વ&#2751;જ&#2765;ઞ&#2750;ન પ&#2765;રદર&#2765;શન પ&#2750;&#2690;ચ દ&#2751;વસ મ&#2750;ટ&#2759; ખ&#2753;લ&#2765;લ&#2753;&#2690; રહ&#2765;ય&#2753;&#2690;." },
+        { en: "I studied English grammar <b>for</b> one hour today.", gu: "મ&#2759;&#2690; આજ&#2759; એક કલ&#2750;ક મ&#2750;ટ&#2759; અ&#2690;ગ&#2765;ર&#2759;જ&#2752; ગ&#2765;ર&#2750;મર વ&#2750;&#2690;ચ&#2765;ય&#2753;&#2690;." },
+        { en: "The patient slept peacefully <b>for</b> eight hours.", gu: "દર&#2765;દ&#2752; આઠ કલ&#2750;ક મ&#2750;ટ&#2759; શ&#2750;&#2690;ત&#2751;થ&#2752; ઊ&#2690;ઘ&#2765;ય&#2763;." },
+        { en: "Farmers watered the crop field <b>for</b> a whole week.", gu: "ખ&#2759;ડ&#2754;ત&#2763;એ આખ&#2750; અઠવ&#2750;ડ&#2751;ય&#2750; મ&#2750;ટ&#2759; પ&#2750;કન&#2759; પ&#2750;ણ&#2752; પ&#2750;ય&#2753;&#2690;." },
+        { en: "She has been absent <b>for</b> four days.", gu: "ત&#2759;ણ&#2752; ચ&#2750;ર દ&#2751;વસથ&#2752; ગ&#2759;રહ&#2750;જર છ&#2759;." },
+        { en: "We traveled in train <b>for</b> twelve hours.", gu: "અમ&#2759; બ&#2750;ર કલ&#2750;ક મ&#2750;ટ&#2759; ટ&#2765;ર&#2759;નમ&#2750;&#2690; મ&#2753;સ&#2750;ફર&#2752; કર&#2752;." },
+        { en: "Boil the herbal tea <b>for</b> five minutes.", gu: "હર&#2765;બલ ચ&#2750;ન&#2759; પ&#2750;&#2690;ચ મ&#2751;ન&#2751;ટ મ&#2750;ટ&#2759; ઉક&#2750;ળ&#2763;." }
+      ]
+    },
+    during: {
+      title: "DURING (ક&#2763;ઈ ઘટન&#2750; ચ&#2750;લ&#2753; હ&#2763;ય ત&#2759; દરમ&#2751;ય&#2750;ન)", type: "Time",
+      rule: "ક&#2763;ઈ ચ&#2763;ક&#2765;કસ ક&#2750;ર&#2765;યક&#2765;રમ ક&#2759; ઘટન&#2750; ચ&#2750;લ&#2752; રહ&#2752; હ&#2763;ય ત&#2759; સમયગ&#2750;ળ&#2750; દરમ&#2751;ય&#2750;ન.",
+      mode: 'graphic', icon: '&#9208;&#65039;', cap: 'during exam / during vacation', sub: 'ઘટન&#2750; દરમ&#2751;ય&#2750;ન (Throughout an Event)',
+      examples: [
+        { en: "Students must maintain silence <b>during</b> examination.", gu: "પર&#2752;ક&#2765;ષ&#2750; દરમ&#2751;ય&#2750;ન વ&#2751;દ&#2765;ય&#2750;ર&#2765;થ&#2752;ઓએ શ&#2750;&#2690;ત&#2751; જ&#2750;ળવવ&#2752; જ&#2763;ઈએ." },
+        { en: "We visited Regional Science Centre <b>during</b> vacation.", gu: "અમ&#2759; વ&#2759;ક&#2759;શન દરમ&#2751;ય&#2750;ન સ&#2750;યન&#2765;સ સ&#2759;ન&#2765;ટર ગય&#2750;." },
+        { en: "Do not use mobile phones <b>during</b> class lecture.", gu: "વર&#2765;ગ લ&#2759;ક&#2765;ચર દરમ&#2751;ય&#2750;ન મ&#2763;બ&#2750;ઇલ ફ&#2763;ન ન વ&#2750;પર&#2763;." },
+        { en: "Many birds migrate to Gujarat <b>during</b> winter.", gu: "શ&#2751;ય&#2750;ળ&#2750; દરમ&#2751;ય&#2750;ન ઘણ&#2750; પક&#2765;ષ&#2752;ઓ ગ&#2753;જર&#2750;તમ&#2750;&#2690; સ&#2765;થળ&#2750;&#2690;તર કર&#2759; છ&#2759;." },
+        { en: "It rained heavily <b>during</b> the cricket match.", gu: "ક&#2765;ર&#2751;ક&#2759;ટ મ&#2759;ચ દરમ&#2751;ય&#2750;ન ધ&#2763;ધમ&#2750;ર વરસ&#2750;દ પડ&#2765;ય&#2763;." },
+        { en: "Eat healthy fruits <b>during</b> summer to stay hydrated.", gu: "ઉન&#2750;ળ&#2750; દરમ&#2751;ય&#2750;ન ત&#2750;જગ&#2752; મ&#2750;ટ&#2759; સ&#2765;વસ&#2765;થ ફળ&#2763; ખ&#2750;ઓ." },
+        { en: "People stay indoors <b>during</b> a severe cyclone.", gu: "ભ&#2750;ર&#2759; વ&#2750;વ&#2750;ઝ&#2763;ડ&#2750; દરમ&#2751;ય&#2750;ન લ&#2763;ક&#2763; ઘરમ&#2750;&#2690; રહ&#2759; છ&#2759;." },
+        { en: "He took neat notes <b>during</b> the seminar.", gu: "ત&#2759;ણ&#2759; સ&#2759;મ&#2751;ન&#2750;ર દરમ&#2751;ય&#2750;ન સ&#2753;વ&#2750;ચ&#2765;ય ન&#2763;&#2690;ધ લ&#2752;ધ&#2752;." },
+        { en: "Enjoy festive music <b>during</b> Navratri festival.", gu: "નવર&#2750;ત&#2765;ર&#2752; પર&#2765;વ દરમ&#2751;ય&#2750;ન ઉત&#2765;સવ&#2752; સ&#2690;ગ&#2752;તન&#2763; આન&#2690;દ મ&#2750;ણ&#2763;." },
+        { en: "The lights suddenly went off <b>during</b> the storm.", gu: "ત&#2763;ફ&#2750;ન દરમ&#2751;ય&#2750;ન અચ&#2750;નક લ&#2750;ઈટ&#2763; જત&#2752; રહ&#2752;." }
+      ]
+    },
+    into: {
+      title: "INTO (બહ&#2750;રથ&#2752; અ&#2690;દર તરફ ગત&#2751; કરવ&#2752;)", type: "Direction",
+      rule: "બહ&#2750;રથ&#2752; અ&#2690;દર તરફ જત&#2752; હ&#2751;લચ&#2750;લ ક&#2759; ગત&#2751; દર&#2765;શ&#2750;વવ&#2750; વપર&#2750;ય.",
+      mode: 'into',
+      examples: [
+        { en: "The teacher walked proudly <b>into</b> the classroom.", gu: "શ&#2751;ક&#2765;ષક ગ&#2764;રવ સ&#2750;થ&#2759; વર&#2765;ગખ&#2690;ડન&#2752; અ&#2690;દર પ&#2765;રવ&#2759;શ&#2765;ય&#2750;." },
+        { en: "The boy dived <b>into</b> the fresh village pond.", gu: "છ&#2763;કર&#2750;એ ગ&#2750;મન&#2750; તળ&#2750;વમ&#2750;&#2690; ક&#2754;દક&#2763; મ&#2750;ર&#2765;ય&#2763;." },
+        { en: "Pour hot milk <b>into</b> the clean cup.", gu: "ગરમ દ&#2754;ધ સ&#2765;વચ&#2765;છ કપન&#2752; અ&#2690;દર ર&#2759;ડ&#2763;." },
+        { en: "The little rabbit ran fast <b>into</b> its hole.", gu: "ન&#2750;ન&#2753;&#2690; સસલ&#2753;&#2690; દ&#2763;ડ&#2752;ન&#2759; પ&#2763;ત&#2750;ન&#2750; દરન&#2752; અ&#2690;દર ગય&#2753;&#2690;." },
+        { en: "The driver put the car keys <b>into</b> his pocket.", gu: "ડ&#2765;ર&#2750;ઇવર&#2759; ક&#2750;રન&#2752; ચ&#2750;વ&#2752;ઓ ખ&#2751;સ&#2765;સ&#2750;મ&#2750;&#2690; મ&#2754;ક&#2752;." },
+        { en: "Water droplets seeped <b>into</b> dry soil.", gu: "પ&#2750;ણ&#2752;ન&#2750; ટ&#2752;પ&#2750;&#2690; સ&#2754;ક&#2752; જમ&#2752;નન&#2752; અ&#2690;દર ઉતર&#2765;ય&#2750;." },
+        { en: "Translate this sentence <b>into</b> simple Gujarati.", gu: "આ વ&#2750;ક&#2765;યન&#2753;&#2690; સરળ ગ&#2753;જર&#2750;ત&#2752;મ&#2750;&#2690; ર&#2754;પ&#2750;&#2690;તર કર&#2763;." },
+        { en: "The train entered <b>into</b> the dark tunnel.", gu: "ટ&#2765;ર&#2759;ન અ&#2690;ધ&#2750;ર&#2752; ટનલન&#2752; અ&#2690;દર પ&#2765;રવ&#2759;શ&#2752;." },
+        { en: "Throw the scrap papers <b>into</b> the dustbin.", gu: "નક&#2750;મ&#2750; ક&#2750;ગળ&#2763; કચર&#2750;પ&#2759;ટ&#2752;ન&#2752; અ&#2690;દર ન&#2750;ખ&#2763;." },
+        { en: "He changed his clothes <b>into</b> school uniform.", gu: "ત&#2759;ણ&#2759; કપડ&#2750;&#2690; બદલ&#2752;ન&#2759; સ&#2765;ક&#2754;લ ય&#2753;ન&#2751;ફ&#2763;ર&#2765;મ પહ&#2759;ર&#2765;ય&#2763;." }
+      ]
+    },
+    out_of: {
+      title: "OUT OF (અ&#2690;દરથ&#2752; બહ&#2750;ર તરફ ગત&#2751;)", type: "Direction",
+      rule: "ક&#2763;ઈ બ&#2690;ધ&#2751;ય&#2750;ર જગ&#2765;ય&#2750;મ&#2750;&#2690;થ&#2752; બહ&#2750;ર તરફ ન&#2752;કળત&#2752; ગત&#2751; દર&#2765;શ&#2750;વવ&#2750; વપર&#2750;ય.",
+      mode: 'out_of',
+      examples: [
+        { en: "Students came <b>out of</b> the exam hall with big smiles.", gu: "વ&#2751;દ&#2765;ય&#2750;ર&#2765;થ&#2752;ઓ સ&#2765;મ&#2751;ત સ&#2750;થ&#2759; હ&#2763;લમ&#2750;&#2690;થ&#2752; બહ&#2750;ર આવ&#2765;ય&#2750;." },
+        { en: "Take the glass test-tube carefully <b>out of</b> the stand.", gu: "સ&#2765;ટ&#2759;ન&#2765;ડમ&#2750;&#2690;થ&#2752; ક&#2750;ચન&#2752; ટ&#2759;સ&#2765;ટ ટ&#2765;ય&#2753;બ બહ&#2750;ર ક&#2750;ઢ&#2763;." },
+        { en: "The white bird flew <b>out of</b> the iron cage.", gu: "સફ&#2759;દ પક&#2765;ષ&#2752; પ&#2750;&#2690;જર&#2750;મ&#2750;&#2690;થ&#2752; બહ&#2750;ર ઊડ&#2752; ગય&#2753;&#2690;." },
+        { en: "Take clean water <b>out of</b> the clay pitcher.", gu: "મ&#2750;ટ&#2752;ન&#2750; મ&#2750;ટલ&#2750;મ&#2750;&#2690;થ&#2752; સ&#2765;વચ&#2765;છ પ&#2750;ણ&#2752; બહ&#2750;ર ક&#2750;ઢ&#2763;." },
+        { en: "He stepped <b>out of</b> the car to greet friends.", gu: "મ&#2751;ત&#2765;ર&#2763;ન&#2753;&#2690; સ&#2765;વ&#2750;ગત કરવ&#2750; ત&#2759; ક&#2750;રમ&#2750;&#2690;થ&#2752; બહ&#2750;ર ન&#2752;કળ&#2765;ય&#2763;." },
+        { en: "The curious cat jumped <b>out of</b> the window.", gu: "બ&#2751;લ&#2750;ડ&#2752; બ&#2750;ર&#2752;મ&#2750;&#2690;થ&#2752; બહ&#2750;ર ક&#2754;દ&#2752; પડ&#2752;." },
+        { en: "Pull the dry weeds <b>out of</b> the garden pots.", gu: "ક&#2754;&#2690;ડ&#2750;મ&#2750;&#2690;થ&#2752; સ&#2754;ક&#2753;&#2690; ન&#2752;&#2690;દણ બહ&#2750;ર ખ&#2759;&#2690;ચ&#2752; લ&#2763;." },
+        { en: "Smoke was coming <b>out of</b> the school kitchen.", gu: "રસ&#2763;ડ&#2750;મ&#2750;&#2690;થ&#2752; ધ&#2753;મ&#2750;ડ&#2763; બહ&#2750;ર આવ&#2752; રહ&#2765;ય&#2763; હત&#2763;." },
+        { en: "Take the mathematics book <b>out of</b> your bag.", gu: "તમ&#2750;ર&#2752; બ&#2759;ગમ&#2750;&#2690;થ&#2752; ગણ&#2751;તન&#2753;&#2690; પ&#2753;સ&#2765;તક બહ&#2750;ર ક&#2750;ઢ&#2763;." },
+        { en: "The patient is completely <b>out of</b> danger now.", gu: "દર&#2765;દ&#2752; હવ&#2759; સ&#2690;પ&#2754;ર&#2765;ણપણ&#2759; જ&#2763;ખમમ&#2750;&#2690;થ&#2752; બહ&#2750;ર છ&#2759;." }
+      ]
+    },
+    towards: {
+      title: "TOWARDS (ક&#2763;ઈ લક&#2765;ષ&#2765;ય ક&#2759; દ&#2751;શ&#2750; તરફ)", type: "Direction",
+      rule: "ક&#2763;ઈ ચ&#2763;ક&#2765;કસ સ&#2765;થ&#2750;નન&#2752; દ&#2751;શ&#2750;મ&#2750;&#2690; આગળ વધ&#2752; રહ&#2759;લ&#2752; ગત&#2751; દર&#2765;શ&#2750;વવ&#2750; વપર&#2750;ય.",
+      mode: 'towards',
+      examples: [
+        { en: "The school bus is moving smoothly <b>towards</b> the bus stop.", gu: "સ&#2765;ક&#2754;લ બસ બસ સ&#2765;ટ&#2763;પ તરફ આગળ વધ&#2752; રહ&#2752; છ&#2759;." },
+        { en: "The athlete ran fast <b>towards</b> the finish line.", gu: "ખ&#2759;લ&#2750;ડ&#2752; ફ&#2751;ન&#2751;શ લ&#2750;ઇન તરફ ઝડપથ&#2752; દ&#2763;ડ&#2765;ય&#2763;." },
+        { en: "Sunflower turns its face <b>towards</b> the rising sun.", gu: "સ&#2754;ર&#2765;યમ&#2753;ખ&#2752; ઊગત&#2750; સ&#2754;ર&#2765;ય તરફ પ&#2763;ત&#2750;ન&#2753;&#2690; મ&#2753;ખ ફ&#2759;રવ&#2759; છ&#2759;." },
+        { en: "Students walked <b>towards</b> the science laboratory.", gu: "વ&#2751;દ&#2765;ય&#2750;ર&#2765;થ&#2752;ઓ વ&#2751;જ&#2765;ઞ&#2750;ન પ&#2765;રય&#2763;ગશ&#2750;ળ&#2750; તરફ આગળ વધ&#2765;ય&#2750;." },
+        { en: "The dark monsoon clouds moved <b>towards</b> our village.", gu: "ક&#2750;ળ&#2750; વ&#2750;દળ&#2763; અમ&#2750;ર&#2750; ગ&#2750;મ તરફ આગળ વધ&#2765;ય&#2750;." },
+        { en: "He looked <b>towards</b> the teacher for advice.", gu: "ત&#2759;ણ&#2759; સલ&#2750;હ મ&#2750;ટ&#2759; શ&#2751;ક&#2765;ષક તરફ જ&#2763;ય&#2753;&#2690;." },
+        { en: "The boat sailed gracefully <b>towards</b> the seashore.", gu: "હ&#2763;ડ&#2752; દર&#2751;ય&#2750;ક&#2751;ન&#2750;ર&#2750; તરફ આગળ વધ&#2752;." },
+        { en: "Take two steps forward <b>towards</b> the stage.", gu: "સ&#2765;ટ&#2759;જ તરફ બ&#2759; ડગલ&#2750;&#2690; આગળ વધ&#2763;." },
+        { en: "The baby crawled happily <b>towards</b> mother.", gu: "બ&#2750;ળક ખ&#2753;શ થઈન&#2759; મ&#2750;ત&#2750; તરફ ઘ&#2754;&#2690;ટણભ&#2759;ર ગય&#2753;&#2690;." },
+        { en: "Our collective efforts lead <b>towards</b> grand success.", gu: "આપણ&#2750; પ&#2765;રય&#2750;સ&#2763; ભવ&#2765;ય સફળત&#2750; તરફ દ&#2763;ર&#2752; જ&#2750;ય છ&#2759;." }
+      ]
+    },
+    through: {
+      title: "THROUGH (મ&#2750;&#2690;થ&#2752; આરપ&#2750;ર ન&#2752;કળવ&#2753;&#2690;)", type: "Direction",
+      rule: "ટનલ ક&#2759; નળ&#2752; જ&#2759;વ&#2750; 3D મ&#2750;ર&#2765;ગમ&#2750;&#2690;થ&#2752; એક છ&#2759;ડ&#2759;થ&#2752; સ&#2750;મ&#2759; છ&#2759;ડ&#2759; જવ&#2753;&#2690;.",
+      mode: 'through',
+      examples: [
+        { en: "The school tour bus passed <b>through</b> a mountain tunnel.", gu: "ટ&#2754;ર બસ પહ&#2750;ડન&#2752; ટનલમ&#2750;&#2690;થ&#2752; આરપ&#2750;ર પસ&#2750;ર થઈ." },
+        { en: "Sunlight passes easily <b>through</b> clear window glass.", gu: "સ&#2754;ર&#2765;યપ&#2765;રક&#2750;શ ક&#2750;ચન&#2752; બ&#2750;ર&#2752;મ&#2750;&#2690;થ&#2752; સરળત&#2750;થ&#2752; પસ&#2750;ર થ&#2750;ય છ&#2759;." },
+        { en: "The cool canal water flows <b>through</b> farm fields.", gu: "ક&#2759;ન&#2750;લન&#2753;&#2690; પ&#2750;ણ&#2752; ખ&#2759;તર&#2763;મ&#2750;&#2690;થ&#2752; પસ&#2750;ર થ&#2750;ય છ&#2759;." },
+        { en: "We walked quietly <b>through</b> the dense forest.", gu: "અમ&#2759; ગ&#2750;ઢ જ&#2690;ગલમ&#2750;&#2690;થ&#2752; શ&#2750;&#2690;ત&#2751;થ&#2752; પસ&#2750;ર થય&#2750;." },
+        { en: "Thread passes smoothly <b>through</b> the needle hole.", gu: "સ&#2763;યન&#2750; ક&#2750;ણ&#2750;મ&#2750;&#2690;થ&#2752; દ&#2763;ર&#2763; સરળત&#2750;થ&#2752; પસ&#2750;ર થ&#2750;ય છ&#2759;." },
+        { en: "Blood circulates <b>through</b> human blood vessels.", gu: "મ&#2750;નવ રક&#2765;તવ&#2750;હ&#2751;ન&#2752;ઓમ&#2750;&#2690;થ&#2752; લ&#2763;હ&#2752; ફર&#2759; છ&#2759;." },
+        { en: "Sound waves travel <b>through</b> air particles.", gu: "હવ&#2750;ન&#2750; કણ&#2763;મ&#2750;&#2690;થ&#2752; ધ&#2765;વન&#2751; તર&#2690;ગ&#2763; ગત&#2751; કર&#2759; છ&#2759;." },
+        { en: "The thief entered the house <b>through</b> an open window.", gu: "ચ&#2763;ર ખ&#2753;લ&#2765;લ&#2752; બ&#2750;ર&#2752;મ&#2750;&#2690;થ&#2752; ઘરમ&#2750;&#2690; પ&#2765;રવ&#2759;શ&#2765;ય&#2763;." },
+        { en: "He learned many valuable lessons <b>through</b> experience.", gu: "ત&#2759;ણ&#2759; અન&#2753;ભવમ&#2750;&#2690;થ&#2752; મ&#2754;લ&#2765;યવ&#2750;ન પ&#2750;ઠ શ&#2752;ખ&#2765;ય&#2750;." },
+        { en: "Look at tiny microbes <b>through</b> a microscope.", gu: "મ&#2750;ઈક&#2765;ર&#2763;સ&#2765;ક&#2763;પમ&#2750;&#2690;થ&#2752; સ&#2754;ક&#2765;ષ&#2765;મ જ&#2752;વ&#2750;ણ&#2753;ઓ જ&#2753;ઓ." }
+      ]
+    },
+    across: {
+      title: "ACROSS (એક છ&#2759;ડ&#2759;થ&#2752; સ&#2750;મ&#2759;ન&#2750; ક&#2751;ન&#2750;ર&#2759;)", type: "Direction",
+      rule: "રસ&#2765;ત&#2763; ક&#2759; નદ&#2752;ન&#2759; ઓળ&#2690;ગ&#2752;ન&#2759; બ&#2752;જ&#2752; બ&#2750;જ&#2753; જવ&#2753;&#2690; દર&#2765;શ&#2750;વવ&#2750; વપર&#2750;ય.",
+      mode: 'across',
+      examples: [
+        { en: "Always look both ways before walking <b>across</b> the road.", gu: "રસ&#2765;ત&#2763; ઓળ&#2690;ગત&#2750;&#2690; પહ&#2759;લ&#2750;&#2690; હ&#2690;મ&#2759;શ&#2750; બ&#2690;ન&#2759; બ&#2750;જ&#2753; જ&#2753;ઓ." },
+        { en: "Engineers built a strong bridge <b>across</b> the river.", gu: "ઈજન&#2759;ર&#2763;એ નદ&#2752; ઉપર સ&#2750;મ&#2759; ક&#2750;&#2690;ઠ&#2759; પ&#2753;લ બન&#2750;વ&#2765;ય&#2763;." },
+        { en: "The skilled swimmer swam <b>across</b> the wide river.", gu: "તરવ&#2760;ય&#2763; પહ&#2763;ળ&#2752; નદ&#2752; તર&#2752;ન&#2759; સ&#2750;મ&#2759; ક&#2750;&#2690;ઠ&#2759; પહ&#2763;&#2690;ચ&#2765;ય&#2763;." },
+        { en: "Draw a straight pencil line <b>across</b> the white paper.", gu: "ક&#2750;ગળન&#2750; એક છ&#2759;ડ&#2759;થ&#2752; બ&#2752;જ&#2750; છ&#2759;ડ&#2759; સ&#2752;ધ&#2752; લ&#2752;ટ&#2752; દ&#2763;ર&#2763;." },
+        { en: "There is an Indian post office <b>across</b> the street.", gu: "શ&#2759;ર&#2752;ન&#2752; સ&#2750;મ&#2759; છ&#2759;ડ&#2759; પ&#2763;સ&#2765;ટ ઓફ&#2751;સ આવ&#2759;લ&#2752; છ&#2759;." },
+        { en: "A fallen tree trunk lay <b>across</b> the jungle path.", gu: "જ&#2690;ગલન&#2750; રસ&#2765;ત&#2750;ન&#2752; આડ&#2759; ઝ&#2750;ડન&#2753;&#2690; થડ પડ&#2759;લ&#2753;&#2690; હત&#2753;&#2690;." },
+        { en: "News of science fair spread <b>across</b> the taluka.", gu: "સ&#2750;યન&#2765;સ ફ&#2759;રન&#2750; સમ&#2750;ચ&#2750;ર ત&#2750;લ&#2753;ક&#2750;ભરમ&#2750;&#2690; ફ&#2759;લ&#2750;ઈ ગય&#2750;." },
+        { en: "The dog ran happily <b>across</b> the open farm field.", gu: "ક&#2754;તર&#2763; ખ&#2753;લ&#2765;લ&#2750; ખ&#2759;તરન&#2759; ઓળ&#2690;ગ&#2752;ન&#2759; દ&#2763;ડ&#2765;ય&#2763;." },
+        { en: "They sailed their cargo boat <b>across</b> the sea.", gu: "ત&#2759;મણ&#2759; પ&#2763;ત&#2750;ન&#2752; મ&#2750;લવ&#2750;હક બ&#2763;ટ દર&#2751;ય&#2750;પ&#2750;ર ચલ&#2750;વ&#2752;." },
+        { en: "He waved hands to his friend <b>across</b> the room.", gu: "ત&#2759;ણ&#2759; ર&#2754;મન&#2750; સ&#2750;મ&#2759;ન&#2750; છ&#2759;ડ&#2759;થ&#2752; મ&#2751;ત&#2765;રન&#2759; હ&#2750;થ હલ&#2750;વ&#2765;ય&#2763;." }
+      ]
+    },
+    along: {
+      title: "ALONG (ક&#2751;ન&#2750;ર&#2759; ક&#2751;ન&#2750;ર&#2759; સમ&#2750;&#2690;તર આગળ વધવ&#2753;&#2690;)", type: "Direction",
+      rule: "રસ&#2765;ત&#2750; ક&#2759; નદ&#2752;ન&#2752; લ&#2690;બ&#2750;ઈન&#2752; સમ&#2750;&#2690;તર બ&#2750;જ&#2753;એ ચ&#2750;લવ&#2753;&#2690; ક&#2759; આગળ વધવ&#2753;&#2690;.",
+      mode: 'along',
+      examples: [
+        { en: "We enjoyed walking <b>along</b> the canal road in the evening.", gu: "અમ&#2759; સ&#2750;&#2690;જ&#2759; ક&#2759;ન&#2750;લ ર&#2763;ડન&#2750; ક&#2751;ન&#2750;ર&#2759; સમ&#2750;&#2690;તર ચ&#2750;લ&#2765;ય&#2750;." },
+        { en: "Streetlights are installed <b>along</b> the school boundary wall.", gu: "શ&#2750;ળ&#2750;ન&#2752; દ&#2752;વ&#2750;લન&#2752; સમ&#2750;&#2690;તર સ&#2765;ટ&#2765;ર&#2752;ટલ&#2750;ઇટ લગ&#2750;વ&#2759;લ&#2752; છ&#2759;." },
+        { en: "Tall neem trees are planted <b>along</b> the highway.", gu: "હ&#2750;ઇવ&#2759;ન&#2750; ક&#2751;ન&#2750;ર&#2759; લ&#2752;મડ&#2750;ન&#2750; ઊ&#2690;ચ&#2750; વ&#2755;ક&#2765;ષ&#2763; વવ&#2750;ય&#2759;લ&#2750; છ&#2759;." },
+        { en: "The cyclist rode steadily <b>along</b> the footpath.", gu: "સ&#2750;યકલ ચ&#2750;લક ફ&#2754;ટપ&#2750;થન&#2752; સમ&#2750;&#2690;તર સ&#2750;યકલ ચલ&#2750;વત&#2763; રહ&#2765;ય&#2763;." },
+        { en: "Walk carefully <b>along</b> the yellow railway track line.", gu: "ર&#2759;લવ&#2759; ટ&#2765;ર&#2759;કન&#2752; પ&#2752;ળ&#2752; લ&#2750;ઇન સ&#2750;થ&#2759; સ&#2750;થ&#2759; સ&#2750;વચ&#2759;ત&#2752;થ&#2752; ચ&#2750;લ&#2763;." },
+        { en: "Colourful flowers grew <b>along</b> the garden walkway.", gu: "બગ&#2752;ચ&#2750;ન&#2750; રસ&#2765;ત&#2750;ન&#2750; ક&#2751;ન&#2750;ર&#2759; ર&#2690;ગબ&#2759;ર&#2690;ગ&#2752; ફ&#2754;લ&#2763; ઊગ&#2765;ય&#2750; હત&#2750;." },
+        { en: "He drove his motorcycle <b>along</b> the riverbank.", gu: "ત&#2759;ણ&#2759; નદ&#2752;ન&#2750; ક&#2750;&#2690;ઠ&#2759; ક&#2750;&#2690;ઠ&#2759; મ&#2763;ટરસ&#2750;યકલ ચલ&#2750;વ&#2752;." },
+        { en: "Follow instructions written <b>along</b> the margin.", gu: "હ&#2750;&#2690;સ&#2751;ય&#2750;ન&#2752; બ&#2750;જ&#2753;મ&#2750;&#2690; લખ&#2759;લ&#2752; સ&#2754;ચન&#2750;ઓ અન&#2753;સર&#2763;." },
+        { en: "Boats were neatly anchored <b>along</b> the harbor shore.", gu: "બ&#2690;દર&#2759; ક&#2751;ન&#2750;ર&#2750;ન&#2752; સમ&#2750;&#2690;તર બ&#2763;ટ&#2763; લ&#2690;ગ&#2750;ર&#2759;લ&#2752; હત&#2752;." },
+        { en: "Children marched in discipline <b>along</b> the road.", gu: "બ&#2750;ળક&#2763; શ&#2751;સ&#2765;તબદ&#2765;ધ ર&#2752;ત&#2759; રસ&#2765;ત&#2750;ન&#2752; સમ&#2750;&#2690;તર ક&#2754;ચ કર&#2752; રહ&#2765;ય&#2750; હત&#2750;." }
+      ]
+    },
+    by_agent: {
+      title: "BY (દ&#2765;વ&#2750;ર&#2750; / મ&#2753;સ&#2750;ફર&#2752;ન&#2753;&#2690; વ&#2750;હન)", type: "Agency & Means",
+      rule: "કર&#2765;મણ&#2752; રચન&#2750;મ&#2750;&#2690; કરન&#2750;ર વ&#2765;યક&#2765;ત&#2751; અથવ&#2750; મ&#2753;સ&#2750;ફર&#2752;ન&#2753;&#2690; વ&#2750;હન દર&#2765;શ&#2750;વવ&#2750;.",
+      mode: 'graphic', icon: '🚌', cap: 'by Alpesh Sir / by Bus', sub: 'કર&#2765;ત&#2750; અથવ&#2750; વ&#2750;હન',
+      examples: [
+        { en: "This interactive software was created <b>by</b> Bhatt Alpesh.", gu: "આ ઇન&#2765;ટર&#2759;ક&#2765;ટ&#2751;વ સ&#2763;ફ&#2765;ટવ&#2759;ર ભટ&#2765;ટ અલ&#2765;પ&#2759;શ દ&#2765;વ&#2750;ર&#2750; બન&#2750;વવ&#2750;મ&#2750;&#2690; આવ&#2765;ય&#2753;&#2690; હત&#2753;&#2690;." },
+        { en: "Many rural students come to high school <b>by</b> bicycle.", gu: "ઘણ&#2750; ગ&#2765;ર&#2750;મ&#2752;ણ વ&#2751;દ&#2765;ય&#2750;ર&#2765;થ&#2752;ઓ સ&#2750;યકલ દ&#2765;વ&#2750;ર&#2750; શ&#2750;ળ&#2750;એ આવ&#2759; છ&#2759;." },
+        { en: "The Gujarati alphabet was neatly taught <b>by</b> the teacher.", gu: "શ&#2751;ક&#2765;ષક દ&#2765;વ&#2750;ર&#2750; મ&#2754;ળ&#2750;ક&#2765;ષર&#2763; સરસ ર&#2752;ત&#2759; શ&#2752;ખવ&#2750;ડ&#2750;ય&#2750;." },
+        { en: "We traveled comfortably to Ahmedabad <b>by</b> train.", gu: "અમ&#2759; ટ&#2765;ર&#2759;ન દ&#2765;વ&#2750;ર&#2750; અમદ&#2750;વ&#2750;દ પહ&#2763;&#2690;ચ&#2765;ય&#2750;." },
+        { en: "The speech was delivered enthusiastically <b>by</b> the principal.", gu: "આચ&#2750;ર&#2765;યશ&#2765;ર&#2752; દ&#2765;વ&#2750;ર&#2750; ઉત&#2765;સ&#2750;હપ&#2754;ર&#2765;વક વક&#2765;તવ&#2765;ય અપ&#2750;ય&#2753;&#2690;." },
+        { en: "The garden plants were watered <b>by</b> the gardener.", gu: "મ&#2750;ળ&#2752; દ&#2765;વ&#2750;ર&#2750; છ&#2763;ડન&#2759; પ&#2750;ણ&#2752; આપવ&#2750;મ&#2750;&#2690; આવ&#2765;ય&#2753;&#2690;." },
+        { en: "Submit your science project report <b>by</b> Friday evening.", gu: "શ&#2753;ક&#2765;રવ&#2750;ર સ&#2750;&#2690;જ સ&#2753;ધ&#2752;મ&#2750;&#2690; તમ&#2750;ર&#2763; ર&#2751;પ&#2763;ર&#2765;ટ જમ&#2750; કર&#2763;." },
+        { en: "The book was read and appreciated <b>by</b> everyone.", gu: "આ પ&#2753;સ&#2765;તક દર&#2759;ક વ&#2765;યક&#2765;ત&#2751; દ&#2765;વ&#2750;ર&#2750; વ&#2750;&#2690;ચવ&#2750;મ&#2750;&#2690; આવ&#2765;ય&#2753;&#2690;." },
+        { en: "They cross the river <b>by</b> motorboat.", gu: "ત&#2759;ઓ મ&#2763;ટરબ&#2763;ટ દ&#2765;વ&#2750;ર&#2750; નદ&#2752; પ&#2750;ર કર&#2759; છ&#2759;." },
+        { en: "Electricity was generated <b>by</b> rooftop solar panels.", gu: "સ&#2763;લર પ&#2759;નલ દ&#2765;વ&#2750;ર&#2750; વ&#2752;જળ&#2752; ઉત&#2765;પન&#2765;ન કરવ&#2750;મ&#2750;&#2690; આવ&#2752;." }
+      ]
+    },
+    with_tool: {
+      title: "WITH (સ&#2750;ધન, ઓજ&#2750;ર ક&#2759; કલમ વડ&#2759;)", type: "Agency & Means",
+      rule: "ક&#2763;ઈપણ ક&#2750;મ કરવ&#2750; મ&#2750;ટ&#2759; વ&#2750;પર&#2759;લ&#2753;&#2690; સ&#2750;ધન ક&#2759; ઓજ&#2750;ર દર&#2765;શ&#2750;વવ&#2750;.",
+      mode: 'graphic', icon: '&#9999;&#65039;', cap: 'with a pencil / knife', sub: 'સ&#2750;ધન ક&#2759; ઓજ&#2750;ર',
+      examples: [
+        { en: "The student drew a neat circuit diagram <b>with</b> a pencil.", gu: "વ&#2751;દ&#2765;ય&#2750;ર&#2765;થ&#2752;એ પ&#2759;ન&#2765;સ&#2751;લ વડ&#2759; સ&#2753;ઘડ ડ&#2750;ય&#2750;ગ&#2765;ર&#2750;મ દ&#2763;ર&#2765;ય&#2763;." },
+        { en: "The gardener trimmed plant branches <b>with</b> sharp shears.", gu: "મ&#2750;ળ&#2752;એ ત&#2752;ક&#2765;ષ&#2765;ણ ક&#2750;તર વડ&#2759; છ&#2763;ડન&#2752; ડ&#2750;ળ&#2752;ઓ ક&#2750;પ&#2752;." },
+        { en: "She cut the ripe apple cleanly <b>with</b> a knife.", gu: "ત&#2759;ણ&#2752;એ છર&#2752; વડ&#2759; પ&#2750;ક&#2753;&#2690; સફરજન ક&#2750;પ&#2765;ય&#2753;&#2690;." },
+        { en: "The craftsman fixed the wooden desk <b>with</b> a hammer.", gu: "ક&#2750;ર&#2752;ગર&#2759; હથ&#2763;ડ&#2752; વડ&#2759; લ&#2750;કડ&#2750;ન&#2753;&#2690; ટ&#2759;બલ સરખ&#2753;&#2690; કર&#2765;ય&#2753;&#2690;." },
+        { en: "Write your roll number <b>with</b> a blue ballpen.", gu: "બ&#2765;લ&#2753; બ&#2763;લપ&#2759;ન વડ&#2759; તમ&#2750;ર&#2763; ર&#2763;લ ન&#2690;બર લખ&#2763;." },
+        { en: "Measure the liquid accurately <b>with</b> a measuring cylinder.", gu: "મ&#2750;પક નળ&#2750;ક&#2750;ર વડ&#2759; પ&#2765;રવ&#2750;હ&#2752;ન&#2753;&#2690; ચ&#2763;ક&#2765;કસ મ&#2750;પ લ&#2763;." },
+        { en: "He opened the closed parcel <b>with</b> a pair of scissors.", gu: "ત&#2759;ણ&#2759; ક&#2750;તર વડ&#2759; બ&#2690;ધ પ&#2750;ર&#2765;સલ ખ&#2763;લ&#2765;ય&#2753;&#2690;." },
+        { en: "Sweep the classroom floor clean <b>with</b> a broom.", gu: "સ&#2750;વરણ&#2752; વડ&#2759; વર&#2765;ગખ&#2690;ડ સ&#2750;ફ કર&#2763;." },
+        { en: "The tailor stitched the school uniform <b>with</b> a needle.", gu: "દરજ&#2752;એ સ&#2763;ય વડ&#2759; સ&#2765;ક&#2754;લ ય&#2753;ન&#2751;ફ&#2763;ર&#2765;મ સ&#2752;વ&#2765;ય&#2763;." },
+        { en: "Observe the tiny onion cell <b>with</b> a compound microscope.", gu: "સ&#2690;ય&#2753;ક&#2765;ત સ&#2754;ક&#2765;ષ&#2765;મદર&#2765;શક ય&#2690;ત&#2765;ર વડ&#2759; ડ&#2753;&#2690;ગળ&#2752;ન&#2750; ક&#2763;ષ જ&#2753;ઓ." }
+      ]
+    },
+    of_relation: {
+      title: "OF (ન&#2763; / ન&#2752; / ન&#2753;&#2690; / ન&#2750; - સ&#2690;બ&#2690;ધ)", type: "Relationship",
+      rule: "ક&#2763;ઈ વસ&#2765;ત&#2753;ન&#2763; ભ&#2750;ગ ક&#2759; ન&#2751;ર&#2765;જ&#2752;વ ઘટક સ&#2750;થ&#2759; સ&#2690;બ&#2690;ધ દર&#2765;શ&#2750;વવ&#2750;.",
+      mode: 'graphic', icon: '🔗', cap: 'Students of School', sub: 'સ&#2690;બ&#2690;ધ ક&#2759; મ&#2750;લ&#2751;ક&#2752;',
+      examples: [
+        { en: "The principal praised the conduct <b>of</b> our students.", gu: "આચ&#2750;ર&#2765;ય&#2759; આપણ&#2750; વ&#2751;દ&#2765;ય&#2750;ર&#2765;થ&#2752;ઓન&#2750; વર&#2765;તનન&#2752; પ&#2765;રશ&#2690;સ&#2750; કર&#2752;." },
+        { en: "The fleshy leaves <b>of</b> this Adenium plant look fresh.", gu: "આ એડ&#2759;ન&#2751;યમ છ&#2763;ડન&#2750; પ&#2750;&#2690;દડ&#2750; ત&#2750;જ&#2750; દ&#2759;ખ&#2750;ય છ&#2759;." },
+        { en: "The shiny wheel <b>of</b> the bicycle was repaired.", gu: "સ&#2750;યકલન&#2753;&#2690; ચમકદ&#2750;ર પ&#2760;ડ&#2753;&#2690; ર&#2752;પ&#2759;ર કરવ&#2750;મ&#2750;&#2690; આવ&#2765;ય&#2753;&#2690;." },
+        { en: "She drank a glass <b>of</b> pure mineral water.", gu: "ત&#2759;ણ&#2752;એ એક ગ&#2765;લ&#2750;સ શ&#2753;દ&#2765;ધ પ&#2750;ણ&#2752; પ&#2752;ધ&#2753;&#2690;." },
+        { en: "The rich capital city <b>of</b> Gujarat is Gandhinagar.", gu: "ગ&#2753;જર&#2750;તન&#2752; ર&#2750;જધ&#2750;ન&#2752; ગ&#2750;&#2690;ધ&#2752;નગર છ&#2759;." },
+        { en: "The melodious songs <b>of</b> classic poets inspire us.", gu: "મહ&#2750;ન કવ&#2751;ઓન&#2750;&#2690; મધ&#2753;ર ગ&#2752;ત&#2763; આપણન&#2759; પ&#2765;ર&#2759;રણ&#2750; આપ&#2759; છ&#2759;." },
+        { en: "We painted the wooden door <b>of</b> the classroom.", gu: "અમ&#2759; વર&#2765;ગખ&#2690;ડન&#2750; લ&#2750;કડ&#2750;ન&#2750; દરવ&#2750;જ&#2750;ન&#2759; ર&#2690;ગ લગ&#2750;વ&#2765;ય&#2763;." },
+        { en: "This is the final decision <b>of</b> the school committee.", gu: "આ શ&#2750;ળ&#2750; સમ&#2751;ત&#2751;ન&#2763; અ&#2690;ત&#2751;મ ન&#2751;ર&#2765;ણય છ&#2759;." },
+        { en: "The fragrance <b>of</b> white jasmine flowers fills the air.", gu: "ચમ&#2759;લ&#2752;ન&#2750; ફ&#2754;લ&#2763;ન&#2752; સ&#2753;ગ&#2690;ધ વ&#2750;ત&#2750;વરણમ&#2750;&#2690; પ&#2765;રસર&#2752; છ&#2759;." },
+        { en: "He is proud <b>of</b> his student's outstanding achievement.", gu: "ત&#2759;મન&#2759; પ&#2763;ત&#2750;ન&#2750; વ&#2751;દ&#2765;ય&#2750;ર&#2765;થ&#2752;ન&#2752; સ&#2751;દ&#2765;ધ&#2751; પર ગર&#2765;વ છ&#2759;." }
+      ]
+    },
+    off_sep: {
+      title: "OFF (સપ&#2750;ટ&#2752; પરથ&#2752; અલગ થવ&#2753;&#2690; ક&#2759; પડવ&#2753;&#2690;)", type: "Separation",
+      rule: "ક&#2763;ઈ સપ&#2750;ટ&#2752; પરથ&#2752; સ&#2690;પર&#2765;ક ત&#2754;ટવ&#2763; ક&#2759; ન&#2752;ચ&#2759; પડવ&#2753;&#2690; દર&#2765;શ&#2750;વવ&#2750;.",
+      mode: 'off',
+      examples: [
+        { en: "The science book slipped and fell <b>off</b> the laboratory desk.", gu: "પ&#2753;સ&#2765;તક લ&#2759;બન&#2750; ટ&#2759;બલ પરથ&#2752; ન&#2752;ચ&#2759; પડ&#2752; ગય&#2753;&#2690;." },
+        { en: "Please take your shoes <b>off</b> outside the computer room.", gu: "કમ&#2765;પ&#2765;ય&#2753;ટર ર&#2754;મન&#2752; બહ&#2750;ર પગરખ&#2750;&#2690; ઉત&#2750;ર&#2763;." },
+        { en: "The sleepy boy fell <b>off</b> the bicycle without injury.", gu: "છ&#2763;કર&#2763; સ&#2750;યકલ પરથ&#2752; ન&#2752;ચ&#2759; પડ&#2765;ય&#2763; પણ ઈજ&#2750; ન થઈ." },
+        { en: "Dry leaves easily fell <b>off</b> the banyan branches.", gu: "સ&#2754;ક&#2750; પ&#2750;&#2690;દડ&#2750; વડન&#2752; ડ&#2750;ળ&#2752;ઓ પરથ&#2752; ન&#2752;ચ&#2759; ખર&#2752; પડ&#2765;ય&#2750;." },
+        { en: "Wipe the white chalk dust <b>off</b> your shirt.", gu: "તમ&#2750;ર&#2750; શર&#2765;ટ પરથ&#2752; ચ&#2763;કન&#2752; રજ સ&#2750;ફ કર&#2763;." },
+        { en: "The domestic cat jumped <b>off</b> the kitchen wall.", gu: "બ&#2751;લ&#2750;ડ&#2752; રસ&#2763;ડ&#2750;ન&#2752; દ&#2752;વ&#2750;લ પરથ&#2752; ન&#2752;ચ&#2759; ક&#2754;દ&#2752;." },
+        { en: "Turn <b>off</b> all fans and lights before leaving the room.", gu: "ર&#2754;મમ&#2750;&#2690;થ&#2752; બહ&#2750;ર જત&#2750;&#2690; પહ&#2759;લ&#2750;&#2690; પ&#2690;ખ&#2750;-લ&#2750;ઇટ બ&#2690;ધ કર&#2763;." },
+        { en: "Take the hot boiling milk pot <b>off</b> the gas stove.", gu: "દ&#2754;ધન&#2750; ગરમ તપ&#2759;લ&#2750;ન&#2759; ચ&#2754;લ&#2750; પરથ&#2752; ન&#2752;ચ&#2759; ઉત&#2750;ર&#2763;." },
+        { en: "The cap came <b>off</b> the water bottle in the bag.", gu: "બ&#2759;ગમ&#2750;&#2690; બ&#2763;ટલન&#2753;&#2690; ઢ&#2750;&#2690;કણ&#2753;&#2690; અલગ પડ&#2752; ગય&#2753;&#2690;." },
+        { en: "Keep your feet <b>off</b> the wet freshly-polished floor.", gu: "ત&#2750;જ&#2750; પ&#2763;લ&#2751;શ કર&#2759;લ&#2750; ભ&#2752;ન&#2750; ભ&#2763;&#2690;યતળ&#2751;ય&#2750;થ&#2752; પગ દ&#2754;ર ર&#2750;ખ&#2763;." }
+      ]
+    }
+  };
+
+  // QUESTION POOL
+  const questionPool = [
+    { q: "The book is kept ______ the table.", guj: "પ&#2753;સ&#2765;તક ટ&#2759;બલન&#2752; સપ&#2750;ટ&#2752; પર છ&#2759;.", options: ["on", "in", "into", "at"], ans: "on" },
+    { q: "Students are sitting ______ the computer lab.", guj: "વ&#2751;દ&#2765;ય&#2750;ર&#2765;થ&#2752;ઓ કમ&#2765;પ&#2765;ય&#2753;ટર લ&#2759;બન&#2752; અ&#2690;દર બ&#2759;ઠ&#2750; છ&#2759;.", options: ["in", "on", "off", "towards"], ans: "in" },
+    { q: "The dog was sleeping ______ the shadow of a tree.", guj: "ક&#2754;તર&#2763; ઝ&#2750;ડન&#2750; છ&#2750;&#2690;યડ&#2750; ન&#2752;ચ&#2759; સ&#2754;ઈ રહ&#2765;ય&#2763; હત&#2763;.", options: ["under", "between", "above", "through"], ans: "under" },
+    { q: "The fan rotates ______ our heads.", guj: "પ&#2690;ખ&#2763; મ&#2750;થ&#2750;થ&#2752; ઉપર (સ&#2765;પર&#2765;શ વગર) ફર&#2759; છ&#2759;.", options: ["above", "on", "into", "with"], ans: "above" },
+    { q: "Our morning school assembly starts ______ 7:30 AM.", guj: "શ&#2750;ળ&#2750; પ&#2765;ર&#2750;ર&#2765;થન&#2750; સવ&#2750;ર&#2759; ૭:૩૦ વ&#2750;ગ&#2765;ય&#2759; શર&#2754; થ&#2750;ય છ&#2759;.", options: ["at", "on", "in", "for"], ans: "at" },
+    { q: "India celebrates Independence Day ______ 15th August.", guj: "ભ&#2750;રત ૧૫મ&#2752; ઓગસ&#2765;ટ&#2759; સ&#2765;વત&#2690;ત&#2765;રત&#2750; દ&#2751;વસ ઉજવ&#2759; છ&#2759;.", options: ["on", "at", "in", "by"], ans: "on" },
+    { q: "Schools in Gujarat reopen ______ June every year.", guj: "શ&#2750;ળ&#2750;ઓ દર વર&#2765;ષ&#2759; જ&#2754;ન મહ&#2751;ન&#2750;મ&#2750;&#2690; ખ&#2753;લ&#2759; છ&#2759;.", options: ["in", "at", "on", "since"], ans: "in" },
+    { q: "The frog suddenly jumped ______ the pond.", guj: "દ&#2759;ડક&#2763; અચ&#2750;નક બહ&#2750;રથ&#2752; ક&#2754;દ&#2752;ન&#2759; તળ&#2750;વન&#2752; અ&#2690;દર ગય&#2763;.", options: ["into", "in", "on", "with"], ans: "into" },
+    { q: "The boy is standing ______ the mother and father.", guj: "છ&#2763;કર&#2763; મ&#2750;ત&#2750; અન&#2759; પ&#2751;ત&#2750; (બ&#2759; વ&#2765;યક&#2765;ત&#2751;) ન&#2752; વચ&#2765;ચ&#2759; ઊભ&#2763; છ&#2759;.", options: ["between", "among", "above", "under"], ans: "between" },
+    { q: "Distribute the science textbooks ______ all the students.", guj: "બધ&#2750; વ&#2751;દ&#2765;ય&#2750;ર&#2765;થ&#2752;ઓ (સમ&#2754;હ) વચ&#2765;ચ&#2759; પ&#2753;સ&#2765;તક&#2763; વહ&#2759;&#2690;ચ&#2763;.", options: ["among", "between", "into", "with"], ans: "among" },
+    { q: "The teacher wrote the solution ______ a white chalk.", guj: "શ&#2751;ક&#2765;ષક&#2759; ચ&#2763;ક (સ&#2750;ધન) વડ&#2759; જવ&#2750;બ લખ&#2765;ય&#2763;.", options: ["with", "by", "of", "off"], ans: "with" },
+    { q: "This software was designed ______ Bhatt Alpesh.", guj: "આ સ&#2763;ફ&#2765;ટવ&#2759;ર ભટ&#2765;ટ અલ&#2765;પ&#2759;શ દ&#2765;વ&#2750;ર&#2750; બન&#2750;વવ&#2750;મ&#2750;&#2690; આવ&#2765;ય&#2753;&#2690; હત&#2753;&#2690;.", options: ["by", "with", "into", "at"], ans: "by" },
+    { q: "The train passed ______ the long mountain tunnel.", guj: "ટ&#2765;ર&#2759;ન પહ&#2750;ડન&#2752; ટનલમ&#2750;&#2690;થ&#2752; આરપ&#2750;ર પસ&#2750;ર થઈ ગઈ.", options: ["through", "across", "along", "above"], ans: "through" },
+    { q: "Always be alert while walking ______ the busy road.", guj: "રસ&#2765;ત&#2763; ઓળ&#2690;ગત&#2752; વખત&#2759; હ&#2690;મ&#2759;શ&#2750; સ&#2750;વચ&#2759;ત રહ&#2763;.", options: ["across", "through", "with", "under"], ans: "across" },
+    { q: "He has been learning English ______ 2020.", guj: "ત&#2759; ૨૦૨૦ થ&#2752; (ચ&#2763;ક&#2765;કસ વર&#2765;ષથ&#2752;) અ&#2690;ગ&#2765;ર&#2759;જ&#2752; શ&#2752;ખ&#2752; રહ&#2765;ય&#2763; છ&#2759;.", options: ["since", "for", "during", "at"], ans: "since" },
+    { q: "The players practiced hard ______ three hours.", guj: "ખ&#2759;લ&#2750;ડ&#2752;ઓએ ૩ કલ&#2750;ક સ&#2753;ધ&#2752; (ક&#2753;લ સમયગ&#2750;ળ&#2763;) પ&#2765;ર&#2759;ક&#2765;ટ&#2751;સ કર&#2752;.", options: ["for", "since", "at", "in"], ans: "for" },
+    { q: "Do not talk loudly ______ the lecture.", guj: "લ&#2759;ક&#2765;ચર ચ&#2750;લ&#2753; હ&#2763;ય ત&#2759; દરમ&#2751;ય&#2750;ન મ&#2763;ટ&#2759;થ&#2752; બ&#2763;લવ&#2753;&#2690; નહ&#2752;&#2690;.", options: ["during", "since", "into", "off"], ans: "during" },
+    { q: "The mobile phone slipped and fell ______ the desk.", guj: "મ&#2763;બ&#2750;ઇલ લપસ&#2752;ન&#2759; ડ&#2759;સ&#2765;ક પરથ&#2752; ન&#2752;ચ&#2759; પડ&#2752; ગય&#2763;.", options: ["off", "of", "under", "in"], ans: "off" },
+    { q: "The color ______ this car is shining red.", guj: "આ ક&#2750;રન&#2763; ર&#2690;ગ ચમકત&#2763; લ&#2750;લ છ&#2759;.", options: ["of", "off", "by", "with"], ans: "of" },
+    { q: "Students came ______ the classroom after the bell rang.", guj: "બ&#2759;લ પડ&#2765;ય&#2750; પછ&#2752; વ&#2751;દ&#2765;ય&#2750;ર&#2765;થ&#2752;ઓ ર&#2754;મમ&#2750;&#2690;થ&#2752; બહ&#2750;ર આવ&#2765;ય&#2750;.", options: ["out of", "into", "between", "along"], ans: "out of" },
+    { q: "The runner ran fast ______ the finishing line.", guj: "દ&#2763;ડવ&#2752;ર ફ&#2751;ન&#2751;શ&#2751;&#2690;ગ લ&#2750;ઇન તરફ ઝડપથ&#2752; દ&#2763;ડ&#2765;ય&#2763;.", options: ["towards", "above", "in", "off"], ans: "towards" },
+    { q: "Street lights are installed ______ the river canal.", guj: "ક&#2759;ન&#2750;લન&#2750; ક&#2751;ન&#2750;ર&#2759; ક&#2751;ન&#2750;ર&#2759; સમ&#2750;&#2690;તર લ&#2750;ઇટ&#2763; લ&#2750;ગ&#2759;લ&#2752; છ&#2759;.", options: ["along", "across", "through", "into"], ans: "along" },
+    { q: "The boy hid himself ______ the door.", guj: "છ&#2763;કર&#2763; દરવ&#2750;જ&#2750; પ&#2750;છળ સ&#2690;ત&#2750;ઈ ગય&#2763;.", options: ["behind", "in front of", "above", "along"], ans: "behind" },
+    { q: "A beautiful big garden is ______ our school building.", guj: "શ&#2750;ળ&#2750;ન&#2752; બર&#2750;બર સ&#2750;મ&#2759;/આગળ સ&#2753;&#2690;દર બગ&#2752;ચ&#2763; છ&#2759;.", options: ["in front of", "under", "into", "through"], ans: "in front of" },
+    { q: "Please sign your name ______ the line.", guj: "ર&#2759;ખ&#2750;ન&#2752; ન&#2752;ચ&#2759; સહ&#2752; કર&#2763;.", options: ["below", "above", "between", "into"], ans: "below" }
+  ];
+
+  let currentQuiz = [];
+  let userScore = 0;
+  let answeredCount = 0;
+
+  const TOTAL_QUIZ_TIME = 600;
+  let timeLeft = TOTAL_QUIZ_TIME;
+  let timerInterval = null;
+
+  const ball = document.getElementById('ball');
+  const mainBox = document.getElementById('mainBox');
+  const bLeft = document.getElementById('boxLeft');
+  const bRight = document.getElementById('boxRight');
+  const tunnel = document.getElementById('tunnel');
+  const roadLine = document.getElementById('roadLine');
+  const graphicCard = document.getElementById('graphicCard');
+  const crowdDots = [document.getElementById('cd1'), document.getElementById('cd2'), document.getElementById('cd3'), document.getElementById('cd4')];
+
+  function toggleCategory(catId) {
+    const el = document.getElementById(catId);
+    el.classList.toggle('open');
+  }
+
+  function resetAll() {
+    ball.style.transition = 'all 0.5s ease-in-out';
+    ball.style.display = 'none';
+    mainBox.style.display = 'none';
+    mainBox.style.opacity = '1';
+    mainBox.style.right = 'auto';
+    mainBox.style.left = 'auto';
+    bLeft.style.display = 'none';
+    bRight.style.display = 'none';
+    tunnel.style.display = 'none';
+    roadLine.style.display = 'none';
+    graphicCard.style.display = 'none';
+    crowdDots.forEach(d => d.style.display = 'none');
+  }
+
+  function loadItem(key) {
+    if (timerInterval) clearInterval(timerInterval);
+
+    document.getElementById('learn-view').style.display = 'block';
+    document.getElementById('quiz-container').style.display = 'none';
+
+    const item = data[key];
+    document.querySelectorAll('.sub-item-btn').forEach(b => b.classList.remove('active'));
+    if (event && event.currentTarget) {
+      event.currentTarget.classList.add('active');
+    }
+
+    document.getElementById('displayTitle').innerHTML = `${item.title} <span class="badge" id="typeBadge">${item.type}</span>`;
+    document.getElementById('ruleText').innerHTML = item.rule;
+
+    const exContainer = document.getElementById('examplesList');
+    exContainer.innerHTML = '';
+    item.examples.forEach((ex, idx) => {
+      const exDiv = document.createElement('div');
+      exDiv.className = 'example-item';
+      exDiv.innerHTML = `<strong>${idx + 1}.</strong> ${ex.en} <span class="guj">${ex.gu}</span>`;
+      exContainer.appendChild(exDiv);
+    });
+
+    resetAll();
+
+    if (item.mode === 'ball_pos') {
+      mainBox.style.display = 'flex';
+      ball.style.display = 'block';
+      ball.style.top = item.top;
+      ball.style.left = item.left;
+      ball.style.zIndex = item.zIndex;
+    } else if (item.mode === 'behind') {
+      mainBox.style.display = 'flex';
+      mainBox.style.zIndex = 3;
+      ball.style.display = 'block';
+      ball.style.top = '92px';
+      ball.style.left = '235px';
+      ball.style.zIndex = 1;
+    } else if (item.mode === 'in_front') {
+      mainBox.style.display = 'flex';
+      ball.style.display = 'block';
+      ball.style.top = '92px';
+      ball.style.left = '165px';
+      ball.style.zIndex = 4;
+    } else if (item.mode === 'between') {
+      bLeft.style.display = 'flex';
+      bRight.style.display = 'flex';
+      bLeft.style.left = '80px';
+      bRight.style.right = '80px';
+      ball.style.display = 'block';
+      ball.style.top = '92px';
+      ball.style.left = '220px';
+    } else if (item.mode === 'among') {
+      crowdDots.forEach(d => d.style.display = 'block');
+      ball.style.display = 'block';
+      ball.style.top = '92px';
+      ball.style.left = '220px';
+    } else if (item.mode === 'graphic') {
+      graphicCard.style.display = 'block';
+      document.getElementById('cardIcon').innerHTML = item.icon;
+      document.getElementById('cardCaption').innerHTML = item.cap;
+      document.getElementById('cardSubCaption').innerHTML = item.sub;
+    } else if (item.mode === 'into') {
+      mainBox.style.display = 'flex';
+      ball.style.display = 'block';
+      ball.style.transition = 'none';
+      ball.style.top = '92px';
+      ball.style.left = '40px';
+      ball.style.zIndex = 3;
+      setTimeout(() => {
+        ball.style.transition = 'all 0.8s ease-in-out';
+        ball.style.left = '220px';
+        ball.style.zIndex = 1;
+      }, 40);
+    } else if (item.mode === 'out_of') {
+      mainBox.style.display = 'flex';
+      ball.style.display = 'block';
+      ball.style.transition = 'none';
+      ball.style.top = '92px';
+      ball.style.left = '220px';
+      ball.style.zIndex = 1;
+      setTimeout(() => {
+        ball.style.transition = 'all 0.8s ease-out';
+        ball.style.left = '380px';
+        ball.style.zIndex = 3;
+      }, 40);
+    } else if (item.mode === 'towards') {
+      mainBox.style.display = 'flex';
+      mainBox.style.right = '60px';
+      ball.style.display = 'block';
+      ball.style.transition = 'none';
+      ball.style.top = '92px';
+      ball.style.left = '40px';
+      setTimeout(() => {
+        ball.style.transition = 'all 1s ease-out';
+        ball.style.left = '210px';
+      }, 40);
+    } else if (item.mode === 'through') {
+      tunnel.style.display = 'flex';
+      ball.style.display = 'block';
+      ball.style.transition = 'none';
+      ball.style.top = '92px';
+      ball.style.left = '30px';
+      ball.style.zIndex = 1;
+      setTimeout(() => {
+        ball.style.transition = 'all 1.3s linear';
+        ball.style.left = '400px';
+      }, 40);
+    } else if (item.mode === 'across') {
+      roadLine.style.display = 'block';
+      ball.style.display = 'block';
+      ball.style.transition = 'none';
+      ball.style.top = '175px';
+      ball.style.left = '220px';
+      setTimeout(() => {
+        ball.style.transition = 'all 0.9s cubic-bezier(0.2, 0.8, 0.2, 1)';
+        ball.style.top = '50px';
+      }, 40);
+    } else if (item.mode === 'along') {
+      roadLine.style.display = 'block';
+      ball.style.display = 'block';
+      ball.style.transition = 'none';
+      ball.style.top = '90px';
+      ball.style.left = '40px';
+      setTimeout(() => {
+        ball.style.transition = 'all 1.2s ease-in-out';
+        ball.style.left = '400px';
+      }, 40);
+    } else if (item.mode === 'off') {
+      mainBox.style.display = 'flex';
+      ball.style.display = 'block';
+      ball.style.transition = 'none';
+      ball.style.top = '30px';
+      ball.style.left = '220px';
+      setTimeout(() => {
+        ball.style.transition = 'all 0.8s ease-in';
+        ball.style.top = '175px';
+        ball.style.left = '360px';
+      }, 40);
+    }
+  }
+
+  // ---------------- 10-MINUTE TIMER CONTROLLER ----------------
+  function startQuizTimer() {
+    if (timerInterval) clearInterval(timerInterval);
+    timeLeft = TOTAL_QUIZ_TIME;
+    updateTimerDisplay();
+
+    timerInterval = setInterval(() => {
+      timeLeft--;
+      updateTimerDisplay();
+
+      if (timeLeft <= 0) {
+        clearInterval(timerInterval);
+        handleTimeUp();
+      }
+    }, 1000);
+  }
+
+  function updateTimerDisplay() {
+    const minutes = Math.floor(timeLeft / 60);
+    const seconds = timeLeft % 60;
+    const formatted = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+    
+    const displaySpan = document.getElementById('timeDisplay');
+    const badge = document.getElementById('quizTimer');
+    displaySpan.innerHTML = formatted;
+
+    if (timeLeft <= 60) {
+      badge.classList.add('warning');
+    } else {
+      badge.classList.remove('warning');
+    }
+  }
+
+  function getTimeTakenString() {
+    const timeSpent = TOTAL_QUIZ_TIME - timeLeft;
+    const mins = Math.floor(timeSpent / 60);
+    const secs = timeSpent % 60;
+    let res = "";
+    if (mins > 0) res += `${mins} મ&#2751;ન&#2751;ટ `;
+    res += `${secs} સ&#2759;કન&#2765;ડ`;
+    return res;
+  }
+
+  function showScoreBanner(isEarlySubmit = false, isTimeout = false) {
+    if (timerInterval) clearInterval(timerInterval);
+
+    const scoreCard = document.getElementById('quizScoreCard');
+    scoreCard.style.display = 'block';
+
+    let titleText = "🎉 ટ&#2759;સ&#2765;ટ સફળત&#2750;પ&#2754;ર&#2765;વક પ&#2754;ર&#2765;ણ!";
+    if (isTimeout) {
+      titleText = "&#9200; સમય સમ&#2750;પ&#2765;ત (Time's Up)!";
+    } else if (isEarlySubmit && answeredCount < 10) {
+      titleText = "🏁 ટ&#2759;સ&#2765;ટ સબમ&#2751;ટ કરવ&#2750;મ&#2750;&#2690; આવ&#2752;!";
+    }
+
+    let remark = userScore >= 8 ? 'ખ&#2754;બ સરસ ક&#2750;મગ&#2752;ર&#2752; (Outstanding)!' : (userScore >= 5 ? 'સ&#2750;ર&#2763; પ&#2765;રયત&#2765;ન (Good Performance)!' : 'ફર&#2752;થ&#2752; પ&#2765;ર&#2759;ક&#2765;ટ&#2751;સ કર&#2752;ન&#2759; પ&#2765;રયત&#2765;ન કર&#2763; (Keep Practicing)!');
+
+    scoreCard.innerHTML = `
+      <div style="font-size: 22px; margin-bottom: 6px;">${titleText}</div>
+      <div style="font-size: 24px; margin: 8px 0;">તમ&#2750;ર&#2763; સ&#2765;ક&#2763;ર: <b>${userScore} / 10</b></div>
+      <div style="font-size: 15px; font-weight: normal; opacity: 0.95;">${remark}</div>
+      <div class="time-taken-badge">&#9201;&#65039; લ&#2752;ધ&#2759;લ&#2763; સમય: <b>${getTimeTakenString()}</b></div>
+    `;
+
+    scoreCard.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function handleTimeUp() {
+    currentQuiz.forEach((qData, qIdx) => {
+      const group = document.getElementById(`opt-group-${qIdx}`);
+      const fb = document.getElementById(`feedback-${qIdx}`);
+      const buttons = group.querySelectorAll('.opt-btn');
+      
+      let alreadySelected = false;
+      buttons.forEach(b => {
+        if (b.disabled) alreadySelected = true;
+        b.disabled = true;
+        if (b.innerText.trim() === qData.ans) {
+          b.classList.add('correct');
+        }
+      });
+
+      if (!alreadySelected) {
+        fb.style.color = '#dc2626';
+        fb.innerHTML = `&#9200; સમય સમ&#2750;પ&#2765;ત! સ&#2750;ચ&#2763; જવ&#2750;બ છ&#2759;: <b>"${qData.ans}"</b>`;
+        fb.style.display = 'block';
+      }
+    });
+
+    showScoreBanner(false, true);
+  }
+
+  function finishQuizEarly() {
+    currentQuiz.forEach((qData, qIdx) => {
+      const group = document.getElementById(`opt-group-${qIdx}`);
+      const fb = document.getElementById(`feedback-${qIdx}`);
+      const buttons = group.querySelectorAll('.opt-btn');
+      
+      let alreadySelected = false;
+      buttons.forEach(b => {
+        if (b.disabled) alreadySelected = true;
+        b.disabled = true;
+        if (b.innerText.trim() === qData.ans) {
+          b.classList.add('correct');
+        }
+      });
+
+      if (!alreadySelected) {
+        fb.style.color = '#d97706';
+        fb.innerHTML = `&#9888;&#65039; અન&#2753;ત&#2765;તર પ&#2765;રશ&#2765;ન. સ&#2750;ચ&#2763; જવ&#2750;બ છ&#2759;: <b>"${qData.ans}"</b>`;
+        fb.style.display = 'block';
+      }
+    });
+
+    showScoreBanner(true, false);
+  }
+
+  function openQuizMode() {
+    document.querySelectorAll('.sub-item-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('learn-view').style.display = 'none';
+    document.getElementById('quiz-container').style.display = 'flex';
+    generateNewQuiz();
+  }
+
+  function shuffleArray(arr) {
+    const array = [...arr];
+    for (let i = array.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [array[i], array[j]] = [array[j], array[i]];
+    }
+    return array;
+  }
+
+  function generateNewQuiz() {
+    userScore = 0;
+    answeredCount = 0;
+    document.getElementById('quizScoreCard').style.display = 'none';
+
+    startQuizTimer();
+
+    const shuffledQuestions = shuffleArray(questionPool);
+    currentQuiz = shuffledQuestions.slice(0, 10);
+
+    const listContainer = document.getElementById('quizQuestionsList');
+    listContainer.innerHTML = '';
+
+    currentQuiz.forEach((item, index) => {
+      const qCard = document.createElement('div');
+      qCard.className = 'q-card';
+      qCard.id = `q-card-${index}`;
+
+      const shuffledOptions = shuffleArray(item.options);
+      const optsHtml = shuffledOptions.map(opt => `
+        <button class="opt-btn" onclick="checkAnswer(${index}, '${opt}', this)">${opt}</button>
+      `).join('');
+
+      qCard.innerHTML = `
+        <div class="q-title">${index + 1}. ${item.q}</div>
+        <div class="q-guj-hint">💡 ગ&#2753;જર&#2750;ત&#2752; અર&#2765;થ: ${item.guj}</div>
+        <div class="q-options" id="opt-group-${index}">
+          ${optsHtml}
+        </div>
+        <div class="q-feedback" id="feedback-${index}"></div>
+      `;
+      listContainer.appendChild(qCard);
+    });
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function checkAnswer(qIdx, selectedOpt, btnElement) {
+    const qData = currentQuiz[qIdx];
+    const group = document.getElementById(`opt-group-${qIdx}`);
+    const fb = document.getElementById(`feedback-${qIdx}`);
+    
+    const buttons = group.querySelectorAll('.opt-btn');
+    buttons.forEach(b => b.disabled = true);
+
+    if (selectedOpt === qData.ans) {
+      btnElement.classList.add('correct');
+      fb.style.color = '#059669';
+      fb.innerHTML = '&#10004; સ&#2750;ચ&#2763; જવ&#2750;બ! (Correct)';
+      userScore++;
+    } else {
+      btnElement.classList.add('wrong');
+      fb.style.color = '#dc2626';
+      fb.innerHTML = `&#10006; ખ&#2763;ટ&#2763; જવ&#2750;બ! સ&#2750;ચ&#2763; જવ&#2750;બ છ&#2759;: <b>"${qData.ans}"</b>`;
+      buttons.forEach(b => {
+        if (b.innerText.trim() === qData.ans) {
+          b.classList.add('correct');
+        }
+      });
+    }
+
+    fb.style.display = 'block';
+    answeredCount++;
+
+    if (answeredCount === 10) {
+      showScoreBanner(false, false);
+    }
+  }
+
+  // Initial load
+  loadItem('in');
+</script>
+</body>
+</html>

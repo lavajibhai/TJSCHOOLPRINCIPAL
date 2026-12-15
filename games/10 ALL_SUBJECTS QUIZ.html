@@ -1,0 +1,237 @@
+ટી.જે હાઇસ્કૂલ મહેસાણા <!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ટગ ઓફ વોર - એન. એલ. પટેલ હાઇસ્કૂલ</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            background: linear-gradient(to bottom, #FFDEE9, #B5FFFC);
+            margin: 0;
+            padding: 20px;
+            color: #333;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            border: 5px solid #fff;
+        }
+        h1 { color: #2c3e50; margin-bottom: 5px; font-size: 28px; }
+        h2 { color: #8e44ad; font-size: 20px; margin-top: 0; }
+        #selected-subject-display {
+            display: inline-block;
+            margin-left: 8px;
+            padding: 4px 10px;
+            border-radius: 16px;
+            background: #f1c40f;
+            color: #2c3e50;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+
+        .scoreboard {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+            padding: 15px;
+            background: #fff;
+            border-radius: 15px;
+        }
+        .boys-score { color: #2980b9; font-size: 26px; font-weight: bold; }
+        .girls-score { color: #c0392b; font-size: 26px; font-weight: bold; }
+
+        .tug-lane {
+            height: 80px;
+            background: #d4a373;
+            margin: 30px 0;
+            border-radius: 40px;
+            position: relative;
+            border: 4px solid #a67c52;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+        .rope-line {
+            width: 100%;
+            height: 12px;
+            background: repeating-linear-gradient(90deg, #f1c40f, #f1c40f 15px, #d4ac0d 30px);
+        }
+        #funny-char {
+            position: absolute;
+            left: 50%;
+            font-size: 55px;
+            transition: left 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform: translateX(-50%);
+            z-index: 5;
+        }
+
+        .question-area {
+            font-size: 26px;
+            margin-bottom: 25px;
+            min-height: 80px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border-left: 8px solid #3498db;
+            color: #2c3e50;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        button {
+            padding: 18px;
+            font-size: 22px;
+            cursor: pointer;
+            border: none;
+            border-radius: 15px;
+            background: #1abc9c;
+            color: white;
+            box-shadow: 0 6px #16a085;
+            transition: 0.2s;
+        }
+        button:active { transform: translateY(4px); box-shadow: 0 2px #16a085; }
+
+        #turn-msg {
+            font-weight: bold;
+            font-size: 22px;
+            margin-bottom: 15px;
+            padding: 12px;
+            border-radius: 50px;
+        }
+
+        .winner-overlay {
+            display: none;
+            position: fixed;
+            top:0; left:0; width:100%; height:100%;
+            background: rgba(0,0,0,0.95);
+            color: white;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            animation: fadeIn 1s;
+        }
+        
+        @keyframes fadeIn { from {opacity: 0;} to {opacity: 1;} }
+
+        .creator-tag {
+            position: fixed;
+            bottom: 10px;
+            right: 15px;
+            font-size: 14px;
+            background: rgba(44, 62, 80, 0.8);
+            color: #ecf0f1;
+            padding: 5px 12px;
+            border-radius: 20px;
+            border: 1px solid #f1c40f;
+        }
+    </style>
+</head>
+<body>
+<style>
+#question-settings-btn{position:fixed;top:12px;left:12px;z-index:2000;padding:9px 14px;font-size:16px;border-radius:12px;background:#34495e;color:#fff;box-shadow:0 4px #2c3e50}
+#question-settings{display:none;position:fixed;top:58px;left:12px;z-index:2001;width:min(430px,calc(100vw - 36px));background:#fff;color:#222;padding:18px;border-radius:16px;box-shadow:0 10px 35px rgba(0,0,0,.3);text-align:left;border:3px solid #34495e}
+#question-settings h3{margin:0 0 12px;font-size:20px}
+#question-settings input,#question-settings select{width:100%;box-sizing:border-box;padding:10px;margin:6px 0 10px;border:1px solid #bbb;border-radius:8px;font-size:15px}
+#question-settings .settings-row{display:flex;gap:8px;flex-wrap:wrap}
+#question-settings button{font-size:16px;padding:10px 14px;box-shadow:none;background:#1abc9c}
+#question-settings button.close{background:#7f8c8d}
+#question-settings-status{font-size:14px;margin-top:10px;line-height:1.45}
+</style>
+
+<button id="question-settings-btn" onclick="toggleQuestionSettings()">⚙️ Settings</button>
+<div id="question-settings">
+<h3>⚙️ Question Bank Settings</h3>
+<label><b>Google Apps Script Web App URL</b></label>
+<input id="apps-script-url" type="url" placeholder="https://script.google.com/macros/s/.../exec">
+<label><b>વિષય / Sheet પસંદ કરો</b></label>
+<select id="sheet-select"><option value="">બધા વિષયો</option></select>
+<div class="settings-row">
+<button onclick="loadSheetNames()">વિષય લાવો</button>
+<button onclick="saveQuestionSettings()">Save & Load</button>
+<button class="close" onclick="toggleQuestionSettings()">Close</button>
+</div>
+<div id="question-settings-status">URL નાખીને “વિષય લાવો” દબાવો.</div>
+</div>
+
+
+<div class="container">
+    <h1>ટી.જે હાઇસ્કૂલ મહેસાણા</h1>
+    <h2>તમામ વિષય ની એજ્યુકેશનલ ક્વીઝ <span id="selected-subject-display"></span></h2>
+
+    <div id="turn-msg" style="background:#2980b9; color:white;">છોકરાઓનો વારો 👦</div>
+
+    <div class="scoreboard">
+        <div class="boys-score">છોકરાઓ: <span id="b-pts">0</span></div>
+        <div class="girls-score">છોકરીઓ: <span id="g-pts">0</span></div>
+    </div>
+
+    <div class="tug-lane">
+        <div class="rope-line"></div>
+        <div id="funny-char">🏃‍♂️</div>
+    </div>
+
+    <div class="question-area" id="q-text">પ્રશ્ન લોડ થઈ રહ્યો છે...</div>
+    <div style="width:100%; height:14px; background:#ddd; border-radius:10px; overflow:hidden; margin:-10px 0 20px 0; border:1px solid #bbb;">
+        <div id="timer-bar" style="width:100%; height:100%; background:#2ecc71; transition:width 1s linear;"></div>
+    </div>
+    <div id="timer-text" style="font-size:22px; font-weight:bold; color:#e67e22; margin-bottom:15px;">સમય: 10 સેકન્ડ</div>
+    <div class="options-grid" id="opt-grid"></div>
+</div>
+
+<div class="creator-tag">Creator: L S CHAUDHARI</div>
+
+<div id="win-screen" class="winner-overlay">
+    <h1 style="font-size: 80px; margin: 0;">🎊 🏆 🎊</h1>
+    <h1 id="win-msg" style="color: #f1c40f;">વિજેતા</h1>
+    <p style="font-size:32px; font-weight: bold;">ખૂબ ખૂબ અભિનંદન! 🎉</p>
+    <button onclick="location.reload()" style="background:#f1c40f; color:#000; padding:20px 60px; font-weight: bold; border-radius: 50px; cursor: pointer;">ફરીથી રમો</button>
+</div>
+
+<audio id="bg-music" loop src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3"></audio>
+<audio id="correct-sfx" src="https://actions.google.com/sounds/v1/cartoon/clapping.ogg"></audio>
+<audio id="wrong-sfx" src="https://actions.google.com/sounds/v1/cartoon/boing.ogg"></audio>
+<audio id="victory-music" src="https://actions.google.com/sounds/v1/alarms/bugle_tune.ogg"></audio>
+
+<script>
+let allQuestions=[],unusedQuestions=[];
+let scores={boys:0,girls:0},turn='boys',musicStarted=false,questionTimer=null,answerLocked=false;
+const TIME_PER_QUESTION=10;
+const URL_KEY='tugOfWarAppsScriptUrl',SHEET_KEY='tugOfWarSelectedSheet';
+function toggleQuestionSettings(){const x=document.getElementById('question-settings');x.style.display=x.style.display==='block'?'none':'block'}
+function status(m,e=false){const x=document.getElementById('question-settings-status');x.innerText=m;x.style.color=e?'#c0392b':'#2c3e50'}
+function savedUrl(){return localStorage.getItem(URL_KEY)||''} function savedSheet(){return localStorage.getItem(SHEET_KEY)||''}
+function updateSelectedSubjectDisplay(sheet){
+    const el=document.getElementById('selected-subject-display');
+    if(el) el.innerText=sheet?`📚 ${sheet}`:'';
+}
+async function getJSON(url){const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);return r.json()}
+async function loadSheetNames(show=true){const url=document.getElementById('apps-script-url').value.trim();if(!url){status('પહેલા Google Apps Script Web App URL નાખો.',true);return}
+try{status('વિષયોની યાદી લોડ થઈ રહી છે...');const sep=url.includes('?')?'&':'?';const d=await getJSON(url+sep+'action=sheets');if(!d.success)throw Error(d.message||'Sheets મળ્યા નથી.');const s=document.getElementById('sheet-select'),old=savedSheet();s.innerHTML='<option value="">બધા વિષયો</option>';(d.sheets||[]).forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n;s.appendChild(o)});if((d.sheets||[]).includes(old))s.value=old;if(show)status(`કુલ ${d.sheets.length} વિષય/Sheet મળ્યા. હવે વિષય પસંદ કરો અને “Save & Load” દબાવો.`)}catch(e){status('વિષય લોડ કરવામાં ભૂલ: '+e.message,true)}}
+function normalize(list){return(Array.isArray(list)?list:[]).map(x=>({q:String(x.question??x.q??'').trim(),a:String(x.correctAnswer??x.a??'').trim(),o:[x.option1,x.option2,x.option3,x.option4].map(v=>String(v??'').trim())})).filter(x=>x.q&&x.a&&x.o.length===4&&x.o.every(Boolean))}
+async function loadQuestions(url,sheet=''){const sep=url.includes('?')?'&':'?';let u=url+sep+'action=questions';if(sheet)u+='&sheet='+encodeURIComponent(sheet);const d=await getJSON(u);if(!d.success)throw Error(d.message||'પ્રશ્નો મળ્યા નથી.');allQuestions=normalize(d.questions);if(!allQuestions.length)throw Error('પસંદ કરેલી Sheetમાં માન્ય પ્રશ્નો મળ્યા નથી.');unusedQuestions=[...allQuestions];return allQuestions.length}
+async function saveQuestionSettings(){const url=document.getElementById('apps-script-url').value.trim(),sheet=document.getElementById('sheet-select').value;if(!url){status('Google Apps Script Web App URL નાખો.',true);return}try{localStorage.setItem(URL_KEY,url);localStorage.setItem(SHEET_KEY,sheet);status('પ્રશ્નો લોડ થઈ રહ્યા છે...');const n=await loadQuestions(url,sheet);scores={boys:0,girls:0};turn='boys';updateUI();updateTurnUI();updateSelectedSubjectDisplay(sheet);status(`${sheet?'વિષય: '+sheet:'બધા વિષયો'} — ${n} પ્રશ્નો લોડ થયા.`);document.getElementById('question-settings').style.display='none';nextQuestion()}catch(e){status('પ્રશ્નો લોડ કરવામાં ભૂલ: '+e.message,true)}}
+async function initializeQuestionBank(){const url=savedUrl(),sheet=savedSheet();document.getElementById('apps-script-url').value=url;if(!url){document.getElementById('q-text').innerText='⚙️ Settings ખોલીને Google Apps Script Web App URL અને વિષય પસંદ કરો.';document.getElementById('opt-grid').innerHTML='';document.getElementById('question-settings').style.display='block';return}try{await loadSheetNames(false);document.getElementById('sheet-select').value=sheet;updateSelectedSubjectDisplay(sheet);const n=await loadQuestions(url,sheet);status(`${sheet?'વિષય: '+sheet:'બધા વિષયો'} — ${n} પ્રશ્નો તૈયાર છે.`);nextQuestion()}catch(e){document.getElementById('q-text').innerText='⚠️ પ્રશ્નો લોડ થઈ શક્યા નથી. Settingsમાં URL અને Sheet તપાસો.';document.getElementById('opt-grid').innerHTML='';document.getElementById('question-settings').style.display='block';status('લોડ કરવામાં ભૂલ: '+e.message,true)}}
+function startMusic(){if(!musicStarted){const m=document.getElementById('bg-music');m.volume=.15;m.play().catch(()=>{});musicStarted=true}}
+function nextQuestion(){if(!allQuestions.length)return;clearInterval(questionTimer);answerLocked=false;if(!unusedQuestions.length)unusedQuestions=[...allQuestions];const q=unusedQuestions.splice(Math.floor(Math.random()*unusedQuestions.length),1)[0];document.getElementById('q-text').innerText=q.q;const grid=document.getElementById('opt-grid');grid.innerHTML='';[...q.o].sort(()=>Math.random()-.5).forEach(opt=>{const b=document.createElement('button');b.innerText=opt;b.onclick=()=>{startMusic();handleAnswer(opt,q.a)};grid.appendChild(b)});startQuestionTimer()}
+function startQuestionTimer(){let t=TIME_PER_QUESTION,bar=document.getElementById('timer-bar'),txt=document.getElementById('timer-text');bar.style.width='100%';bar.style.background='#2ecc71';txt.innerText=`સમય: ${t} સેકન્ડ`;clearInterval(questionTimer);questionTimer=setInterval(()=>{t--;bar.style.width=(t/TIME_PER_QUESTION*100)+'%';txt.innerText=`સમય: ${t} સેકન્ડ`;if(t<=3)bar.style.background='#e74c3c';else if(t<=5)bar.style.background='#f39c12';if(t<=0){clearInterval(questionTimer);handleAnswer(null,null,true)}},1000)}
+function handleAnswer(selected,correct,timedOut=false){if(answerLocked)return;answerLocked=true;clearInterval(questionTimer);if(timedOut){document.getElementById('wrong-sfx').play();document.getElementById('timer-text').innerText=`સમય પૂરો! ${turn==='boys'?'છોકરાઓ':'છોકરીઓ'}ને 0 પોઇન્ટ.`}else if(selected===correct){scores[turn]+=10;document.getElementById('correct-sfx').play();updateUI()}else{document.getElementById('wrong-sfx').play();alert('ખોટો જવાબ! '+(turn==='boys'?'છોકરાઓને':'છોકરીઓને')+' 0 પોઇન્ટ.')}document.querySelectorAll('#opt-grid button').forEach(b=>b.disabled=true);if(scores.boys>=100||scores.girls>=100)gameOver();else{turn=turn==='boys'?'girls':'boys';updateTurnUI();setTimeout(nextQuestion,500)}}
+function updateUI(){document.getElementById('b-pts').innerText=scores.boys;document.getElementById('g-pts').innerText=scores.girls;const diff=scores.boys-scores.girls;let pos=50+diff/2.5;if(pos<10)pos=10;if(pos>90)pos=90;const c=document.getElementById('funny-char');c.style.left=pos+'%';c.innerText=turn==='boys'?'🏃‍♂️':'🏃‍♀️'}
+function updateTurnUI(){const m=document.getElementById('turn-msg');if(turn==='boys'){m.innerText='છોકરાઓનો વારો 👦';m.style.background='#2980b9'}else{m.innerText='છોકરીઓનો વારો 👧';m.style.background='#c0392b'}}
+function gameOver(){clearInterval(questionTimer);document.getElementById('bg-music').pause();const v=document.getElementById('victory-music');v.volume=.5;v.play().catch(()=>{});document.getElementById('win-msg').innerHTML=`અભિનંદન! 🎉<br>વિજેતા ટીમ: ${scores.boys>=100?'છોકરાઓ (Boys Team)':'છોકરીઓ (Girls Team)'}`;document.getElementById('win-screen').style.display='flex'}
+initializeQuestionBank();
+</script>
+
+</body>
+</html>

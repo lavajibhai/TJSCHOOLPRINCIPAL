@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>બલૂન પોપ - Vowels & Consonants</title>
+    <style>
+        :root {
+            --sky-blue: #87CEEB;
+            --dark-blue: #000080;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to bottom, #87CEEB, #E0F7FA);
+            height: 100vh;
+            user-select: none;
+        }
+        #game-container {
+            width: 100%;
+            height: 100vh;
+            position: relative;
+        }
+        .header {
+            position: absolute;
+            top: 10px;
+            width: 100%;
+            text-align: center;
+            z-index: 10;
+        }
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 10px;
+            border-radius: 20px;
+            margin: 0 20px;
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--dark-blue);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .instruction {
+            margin-top: 10px;
+            color: #d35400;
+            font-weight: bold;
+            background: yellow;
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 10px;
+        }
+
+        /* Balloon Style */
+        .balloon {
+            position: absolute;
+            bottom: -100px;
+            width: 80px;
+            height: 100px;
+            background-color: red;
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 35px;
+            font-weight: bold;
+            cursor: crosshair;
+            box-shadow: inset -10px -10px 10px rgba(0,0,0,0.2);
+            transition: transform 0.1s;
+        }
+        .balloon::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 35px;
+            width: 10px;
+            height: 15px;
+            background: rgba(0,0,0,0.1);
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+        }
+
+        /* Pop Effect */
+        .pop {
+            transform: scale(1.5);
+            opacity: 0;
+            transition: 0.2s;
+        }
+
+        .creator-tag {
+            position: fixed;
+            bottom: 10px;
+            right: 15px;
+            font-size: 14px;
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+        }
+
+        #win-screen {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9);
+            color: gold;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div id="game-container">
+    <div class="header">
+        <h1>ટી.જે હાઇસ્કૂલ મહેસાણા </h1>
+        <div class="stats">
+            <div>સ્કોર: <span id="score-display">0</span></div>
+            <div>સમય: <span id="time-display">120</span> સેકન્ડ</div>
+        </div>
+        <div class="instruction">ફક્ત સ્વર (A, E, I, O, U) વાળા ફુગ્ગા ફોડો!</div>
+    </div>
+</div>
+
+<div class="creator-tag">Creator: Bhatt Alpesh</div>
+
+<div id="win-screen">
+    <h1 style="font-size: 60px;">🎮 રમત પૂર્ણ!</h1>
+    <h2 id="final-score" style="font-size: 40px; color: white;">તમારો સ્કોર: 0</h2>
+    <p style="font-size: 24px;">અભિનંદન! તમે સરસ પ્રયત્ન કર્યો.</p>
+    <button onclick="location.reload()" style="padding: 15px 40px; font-size: 20px; cursor: pointer; background: gold; border: none; border-radius: 50px; font-weight: bold;">ફરીથી રમો</button>
+</div>
+
+<audio id="pop-sound" src="https://actions.google.com/sounds/v1/cartoon/pop.ogg"></audio>
+<audio id="wrong-sound" src="https://actions.google.com/sounds/v1/cartoon/boing.ogg"></audio>
+<audio id="victory-sound" src="https://actions.google.com/sounds/v1/alarms/bugle_tune.ogg"></audio>
+
+<script>
+    const container = document.getElementById('game-container');
+    const scoreDisplay = document.getElementById('score-display');
+    const timeDisplay = document.getElementById('time-display');
+    const winScreen = document.getElementById('win-screen');
+    const finalScoreText = document.getElementById('final-score');
+
+    let score = 0;
+    let timeLeft = 120; // સમય ૨ મિનિટ (૧૨૦ સેકન્ડ) કરવામાં આવ્યો છે
+    let gameActive = true;
+
+    const vowels = ['A', 'E', 'I', 'O', 'U'];
+    const consonants = ['B', 'C', 'D', 'F', 'G', 'H', 'J', 'K', 'L', 'M', 'N', 'P', 'Q', 'R', 'S', 'T', 'V', 'W', 'X', 'Y', 'Z'];
+    const colors = ['#FF5252', '#FF4081', '#E040FB', '#7C4DFF', '#536DFE', '#448AFF', '#40C4FF', '#18FFFF', '#64FFDA', '#B2FF59', '#EEFF41', '#FFD740', '#FFAB40', '#FF6E40'];
+
+    function createBalloon() {
+        if (!gameActive) return;
+
+        const balloon = document.createElement('div');
+        balloon.className = 'balloon';
+        
+        // નક્કી કરો કે સ્વર આવશે કે વ્યંજન (40% ચાન્સ સ્વરનો)
+        const isVowel = Math.random() < 0.4;
+        const char = isVowel 
+            ? vowels[Math.floor(Math.random() * vowels.length)] 
+            : consonants[Math.floor(Math.random() * consonants.length)];
+        
+        balloon.innerText = char;
+        balloon.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        
+        // રેન્ડમ જગ્યાએથી શરૂઆત
+        const startX = Math.random() * (window.innerWidth - 100);
+        balloon.style.left = startX + 'px';
+
+        // ઉપર જવાની સ્પીડ (રેન્ડમ)
+        const duration = 4 + Math.random() * 4;
+        balloon.style.transition = `bottom ${duration}s linear`;
+
+        container.appendChild(balloon);
+
+        // એનિમેશન શરૂ કરો
+        setTimeout(() => {
+            balloon.style.bottom = '110vh';
+        }, 100);
+
+        // ક્લિક ઇવેન્ટ
+        balloon.onclick = function() {
+            if (!gameActive) return;
+            
+            if (vowels.includes(char)) {
+                score += 10;
+                document.getElementById('pop-sound').play();
+            } else {
+                score -= 5;
+                document.getElementById('wrong-sound').play();
+            }
+            
+            scoreDisplay.innerText = score;
+            balloon.classList.add('pop');
+            setTimeout(() => balloon.remove(), 200);
+        };
+
+        // જો ફુગ્ગો ઉપર જતો રહે તો રિમૂવ કરો
+        setTimeout(() => {
+            if (balloon.parentNode) balloon.remove();
+        }, duration * 1000);
+    }
+
+    // ફુગ્ગાઓ બનાવવાનું અંતરાલ
+    const spawnInterval = setInterval(createBalloon, 800);
+
+    // ટાઈમર
+    const countdown = setInterval(() => {
+        timeLeft--;
+        timeDisplay.innerText = timeLeft;
+        if (timeLeft <= 0) {
+            endGame();
+        }
+    }, 1000);
+
+    function endGame() {
+        gameActive = false;
+        clearInterval(spawnInterval);
+        clearInterval(countdown);
+        document.getElementById('victory-sound').play();
+        finalScoreText.innerText = "તમારો સ્કોર: " + score;
+        winScreen.style.display = 'flex';
+    }
+
+</script>
+
+</body>
+</html>

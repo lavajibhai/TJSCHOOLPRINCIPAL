@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="gu" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ચિત્રકલા ક્વિઝ પ્રશ્નોત્તરી - ટી.જે હાઇસ્કૂલ મહેસાણા</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:"Noto Sans Gujarati","Shruti","Nirmala UI",Arial,sans-serif;background:#f4f6fa;color:#fff}
+body{display:flex;justify-content:center;align-items:center;padding:18px}
+.game{width:min(760px,100%);background:#fff;border-radius:22px;padding:18px;box-shadow:0 8px 30px rgba(0,0,0,.12)}
+.title{text-align:center;color:#2f67a2;font-size:28px;font-weight:800;margin:2px 0 1px}
+.school{text-align:center;color:#e07a21;font-size:20px;font-weight:800;margin:0 0 5px}
+.counter{text-align:center;color:#737b87;font-size:16px;font-weight:700;margin-bottom:16px}
+.card-wrap{perspective:1200px}
+.card{position:relative;width:100%;min-height:330px;cursor:pointer;transform-style:preserve-3d;transition:transform .55s ease;border-radius:22px;outline:none}
+.card.flipped{transform:rotateY(180deg)}
+.side{position:absolute;inset:0;min-height:330px;border-radius:22px;display:flex;align-items:center;justify-content:center;text-align:center;padding:42px 28px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 8px 18px rgba(31,66,117,.16)}
+.front{background:linear-gradient(135deg,#254b86,#315f9f)}
+.back{background:linear-gradient(135deg,#0b8d67,#27aa83);transform:rotateY(180deg)}
+.label{position:absolute;top:16px;left:20px;background:rgba(0,0,0,.18);border-radius:18px;padding:8px 14px;font-size:14px;font-weight:800}
+.text{font-size:27px;line-height:1.7;font-weight:800;text-shadow:0 1px 1px rgba(0,0,0,.12)}
+.hint{position:absolute;bottom:16px;font-size:13px;opacity:.9;font-weight:600}
+.controls{display:flex;justify-content:center;margin-top:18px}
+button{border:0;border-radius:12px;background:#3388c9;color:#fff;font:inherit;font-size:18px;font-weight:800;padding:14px 34px;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.12);transition:.2s}
+button:hover{transform:translateY(-1px);background:#277bb9}
+.finish{display:none;text-align:center;color:#333;padding:45px 20px}
+.finish h2{color:#2f67a2;font-size:30px;margin:0 0 12px}
+.finish p{font-size:19px;color:#666}
+.finish button{margin-top:10px}
+@media(max-width:600px){
+body{padding:10px}.game{padding:12px;border-radius:17px}.title{font-size:22px}.school{font-size:17px}.counter{font-size:14px}
+.side,.card{min-height:390px}.side{padding:38px 20px}.text{font-size:21px;line-height:1.75}
+button{width:100%;font-size:17px}
+}
+</style>
+</head>
+<body>
+<main class="game">
+<div id="gameArea">
+<div class="title">ચિત્રકલા ક્વિઝ પ્રશ્નોત્તરી</div>
+<div class="school">ટી.જે હાઇસ્કૂલ મહેસાણા</div>
+<div id="counter" class="counter"></div>
+
+<div class="card-wrap">
+<div id="card" class="card" role="button" tabindex="0" aria-label="ઉત્તર જોવા માટે ક્લિક કરો">
+<section class="side front">
+<div class="label">પ્રશ્ન</div>
+<div id="question" class="text"></div>
+<div class="hint">ઉત્તર જોવા માટે સ્ક્રીન પર ક્લિક કરો</div>
+</section>
+<section class="side back">
+<div class="label">ઉત્તર</div>
+<div id="answer" class="text"></div>
+<div class="hint">આગળના પ્રશ્ન માટે નીચેનું બટન દબાવો</div>
+</section>
+</div>
+</div>
+
+<div class="controls"><button id="next">આગળ →</button></div>
+</div>
+
+<div id="finish" class="finish">
+<h2>🎉 પ્રશ્નોત્તરી પૂર્ણ!</h2>
+<p>બધા પ્રશ્નો પૂર્ણ થયા.</p>
+<button id="restart">ફરીથી શરૂ કરો</button>
+</div>
+</main>
+
+<script>
+"use strict";
+const qaData=[{"q":"છાયાપ્રકાશ કરવા માટે__________ ગ્રેડ (સીરરઝ)ની પેરસસલ વધુવપરાય છે.","a":"'B' સીચિઝ"},{"q":"__________ સીરરઝની પેરસસલનો ઉપયોગ ઈજનેરી શાખાના રવદ્યાર્થીઓ કરેછે.","a":"'H' સીચિઝ"},{"q":"કંપાસબૉક્સમાંઆપેલી માપપટ્ટી __________ સેરસટમીટરની હોય છે.","a":"૧૫ (15)"},{"q":"90° નો ખૂણો બનાવવા કંપાસમાંઆપેલા __________ સાધનનો ઉપયોગ કરીશું.","a":"કાટકોણ"},{"q":"કોઈ પણ માપનો ખૂણો માપવા કેદોરવા માટે__________ સાધનનો ઉપયોગ ર્થાય છે.","a":"કોણમાપક"},{"q":"રંગચક્રમાંસામસામેઆવતા રંગો __________ રંગો કહેવાય છે.","a":"ચવજાતીય"},{"q":"સાવધાનમાંઊભેલો સૈરનક __________ રેખાનુંપ્રતીક છે.","a":"ઊભી"},{"q":"રનસ્તેજતા અનેરનરરક્રયતા દશાાવવા __________ રેખાઓ વપરાય છે.","a":"આડી"},{"q":"રિરતજ દશાાવવા માટે__________ રેખાનો ઉપયોગ ર્થાય છે.","a":"આડી"},{"q":"__________ શ્રેણીના રંગો રમશ્રણર્થી બનતા નર્થી.","a":"પ્રથમ"},{"q":"જમીન પર સરકતો સાપ દશાાવવા માટે__________ રેખાઓનો ઉપયોગ ર્થાય છે.","a":"વમળ"},{"q":"મંદ ગરત, માધુયા, કોમળતા અનેતાલબદ્ધતા દશાાવવા માટે__________ રેખાઓવપરાય છે.","a":"વમળ"},{"q":"__________ રંગોમાંરચત્રની પૃષ્ઠભૂરમ સંપૂણાઢં કાઈ જતી નર્થી.","a":"પાિદર્શક"},{"q":"ભૂકંપનુંદૃશ્ય દશાાવવા માટે__________ રેખા ઉપયોગમાંલેવાય છે.","a":"ગુણક / ચઝગઝેગ"},{"q":"ભય, કંપારી અનેધ્રુજારી દશાાવવા માટે__________ રેખા વપરાય છે.","a":"તૂટક"},{"q":"બળ કેતાકાત દશાાવવા માટે__________ રેખા વપરાય છે.","a":"જાડી"},{"q":"કોઈ પણ રંગમાં__________ રંગ ઉમેરવાર્થી તેરંગનો રટસટ બનેછે.","a":"સફેદ"},{"q":"__________ રંગ પ્રેમનુંઅનેસૌભાગ્યનુંપ્રતીક ગણાય છે.","a":"લાલ"},{"q":"અશરિ કેમાંદગી દશાાવવા માટે__________ રંગ વપરાય છે.","a":"આછો પીળો"},{"q":"રવશાળતા, ગંભીરતા અનેઅનંતતા દશાાવવા __________ રંગ વપરાય છે.","a":"વાદળી"},{"q":"__________ રંગ દ્વારા તાજગી, સમૃરદ્ધ અનેફળદ્રુપતા દશાાવી શકાય છે.","a":"લીલો"},{"q":"દરબારી ઠાઠ અનેબાદશાહી દમામ દશાાવવા માટે__________ રંગ વપરાય છે.","a":"જાાંબલી"},{"q":"જ્ાંપ્રકાશ ન પહોંચી શકેઅનેપડછાયો દેખાય તેને__________ કહેવાય છે.","a":"છાયા"},{"q":"ભાતરચત્રનો મુખ્ય ઉદ્દેશ __________ છે.","a":"સુર્ોભન"},{"q":"કેસરમાંર્થી રવસ્તરણનુંઉદાહરણ __________ છે.","a":"સૂયશ"},{"q":"કંપાસનાંસાધનોની મદદર્થી બનતી ભાત __________ પ્રકારની ભાત કહેવામાંઆવેછે.","a":"ભૌચમચતક ભાત"},{"q":"કોઈ એક આકારનેવારંવાર વાપરવામાંઆવેતો તેમાં__________ રસદ્ધાંત રહેલો છે.","a":"પુનિાાંકન"},{"q":"રેખા, રંગ કેઆકારનુંએક રદશા કેચારેરદશામાંફેલાઈ જવાને__________ કહેછે.","a":"ચવસ્તિણ"},{"q":"પિીનુંપીછં ું કેપાંદડાની નસો __________ પ્રકારના રવસ્તરણનુંઉદાહરણ છે.","a":"ધિીમાાંથી"},{"q":"જેરશલ્પનેચારેબાજુર્થી કંડારીનેઘાટ આપવામાંઆવ્યો હોય તેને__________ રશલ્પ કહેવાય છે.","a":"પૂણશમૂતશ"},{"q":"કીરતાતોરણ __________ માંઆવેલુંછે.","a":"વડનગિ"},{"q":"રવશાળ તળાવ કેસરોવર વચ્ચેકરવામાંઆવતા બેટને__________ કહેછે.","a":"દ્વીપ"},{"q":"સીદી સૈયદની જાળી __________ એ બંધાવી હતી.","a":"સીદી સૈયદે"},{"q":"__________ સ્ર્થાપત્યમાંઅસંખ્ય સુવણાકળશ હતા.","a":"રુદ્રમહાલય"},{"q":"__________ સ્ર્થાપત્યમાંઆવેલા બેરમનારા પૈકી એકનેહલાવતા સામેબીજો રમનારો પણ હલેછે.","a":"ઝૂ લતા ચમનાિા"},{"q":"અડાલજની વાવનુંબાંધકામ __________ રાજાઓના સમયમાંર્થયેલુંછે.","a":"સોલાંકી વાંર્"},{"q":"આજના ઝડપી યુગમાંસમયની સાર્થે-સાર્થેમાનવીને__________ સાધન અરનવાયાબની ગયુંછે.","a":"કમ્પ્યૂટિ"},{"q":"ફોટો ઈફેક્ટ અનેઈમેજ રમરક્સગ માટે__________ સોફ્ટવેર વધુઉપયોગી છે.","a":"ફોટોર્ોપ"},{"q":"બાળકોનેટીવીમાંજોવા મળતા કાટૂાન, કાટૂાનની રફલ્મ __________ નેઆભારી છે.","a":"ઍચનમેર્ન"},{"q":"રસમ્બોલ કેલોગો બનાવવા માટે__________ સોફ્ટવેરનો ઉપયોગ વધુર્થાય છે.","a":"કોિલ ડર ૉ"},{"q":"ગુજરાત કલાસંઘની સ્ર્થાપના __________ એ કરી હતી.","a":"શ્રી િચવર્ાંકિ િાવળ"},{"q":"ગુજરાત રાજ્કલા અકાદમીની આટાગેલરી __________ કલાકારના નામર્થી ઓળખાય છે.","a":"શ્રી િચવર્ાંકિ િાવળ"},{"q":"__________ કલાકાર પિીઓનાંરચત્રોના જાણીતા કલાકાર હતા.","a":"શ્રી સોમાલાલ ર્ાહ"},{"q":"'ભયગ્રસ્ત હરણાઓ' નામનુંજાણીતુંરચત્ર __________ કલાકારનુંછે.","a":"શ્રી સોમાલાલ ર્ાહ"},{"q":"શ્રી પ્રતાપરસંહ જાડેજાએ __________ શહેરનેપોતાની કમાભૂરમ બનાવી.","a":"િાજકોટ"},{"q":"ગુજરાત લરલતકલા અકાદમીના પ્રર્થમ મંત્રી __________ બસયા.","a":"શ્રી િચસકલાલ પિીખ"},{"q":"__________ રચત્રકાર કાટૂારનસ્ટ રચત્રકાર તરીકેજાણીતા છે.","a":"શ્રી બાંસીલાલ વમાશ"},{"q":"'ધરતીનો રચત્રકાર' તરીકે__________ કલાકાર જાણીતા છે.","a":"શ્રી ખોડીદાસ પિમાિ"},{"q":"'કુમાર' મારસકની શરૂઆત __________ કલાકારેકરી હતી.","a":"શ્રી િચવર્ાંકિ િાવળ"},{"q":"પેરસસલના સામાસય રીતે__________ પ્રકાર છે?","a":"૩ (H, B, અનેHB)"},{"q":"નીચે__________ પરોિ સમતોલનનુંઉદાહરણ છે?","a":"નૃતયાાંગના / મુક્તહસ્તચિત્ર"},{"q":"__________ સૉફ્ટવેરમાંસરળતાર્થી લાઈન ડર ોઇં ગ કરી શકાય છે?","a":"કોિલ ડર ૉ (Corel Draw)"},{"q":"શ્રી રરસકલાલ પરીખે__________ સંસ્ર્થામાંઆચાયાતરીકેસેવા આપી?","a":"ર્ેઠ સી.એન. કલા મહાચવદ્યાલય"},{"q":"‘ગરીબોનુંસ્વગા’ નામનુંજાણીતુંરચત્ર __________ કલાકારનુંછે?","a":"શ્રી િચસકલાલ પિીખ"},{"q":"‘નમસ્તેકરતી સ્ત્રી’નુંજાણીતુંરચત્ર __________ કલાકારનુંછે?","a":"શ્રી ખોડીદાસ પિમાિ"},{"q":"‘રૂપદા’ કલાવૃંદની સ્ર્થાપના __________ કલાકારેકરી હતી?","a":"શ્રી પ્રતાપચસાંહ જાડેજા"},{"q":"__________ કલાકાર ‘પ્રોટરેટના રાજા’ તરીકેજાણીતા બસયા હતા?","a":"શ્રી જર્ુભાઈ નાયક"},{"q":"કલા-રવવેચક અનેરચત્રકાર તરીકે__________ કલાકાર જાણીતા છે?","a":"શ્રી જર્ુભાઈ નાયક / શ્રી સોમાલાલ ર્ાહ"},{"q":"શ્રી કનૈયાલાલ યાદવનુંજાણીતુંરચત્ર __________ છે?","a":"બળદ વેિનાિ"},{"q":"__________ રચત્રકાર અલગારી રચત્રકાર તરીકેઓળખાય છે?","a":"શ્રી નટુભાઈ પિીખ"},{"q":"__________ રચત્ર બંસીલાલ વમાાનુંનર્થી?","a":"નમસ્તેકિતી સ્ત્રી"}];
+let current=0;
+
+const card=document.getElementById("card");
+const question=document.getElementById("question");
+const answer=document.getElementById("answer");
+const counter=document.getElementById("counter");
+const next=document.getElementById("next");
+const gameArea=document.getElementById("gameArea");
+const finish=document.getElementById("finish");
+
+function render(){
+  card.classList.remove("flipped");
+  question.textContent=qaData[current].q;
+  answer.textContent=qaData[current].a;
+  counter.textContent="પ્રશ્ન: "+(current+1)+" / "+qaData.length;
+  next.textContent=current===qaData.length-1?"પૂર્ણ →":"આગળ →";
+}
+
+function flip(){
+  card.classList.toggle("flipped");
+}
+
+card.addEventListener("click",flip);
+card.addEventListener("keydown",function(e){
+  if(e.key==="Enter" || e.key===" "){
+    e.preventDefault();
+    flip();
+  }
+});
+
+next.addEventListener("click",function(){
+  if(current < qaData.length-1){
+    current++;
+    render();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }else{
+    gameArea.style.display="none";
+    finish.style.display="block";
+  }
+});
+
+document.getElementById("restart").addEventListener("click",function(){
+  current=0;
+  finish.style.display="none";
+  gameArea.style.display="block";
+  render();
+});
+
+render();
+</script>
+</body>
+</html>

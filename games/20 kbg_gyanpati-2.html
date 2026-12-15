@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>કોન બનેગા જ્ઞાનપતિ</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{
+  font-family:"Noto Sans Gujarati","Shruti","Nirmala UI",system-ui,sans-serif;
+  color:#fff;overflow-x:hidden;
+  background:radial-gradient(circle at 50% 30%,#3b1d8f 0%,#1a1060 40%,#07032a 100%);
+  background-attachment:fixed;
+}
+/* ચમકતા તારા */
+.stars,.stars:before,.stars:after{position:fixed;inset:0;content:"";pointer-events:none;
+  background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),
+  radial-gradient(2px 2px at 120px 80px,#ffd86b,transparent),
+  radial-gradient(1.5px 1.5px at 220px 160px,#fff,transparent),
+  radial-gradient(2px 2px at 300px 40px,#9fd3ff,transparent),
+  radial-gradient(1.5px 1.5px at 60px 200px,#fff,transparent);
+  background-size:340px 260px;animation:tw 3s infinite alternate}
+.stars:before{background-size:270px 210px;animation-duration:4s;opacity:.7}
+.stars:after{background-size:410px 330px;animation-duration:5s;opacity:.5}
+@keyframes tw{from{opacity:.3}to{opacity:1}}
+/* ગોળ ચક્રો */
+.ring{position:fixed;border-radius:50%;border:2px solid rgba(255,215,0,.18);pointer-events:none;animation:spin 40s linear infinite}
+.r1{width:90vmin;height:90vmin;left:50%;top:50%;margin:-45vmin 0 0 -45vmin;border-style:dashed}
+.r2{width:130vmin;height:130vmin;left:50%;top:50%;margin:-65vmin 0 0 -65vmin;animation-direction:reverse;border-color:rgba(120,170,255,.18)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.screen{position:relative;z-index:2;min-height:100vh;display:none;flex-direction:column;align-items:center;padding:16px;max-width:760px;margin:0 auto}
+.screen.on{display:flex}
+/* લોગો */
+.logo{width:min(78vw,330px);aspect-ratio:1;border-radius:50%;margin:10px auto 18px;display:flex;align-items:center;justify-content:center;text-align:center;
+  background:radial-gradient(circle,#2a1a8c 0%,#120a56 70%);border:6px solid #ffd23f;
+  box-shadow:0 0 0 6px #1a1060,0 0 0 9px #ffd23f,0 0 45px 10px rgba(255,210,63,.55),inset 0 0 40px rgba(120,100,255,.6);
+  animation:glow 2.5s infinite alternate}
+@keyframes glow{from{transform:scale(1)}to{transform:scale(1.04)}}
+.logo b{display:block;font-size:clamp(26px,8vw,42px);line-height:1.25;color:#ffd23f;text-shadow:0 3px 0 #8a5a00,0 0 18px #ffb300}
+.logo small{display:block;font-size:clamp(14px,4vw,18px);color:#cfe3ff;margin-top:6px}
+input[type=text]{width:100%;max-width:420px;padding:14px 16px;font-size:20px;border-radius:14px;border:3px solid #ffd23f;background:#0d0846;color:#fff;text-align:center;font-family:inherit;outline:none}
+input::placeholder{color:#9aa6d8}
+.btn{font-family:inherit;font-size:20px;font-weight:700;padding:14px 28px;margin-top:14px;border:0;border-radius:40px;cursor:pointer;color:#2b1a00;
+  background:linear-gradient(#ffe27a,#ffb300);box-shadow:0 5px 0 #a36b00,0 8px 18px rgba(0,0,0,.4)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #a36b00}
+.btn.sec{background:linear-gradient(#a8c8ff,#5b8cff);color:#0a1a4d;box-shadow:0 5px 0 #2a4aa6,0 8px 18px rgba(0,0,0,.4)}
+.warn{color:#ff9a9a;min-height:24px;margin-top:8px}
+.topic{margin-top:14px;color:#cfe3ff;text-align:center}
+.by{margin-top:8px;font-size:18px}.by b{color:#ffd23f}
+/* રમત */
+.bar{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:17px}
+.pill{background:rgba(255,255,255,.12);border:2px solid #ffd23f;border-radius:30px;padding:6px 14px}
+.mute{background:none;border:2px solid #ffd23f;color:#fff;border-radius:50%;width:42px;height:42px;font-size:20px;cursor:pointer}
+.prog{width:100%;height:10px;background:rgba(255,255,255,.15);border-radius:10px;margin:10px 0 16px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd23f,#ff8a00);transition:width .4s}
+.qbox{width:100%;padding:20px 16px;text-align:center;font-size:clamp(20px,5.2vw,28px);font-weight:700;line-height:1.5;
+  background:linear-gradient(#1c2a9e,#0c1466);border:3px solid #ffd23f;border-radius:50px/40px;box-shadow:0 0 22px rgba(255,210,63,.4)}
+.opts{width:100%;display:grid;grid-template-columns:1fr;gap:12px;margin-top:18px}
+@media(min-width:560px){.opts{grid-template-columns:1fr 1fr}}
+.opt{font-family:inherit;font-size:clamp(18px,4.8vw,24px);color:#fff;text-align:left;padding:14px 18px;cursor:pointer;
+  background:linear-gradient(#1c2a9e,#0c1466);border:3px solid #8fb4ff;border-radius:40px/30px;display:flex;gap:12px;align-items:center;transition:.2s}
+.opt b{color:#ffb300}
+.opt:active{transform:scale(.97)}
+.opt.ok{background:linear-gradient(#27c45a,#0b7a30)!important;border-color:#b6ffcb}
+.opt.bad{background:linear-gradient(#ff4b4b,#b00000)!important;border-color:#ffc0c0;animation:shake .4s}
+.opt.dim{opacity:.55}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.ans{margin-top:16px;min-height:30px;font-size:22px;font-weight:700;color:#8dffb0;text-align:center}
+/* ઇફેક્ટ */
+#fx{position:fixed;inset:0;z-index:20;pointer-events:none;display:none;align-items:center;justify-content:center}
+#fx.on{display:flex}
+.dance svg{width:min(60vw,260px);animation:bounce .45s infinite alternate ease-in-out}
+@keyframes bounce{from{transform:translateY(0) rotate(-6deg)}to{transform:translateY(-34px) rotate(6deg)}}
+.armL{transform-origin:70px 120px;animation:aL .3s infinite alternate}
+.armR{transform-origin:130px 120px;animation:aR .3s infinite alternate}
+@keyframes aL{from{transform:rotate(-30deg)}to{transform:rotate(60deg)}}
+@keyframes aR{from{transform:rotate(30deg)}to{transform:rotate(-60deg)}}
+.legL{transform-origin:90px 185px;animation:aR .3s infinite alternate}
+.legR{transform-origin:110px 185px;animation:aL .3s infinite alternate}
+.say{position:absolute;top:18%;font-size:clamp(28px,9vw,46px);font-weight:800;color:#ffd23f;text-shadow:0 3px 0 #7a4b00,0 0 18px #000;text-align:center}
+.duckwrap{animation:out 2.6s forwards}
+.duckwrap svg{width:min(50vw,210px);animation:waddle .35s infinite alternate}
+@keyframes waddle{from{transform:rotate(-10deg)}to{transform:rotate(10deg)}}
+@keyframes out{0%{transform:translateX(0);opacity:1}55%{transform:translateX(0)}100%{transform:translateX(120vw);opacity:1}}
+.conf{position:fixed;top:-20px;width:10px;height:14px;z-index:19;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.next{display:none}
+/* અંતિમ */
+.big{font-size:clamp(30px,9vw,48px);font-weight:800;color:#ffd23f;text-align:center;margin:10px 0}
+.res{font-size:22px;text-align:center;margin:4px 0}
+canvas#cert{width:100%;max-width:700px;border-radius:10px;border:3px solid #ffd23f;margin-top:14px;background:#fff}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+</style>
+</head>
+<body>
+<div class="stars"></div><div class="ring r1"></div><div class="ring r2"></div>
+
+<!-- શરૂઆતનું પેજ -->
+<div id="s1" class="screen on" style="justify-content:center">
+  <div class="logo"><div><b>કોન બનેગા<br>જ્ઞાનપતિ</b><small>ધોરણ 10 • વિજ્ઞાન</small></div></div>
+  <input id="nm" type="text" maxlength="30" placeholder="તમારું નામ લખો" autocomplete="off">
+  <div class="warn" id="warn"></div>
+  <button class="btn" id="go">▶ ગેમ શરૂ કરો</button>
+  <div class="topic">વિષય: સંભાવના (52 તાસના પત્તા)</div>
+  <div class="topic by">✍️ ગેમ નિર્માતા: <b>લવજીભાઈ એસ.ચૌધરી </b></div>
+</div>
+
+<!-- રમત -->
+<div id="s2" class="screen">
+  <div class="bar">
+    <span class="pill" id="qn">પ્રશ્ન 1/12</span>
+    <span class="pill">⭐ સ્કોર: <span id="sc">0</span></span>
+    <button class="mute" id="mu" aria-label="અવાજ">🔊</button>
+  </div>
+  <div class="prog"><i id="pg"></i></div>
+  <div class="qbox" id="q"></div>
+  <div class="opts" id="opts"></div>
+  <div class="ans" id="ans"></div>
+  <button class="btn next" id="nx">આગળનો પ્રશ્ન ▶</button>
+</div>
+
+<!-- અંતિમ પેજ -->
+<div id="s3" class="screen">
+  <div class="big">🏆 ગેમ પૂર્ણ!</div>
+  <div class="res" id="res"></div>
+  <div class="res" id="msg"></div>
+  <canvas id="cert" width="1400" height="990"></canvas>
+  <div class="row">
+    <button class="btn" id="dl">⬇ સર્ટિફિકેટ ડાઉનલોડ કરો</button>
+    <button class="btn sec" id="again">🔁 ફરી રમો</button>
+  </div>
+</div>
+
+<div id="fx"></div>
+
+<script>
+/* ================= પ્રશ્નો અહીં બદલો / ઉમેરો =================
+   દરેક પ્રશ્ન: q = પ્રશ્ન, o = ચાર વિકલ્પ, a = સાચા વિકલ્પનો ક્રમ (0 થી 3)
+   વિકલ્પો રમતમાં આપોઆપ ફેરવાઈ જાય છે (shuffle). */
+const questions = [
+ {q:"52 પત્તાની ઢગલીમાંથી એક પત્તું ખેંચતા લાલ રંગનું પત્તું મળવાની સંભાવના કેટલી?", o:["1/4","1/2","1/13","3/13"], a:1},
+ {q:"52 પત્તાની ઢગલીમાં કાળા રંગના કુલ કેટલા પત્તા હોય છે?", o:["13","52","26","12"], a:2},
+ {q:"કુલ 52 પત્તામાંથી કોઈ પણ એક પત્તું મળવાની સંભાવના (નિશ્ચિત ઘટના) કેટલી?", o:["0","1/2","52","1"], a:3},
+ {q:"ફલ્લી (♣) નું પત્તું ખેંચવાની સંભાવના કેટલી?", o:["1/4","1/2","1/13","1/52"], a:0},
+ {q:"52 પત્તામાં હુકમ (♠) ના કેટલા પત્તા હોય છે?", o:["12","26","13","4"], a:2},
+ {q:"પાન (♥) નું પત્તું ખેંચવાની સંભાવના 13/52 છે. તેનું સાદું રૂપ કયું?", o:["1/2","1/4","1/3","1/13"], a:1},
+ {q:"ચરકટ (♦) ના કુલ કેટલા પત્તા હોય છે?", o:["13","26","12","52"], a:0},
+ {q:"ચિત્રવાળા પત્તા (J, Q, K) કુલ કેટલા હોય છે?", o:["13","16","4","12"], a:3},
+ {q:"ચિત્રવાળું પત્તું ખેંચવાની સંભાવના કેટલી?", o:["3/13","1/4","1/2","12/13"], a:0},
+ {q:"સંભાવનાનું સૂત્ર કયું છે?", o:["કુલ પરિણામો ÷ અનુકૂળ પરિણામો","અનુકૂળ પરિણામો ÷ કુલ પરિણામો","અનુકૂળ પરિણામો × કુલ પરિણામો","અનુકૂળ પરિણામો − કુલ પરિણામો"], a:1},
+ {q:"લાલ પત્તું અને કાળું પત્તું મળવાની સંભાવનાનો સરવાળો કેટલો થાય?", o:["1/2","1/4","1","2"], a:2},
+ {q:"26/52 નું સાદું રૂપ કયું છે?", o:["1/4","1/3","2/13","1/2"], a:3}
+];
+const TITLE="કોન બનેગા જ્ઞાનપતિ", TOPIC="ધોરણ 10 વિજ્ઞાન – સંભાવના";
+const NEXT_DELAY=3600; // આગળના પ્રશ્ન પહેલાં રાહ (મિલિસેકન્ડ)
+/* ============================================================ */
+
+const $=id=>document.getElementById(id);
+let list=[],idx=0,score=0,locked=false,name="",muted=false,ctx=null,timer=null;
+const LET=["A","B","C","D"];
+
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("on"));$(id).classList.add("on");scrollTo(0,0)}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* ---------- અવાજ (Web Audio) ---------- */
+function ac(){if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();if(ctx.state==="suspended")ctx.resume();return ctx}
+function tone(f,t,d,type,v,slideTo){
+  if(muted)return;const c=ac(),o=c.createOscillator(),g=c.createGain();
+  o.type=type;o.frequency.setValueAtTime(f,c.currentTime+t);
+  if(slideTo)o.frequency.exponentialRampToValueAtTime(slideTo,c.currentTime+t+d);
+  g.gain.setValueAtTime(0.0001,c.currentTime+t);
+  g.gain.exponentialRampToValueAtTime(v,c.currentTime+t+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001,c.currentTime+t+d);
+  o.connect(g).connect(c.destination);o.start(c.currentTime+t);o.stop(c.currentTime+t+d+0.05);
+}
+function soundWin(){
+  const n=[523,659,784,1047,784,1047,1319,1047,1319,1568];
+  n.forEach((f,i)=>{tone(f,i*0.12,0.2,"square",0.12);tone(f/2,i*0.12,0.2,"triangle",0.15)});
+  [523,659,784,1047].forEach(f=>tone(f,1.3,0.9,"sawtooth",0.08));
+}
+function soundLose(){
+  [[392,0],[370,0.3],[349,0.6]].forEach(([f,t])=>tone(f,t,0.3,"sawtooth",0.14));
+  tone(300,0.9,0.9,"sawtooth",0.16,90);
+}
+
+/* ---------- ઇફેક્ટ ---------- */
+const dancerSVG=`<svg viewBox="0 0 200 240"><g>
+<g class="legL"><rect x="82" y="170" width="14" height="50" rx="7" fill="#2a4aa6"/><ellipse cx="86" cy="222" rx="16" ry="8" fill="#222"/></g>
+<g class="legR"><rect x="104" y="170" width="14" height="50" rx="7" fill="#2a4aa6"/><ellipse cx="114" cy="222" rx="16" ry="8" fill="#222"/></g>
+<rect x="70" y="110" width="60" height="75" rx="22" fill="#ff5a5f"/>
+<g class="armL"><rect x="44" y="112" width="30" height="13" rx="6" fill="#ff5a5f"/><circle cx="42" cy="119" r="9" fill="#ffd9a8"/></g>
+<g class="armR"><rect x="126" y="112" width="30" height="13" rx="6" fill="#ff5a5f"/><circle cx="158" cy="119" r="9" fill="#ffd9a8"/></g>
+<circle cx="100" cy="72" r="46" fill="#ffd9a8"/>
+<path d="M56 62 Q100 8 144 62 Q100 38 56 62Z" fill="#3a2410"/>
+<circle cx="84" cy="72" r="6" fill="#222"/><circle cx="116" cy="72" r="6" fill="#222"/>
+<path d="M78 92 Q100 118 122 92Z" fill="#8b1a1a"/><circle cx="72" cy="88" r="7" fill="#ff9a9a" opacity=".6"/><circle cx="128" cy="88" r="7" fill="#ff9a9a" opacity=".6"/>
+</g></svg>`;
+const duckSVG=`<svg viewBox="0 0 220 200">
+<ellipse cx="105" cy="120" rx="62" ry="46" fill="#ffd21f"/>
+<path d="M60 110 Q40 70 70 60 Q60 90 80 100Z" fill="#ffc400"/>
+<circle cx="150" cy="70" r="34" fill="#ffd21f"/>
+<path d="M176 66 Q212 70 204 84 Q190 92 174 82Z" fill="#ff8a00"/>
+<circle cx="150" cy="60" r="6" fill="#222"/><circle cx="152" cy="58" r="2" fill="#fff"/>
+<path d="M92 118 Q112 150 140 116Z" fill="#ffb800"/>
+<rect x="88" y="160" width="6" height="26" fill="#ff8a00"/><rect x="118" y="160" width="6" height="26" fill="#ff8a00"/>
+<path d="M76 190 h26 M106 190 h26" stroke="#ff8a00" stroke-width="7" stroke-linecap="round"/>
+<text x="20" y="40" font-size="28">0</text></svg>`;
+function confetti(){
+  const cols=["#ffd23f","#ff5a5f","#5bd6ff","#7dff8a","#ff8af0"];
+  for(let i=0;i<60;i++){const d=document.createElement("div");d.className="conf";
+    d.style.left=Math.random()*100+"vw";d.style.background=cols[i%5];
+    d.style.animationDuration=(2+Math.random()*2)+"s";d.style.animationDelay=Math.random()*.6+"s";
+    document.body.appendChild(d);setTimeout(()=>d.remove(),5000)}
+}
+function fxShow(win){
+  const f=$("fx");
+  f.innerHTML=win?`<div class="say">🎉 શાબાશ! સાચો જવાબ! 🎉</div><div class="dance">${dancerSVG}</div>`
+                 :`<div class="say" style="color:#ff9a9a">ડક આઉટ! 🦆</div><div class="duckwrap">${duckSVG}</div>`;
+  f.classList.add("on");
+  if(win)confetti();
+  setTimeout(()=>{f.classList.remove("on");f.innerHTML=""},win?3000:2700);
+}
+
+/* ---------- ગેમ ---------- */
+function start(){
+  list=questions.map(x=>{
+    const correct=x.o[x.a];const opts=shuffle(x.o);return {q:x.q,o:opts,a:opts.indexOf(correct),t:correct}
+  });
+  idx=0;score=0;$("sc").textContent=0;show("s2");load();
+}
+function load(){
+  locked=false;clearTimeout(timer);
+  const x=list[idx];
+  $("qn").textContent=`પ્રશ્ન ${idx+1}/${list.length}`;
+  $("pg").style.width=(idx/list.length*100)+"%";
+  $("q").textContent=x.q;$("ans").textContent="";$("nx").style.display="none";
+  const box=$("opts");box.innerHTML="";
+  x.o.forEach((t,i)=>{
+    const b=document.createElement("button");b.className="opt";
+    b.innerHTML=`<b>${LET[i]}:</b><span>${t}</span>`;
+    b.onclick=()=>answer(i,b);box.appendChild(b);
+  });
+}
+function answer(i,btn){
+  if(locked)return;locked=true;ac();
+  const x=list[idx],all=[...$("opts").children];
+  all.forEach((b,k)=>{if(k!==i&&k!==x.a)b.classList.add("dim")});
+  if(i===x.a){
+    btn.classList.add("ok");score++;$("sc").textContent=score;
+    $("ans").textContent="✅ બરાબર! સાચો જવાબ: "+x.t;
+    soundWin();fxShow(true);
+  }else{
+    btn.classList.add("bad");
+    setTimeout(()=>all[x.a].classList.add("ok"),700);
+    $("ans").style.color="#8dffb0";
+    $("ans").textContent="❌ ખોટો જવાબ! સાચો જવાબ: "+x.t;
+    soundLose();fxShow(false);
+  }
+  $("nx").style.display="inline-block";
+  timer=setTimeout(next,NEXT_DELAY);
+}
+function next(){
+  clearTimeout(timer);idx++;
+  if(idx<list.length)load();else finish();
+}
+function finish(){
+  $("pg").style.width="100%";
+  const pc=Math.round(score/list.length*100);
+  $("res").textContent=`${name}, તમારા ગુણ: ${score}/${list.length} (${pc}%)`;
+  $("msg").textContent=pc>=80?"🌟 અદ્ભુત! તમે સાચા જ્ઞાનપતિ છો!":pc>=50?"👍 સરસ પ્રયત્ન! થોડી વધુ પ્રેક્ટિસથી તમે જ્ઞાનપતિ બનશો.":"💪 હિંમત ન હારો, ફરી પ્રયત્ન કરો!";
+  drawCert(pc);show("s3");
+  if(pc>=50){soundWin();confetti()}
+}
+
+/* ---------- સર્ટિફિકેટ ---------- */
+function drawCert(pc){
+  const c=$("cert"),g=c.getContext("2d"),W=c.width,H=c.height;
+  const F='"Noto Sans Gujarati","Shruti","Nirmala UI",sans-serif';
+  const bg=g.createLinearGradient(0,0,W,H);bg.addColorStop(0,"#fffbe6");bg.addColorStop(1,"#ffeeb8");
+  g.fillStyle=bg;g.fillRect(0,0,W,H);
+  g.strokeStyle="#1a1060";g.lineWidth=14;g.strokeRect(28,28,W-56,H-56);
+  g.strokeStyle="#d4a017";g.lineWidth=6;g.strokeRect(52,52,W-104,H-104);
+  g.textAlign="center";g.fillStyle="#1a1060";
+  g.font=`bold 80px ${F}`;g.fillText("પ્રમાણપત્ર",W/2,190);
+  g.fillStyle="#c27a00";g.font=`bold 52px ${F}`;g.fillText("★ "+TITLE+" ★",W/2,275);
+  g.fillStyle="#333";g.font=`36px ${F}`;g.fillText("આ પ્રમાણપત્ર નીચેના વિદ્યાર્થીને એનાયત કરવામાં આવે છે",W/2,370);
+  g.fillStyle="#b00020";g.font=`bold 92px ${F}`;g.fillText(name,W/2,500);
+  g.strokeStyle="#d4a017";g.lineWidth=3;g.beginPath();g.moveTo(260,525);g.lineTo(W-260,525);g.stroke();
+  g.fillStyle="#333";g.font=`36px ${F}`;g.fillText("આપે "+TOPIC+" ની ક્વિઝમાં ભાગ લીધો અને મેળવ્યા",W/2,600);
+  g.fillStyle="#1a1060";g.font=`bold 84px ${F}`;g.fillText(`${score} / ${list.length}  (${pc}%)`,W/2,710);
+  g.fillStyle="#333";g.font=`32px ${F}`;
+  const d=new Date();g.textAlign="left";g.fillText("તારીખ: "+d.toLocaleDateString("en-GB"),120,880);
+  g.textAlign="right";g.fillText("ધોરણ 10 • વિજ્ઞાન",W-120,880);
+  g.textAlign="center";
+  // મેડલ
+  g.beginPath();g.arc(W/2,835,55,0,7);g.fillStyle="#ffd23f";g.fill();g.strokeStyle="#c27a00";g.lineWidth=6;g.stroke();
+  g.fillStyle="#7a4b00";g.font=`bold 54px ${F}`;g.fillText("★",W/2,855);
+  g.fillStyle="#1a1060";g.font=`28px ${F}`;g.fillText("ગેમ નિર્માતા: લવજીભાઈ એસ. ચૌધરી  ટી.જે હાઇસ્કૂલ મહેસાણા ",W/2,935);
+}
+$("dl").onclick=()=>{
+  const a=document.createElement("a");a.download=`certificate_${name}.png`;
+  a.href=$("cert").toDataURL("image/png");document.body.appendChild(a);a.click();a.remove();
+};
+
+/* ---------- બટનો ---------- */
+$("go").onclick=()=>{
+  const v=$("nm").value.trim();
+  if(!v){$("warn").textContent="⚠️ કૃપા કરીને પહેલા તમારું નામ લખો.";return}
+  name=v;$("warn").textContent="";ac();start();
+};
+$("nm").addEventListener("keydown",e=>{if(e.key==="Enter")$("go").click()});
+$("nx").onclick=next;
+$("again").onclick=()=>{show("s1")};
+$("mu").onclick=()=>{muted=!muted;$("mu").textContent=muted?"🔇":"🔊"};
+</script>
+</body>
+</html>

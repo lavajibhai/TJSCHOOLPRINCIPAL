@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="gu"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>ભારતનું બંધારણ અને શૈક્ષણિક જોગવાઈઓ - શૈક્ષણિક ક્વિઝ</title>  <style>.sidebar, #sidebar, .widget-area, #secondary, .main-sidebar, aside {
+            display: none !important;
+        }
+        #primary, .content-area, .site-main, main, .post-content, .elementor-section, .elementor-container, .elementor-column, .elementor-widget-html {
+            width: 100% !important;
+            max-width: 100% !important;
+            float: none !important;
+            padding: 0 !important;
+            margin: 0 !important;
+        }
+
+        :root {
+            --primary-blue: #2b5876;
+            --light-bg: #f8f9fa;
+            --card-border: #6c5ce7;
+            --success-bg: #e8f5e9;
+            --success-border: #2ec4b6;
+            --danger-bg: #ffebee;
+            --danger-border: #e71d36;
+            --dark: #212529;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffffff !important;
+            color: var(--dark);
+            margin: 0 !important;
+            padding: 0 !important;
+            min-height: 100vh;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .container {
+            width: 100% !important;
+            max-width: 100% !important;
+            background: #ffffff;
+            padding: 10px 0px;
+            box-sizing: border-box;
+            margin: 0 auto;
+        }
+
+        .header-title-box {
+            text-align: center;
+            padding: 18px 10px;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #4e4376 0%, #2b5876 100%);
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h1.main-title { 
+            text-align: center; 
+            color: #ffffff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 8px; 
+            font-size: 26px; 
+            font-weight: 800;
+            line-height: 1.3;
+        }
+
+        .subtitle { 
+            text-align: center; 
+            color: #fff9d6; 
+            margin-bottom: 0px; 
+            font-size: 16px; 
+            font-weight: bold; 
+            line-height: 1.4;
+        }
+
+        .seo-intro {
+            background: #eef5ff;
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 5px solid #2b5876;
+            margin-bottom: 15px;
+            font-size: 16px;
+            color: #1e3c72;
+            line-height: 1.5;
+        }
+
+        .seo-intro ul { margin-left: 20px; margin-top: 5px; }
+        .seo-intro li { margin-bottom: 3px; }
+
+        .disclaimer-box {
+            background: #fff3cd;
+            border: 1px solid #ffeeba;
+            border-left: 5px solid #ffc107;
+            color: #856404;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .card {
+            background: #ffffff;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            border-left: 6px solid #6c5ce7;
+            border-top: 1px solid #e9ecef;
+            border-right: 1px solid #e9ecef;
+            border-bottom: 1px solid #e9ecef;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+        }
+
+        #question-text, .card h3 { 
+            font-size: 22px; 
+            margin: 0; 
+            line-height: 1.4; 
+            color: #1e3c72; 
+            font-weight: 700; 
+        }
+
+        /* 🎛️ બટન લેઆઉટ */
+        .topic-selector { 
+            display: grid; 
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 12px; 
+            margin-top: 15px; 
+        }
+
+        .topic-btn { 
+            background: linear-gradient(90deg, #2b5876, #4e4376); 
+            color: white; 
+            border: none; 
+            padding: 14px 10px; 
+            font-weight: bold; 
+            font-size: 16px; 
+            border-radius: 10px; 
+            cursor: pointer; 
+            transition: 0.2s; 
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1.3;
+        }
+
+        .topic-btn:hover { 
+            background: linear-gradient(90deg, #1e3c72, #2a5298); 
+            transform: translateY(-2px);
+        }
+
+        .topic-btn.all-topics {
+            grid-column: span 2;
+            background: linear-gradient(90deg, #d35400, #e67e22);
+            font-size: 19px;
+            padding: 18px;
+        }
+        
+        .topic-btn.all-topics:hover {
+            background: linear-gradient(90deg, #ba4a00, #d35400);
+        }
+
+        .count-selector { 
+            display: grid; 
+            grid-template-columns: repeat(4, 1fr); 
+            gap: 10px; 
+            margin-top: 15px; 
+        }
+
+        .count-btn { 
+            background: linear-gradient(90deg, #d35400, #e67e22); 
+            color: white; 
+            border: none; 
+            padding: 12px; 
+            font-weight: bold; 
+            font-size: 16px; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            transition: 0.2s; 
+        }
+
+        .count-btn:hover { 
+            background: linear-gradient(90deg, #ba4a00, #d35400); 
+        }
+
+        .option-btn {
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            width: 100%; 
+            text-align: left; 
+            background: #ffffff; 
+            color: #212529 !important; 
+            border: 2px solid #ced4da; 
+            margin-bottom: 12px; 
+            border-radius: 10px; 
+            padding: 14px 18px; 
+            font-size: 18px; 
+            font-weight: 600; 
+            cursor: pointer; 
+            box-sizing: border-box; 
+            outline: none; 
+        }
+
+        .option-btn:not(:disabled):hover { background: #eef2f7 !important; border-color: #6c5ce7 !important; color: #000000 !important; }
+        
+        .correct, .correct:disabled, .correct:hover { 
+            background: #e8f5e9 !important; 
+            border-color: #2ec4b6 !important; 
+            color: #1b5e20 !important; 
+            font-weight: bold !important; 
+        }
+
+        .wrong, .wrong:disabled, .wrong:hover { 
+            background: #ffebee !important; 
+            border-color: #e71d36 !important; 
+            color: #c0392b !important; 
+            font-weight: bold !important; 
+        }
+
+        .status-icon { font-size: 22px; font-weight: bold; margin-left: 8px; }
+        .hide { display: none !important; }
+
+        .progress-bar { height: 10px; background-color: #e9ecef; border-radius: 5px; margin-bottom: 12px; overflow: hidden; }
+        .progress { height: 100%; background: linear-gradient(90deg, #6c5ce7 0%, #a29bfe 100%); width: 0%; }
+
+        .result-header-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+        }
+
+        .result-header-title { font-size: 22px; font-weight: bold; color: #212529; margin: 0; }
+
+        .score-text-inline {
+            font-size: 22px;
+            font-weight: bold;
+            color: #2b5876;
+            background: #eef5ff;
+            padding: 2px 14px;
+            border-radius: 6px;
+            border: 2px solid #2b5876;
+            margin: 0;
+        }
+
+        .stats-container { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+
+        .stat-card {
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .stat-card.correct-box { background-color: #e8f5e9; border: 2px solid #2ec4b6; color: #1b5e20; }
+        .stat-card.wrong-box { background-color: #ffebee; border: 2px solid #e71d36; color: #c0392b; }
+
+        #feedback-text { font-size: 18px; text-align: center; font-weight: bold; margin-top: 6px; margin-bottom: 8px; line-height: 1.3; }
+        #question-meta { font-size: 18px; font-weight: bold; margin-bottom: 10px; color: #1e3c72; }
+
+        .nav-controls { display: flex; justify-content: space-between; margin-top: 15px; gap: 10px; }
+        .nav-btn { padding: 12px 18px; font-size: 16px; font-weight: bold; color: white; border: none; border-radius: 8px; cursor: pointer; flex: 1; text-align: center; }
+        #prev-btn { background: #6c757d; }
+        #prev-btn:disabled { background: #e9ecef; color: #999; cursor: not-allowed; }
+        #home-btn { background: #ffb703; color: #212529; }
+        #next-btn { background: #2b5876; }
+        #next-btn:disabled { background: #bcccda; cursor: not-allowed; }
+
+        .single-wa-btn {
+            background-color: #25D366;
+            color: white;
+            padding: 12px 15px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            box-shadow: 0 3px 8px rgba(37, 211, 102, 0.3);
+            margin: 8px 0 12px 0;
+            box-sizing: border-box;
+        }
+
+        .download-btn {
+            background: linear-gradient(90deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            padding: 12px 15px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            box-shadow: 0 3px 8px rgba(17, 153, 142, 0.3);
+            margin: 8px 0 12px 0;
+            box-sizing: border-box;
+        }
+
+        .pdf-box {
+            background: #fff8e1;
+            border: 2px dashed #ffa000;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .quiz-ad-box {
+            margin: 15px auto;
+            text-align: center;
+            width: 100%;
+            max-width: 336px;
+            height: 280px !important;
+            min-height: 280px !important;
+            position: relative !important;
+            overflow: hidden !important;
+            display: block !important;
+            clear: both;
+        }
+
+        .confetti-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 999; overflow: hidden; }
+        .confetti { position: absolute; width: 10px; height: 10px; animation: fall 2.5s linear infinite; border-radius: 50%; }
+        @keyframes fall { 0% { transform: translateY(-10px); opacity: 1; } 100% { transform: translateY(100vh); opacity: 0; } }
+
+        @media (max-width: 768px) {
+            .container { padding: 5px 0px; }
+            h1.main-title { font-size: 20px; }
+            .subtitle { font-size: 14px; }
+            #question-text, .card h3 { font-size: 17px; }
+            .option-btn { padding: 10px 12px; font-size: 15px; }
+            .stat-card { font-size: 15px; padding: 6px 8px; }
+            .result-header-title, .score-text-inline { font-size: 16px; }
+            .single-wa-btn, .download-btn { font-size: 14px; padding: 10px; }
+            #feedback-text { font-size: 15px; }
+            .topic-btn { font-size: 14px; padding: 10px 6px; }
+            .topic-btn.all-topics { font-size: 15px; padding: 14px; }
+            .count-selector { grid-template-columns: repeat(2, 1fr); }
+        }</style></head><body><div class="confetti-container hide" id="confetti-holder"></div><div class="container"><div class="header-title-box"><h1 class="main-title">📚 ભારતનું બંધારણ અને શૈક્ષણિક જોગવાઈઓ 🎓</h1><p class="subtitle">🎓 HTAT / TET / TAT / AEI / CRC / BRC પરીક્ષાઓ માટે ઓનલાઇન મોક ટેસ્ટ 🎓</p></div><div id="menu-screen"><div class="card" style="border-left-color: #2b5876;"><h3 style="color:#2b5876; text-align: center; font-size: 20px; margin-bottom: 10px;">👇 જે વિષયની ક્વિઝ આપવી હોય તે બટન પર ક્લિક કરો 👇</h3><div class="topic-selector"> <button class="topic-btn" onclick="startTopicQuiz(0)">1. ભારતનું બંધારણ (25 Q)</button> <button class="topic-btn" onclick="startTopicQuiz(1)">2. મૂળભૂત હક્કો અને ફરજો (25 Q)</button> <button class="topic-btn" onclick="startTopicQuiz(2)">3. રાજનીતિના માર્ગદર્શક સિદ્ધાંતો (25 Q)</button> <button class="topic-btn" onclick="startTopicQuiz(3)">4. શિક્ષણ અંગેની બંધારણીય જોગવાઈઓ (25 Q)</button> <button class="topic-btn all-topics" onclick="showAllTopicsCountSelector()">🔥 તમામ 4 વિષયોના મિશ્ર પ્રશ્નો (મિક્સ ક્વિઝ)</button></div><div class="hide" id="all-count-box" style="margin-top: 15px; padding-top: 15px; border-top: 2px dashed #e67e22; text-align: center;"><h3 style="color: #d35400; font-size: 18px; margin-bottom: 10px;">👇 મિશ્ર પ્રશ્નોમાંથી કેટલા પ્રશ્નોની ક્વિઝ રમવી છે? 👇</h3><div class="count-selector"> <button class="count-btn" onclick="startAllMixedQuiz(10)">10 પ્રશ્નો</button> <button class="count-btn" onclick="startAllMixedQuiz(20)">20 પ્રશ્નો</button> <button class="count-btn" onclick="startAllMixedQuiz(30)">30 પ્રશ્નો</button> <button class="count-btn" onclick="startAllMixedQuiz('all')">બધા જ (100)</button></div></div></div></div><div class="hide" id="quiz-screen"><div class="progress-bar"><div class="progress" id="progress"></div></div><div id="question-meta"></div><div class="card"><h3 id="question-text">પ્રશ્ન લોડ થઈ રહ્યો છે...</h3></div><div id="options-container"></div><div class="nav-controls"> <button class="nav-btn" id="prev-btn" onclick="prevQuestion()">પાછળનો પ્રશ્ન</button> <button class="nav-btn" id="home-btn" onclick="resetQuiz()">હોમ પેજ</button> <button class="nav-btn" disabled="" id="next-btn" onclick="nextQuestion()">આગળનો પ્રશ્ન</button></div></div><div class="hide" id="result-screen"><div class="card" style="text-align: center; border-left-color: #ffb703; padding: 12px;"><div class="result-header-row"><h3 class="result-header-title">તમારું પરિણામ -</h3><div class="score-text-inline" id="score-display">સ્કોર: 0 / 0</div></div><div class="stats-container"><div class="stat-card correct-box"> <span>સાચા:</span> <span id="correct-count">0</span> ✅</div><div class="stat-card wrong-box"> <span>ખોટા:</span> <span id="wrong-count">0</span> ❌</div></div><p id="feedback-text"></p> <button class="single-wa-btn" onclick="shareScoreOnWhatsApp()"> 🟢 તમારો સ્કોર WhatsApp પર શેર કરો </button> <button onclick="resetQuiz()" style="margin-top: 15px; background: #2b5876; padding: 12px 20px; font-size: 16px; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; width: 100%;">મુખ્ય મેનુ પર જાઓ</button></div></div></div> <script>let currentQuestions = [];
+let currentQuestionIndex = 0;
+let userAnswers = [];
+let lastCalculatedScore = 0;
+let lastTotalQuestions = 0;
+function startConfetti() {
+    const holder = document.getElementById('confetti-holder');
+    holder.innerHTML = ''; holder.classList.remove('hide');
+    const colors = ['#ff007f', '#ffb703', '#2ec4b6', '#00f2fe', '#9b5de5'];
+    for (let i = 0; i < 35; i++) {
+        const confetti = document.createElement('div');
+        confetti.classList.add('confetti'); confetti.style.left = Math.random() * 100 + 'vw';
+        confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.animationDelay = Math.random() * 1.5 + 's';
+        holder.appendChild(confetti);
+    }
+}
+function stopConfetti() { document.getElementById('confetti-holder').classList.add('hide'); }
+
+function shareScoreOnWhatsApp() {
+    const pageUrl = window.location.href;
+    const shareText = `🎯 મેં "ભારતનું બંધારણ અને શૈક્ષણિક જોગવાઈઓ" ની ઓનલાઇન ક્વિઝમાં ${lastCalculatedScore} / ${lastTotalQuestions} ગુણ મેળવ્યા છે! 🏆\n\nતમે પણ HTAT/TET/TAT/AEI પરીક્ષા માટે અત્યારે જ ક્વિઝ રમો 👇\n${pageUrl}`;
+    window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`, '_blank');
+}
+
+
+/* 📚 ડેટાબેઝ */
+
+const topicsDatabase = [
+    // 0: ભારતનું બંધારણ (25 Questions)
+    [
+        { q: "ભારતનું બંધારણ ઘડવા માટેની ખરડા સમિતિના અધ્યક્ષ કોણ હતા?", o: ["રાજેન્દ્ર પ્રસાદ", "સી. રાજગોપાલાચારી", "ડૉ. ભીમરાવ આંબેડકર", "જવાહરલાલ નેહરુ"], a: 2 },
+        { q: "વિશ્વનું સૌથી મોટું લેખિત બંધારણ કયા દેશનું છે?", o: ["બ્રિટન", "યુ.એસ.એ.", "રશિયા", "ભારત"], a: 3 },
+        { q: "બંધારણ સભાની 2 વર્ષ 11 માસ 18 દિવસમાં કેટલી બેઠકો થઈ હતી?", o: ["164", "166", "163", "162"], a: 1 },
+        { q: "બંધારણ સભા રચવાની માંગ સર્વપ્રથમ 1895 માં કોના દ્વારા કરવામાં આવી હતી?", o: ["જવાહરલાલ નેહરુ", "બાળ ગંગાધર ટિળક", "ગાંધીજી", "મોતીલાલ નેહરુ"], a: 1 },
+        { q: "ભારતના રાષ્ટ્રધ્વજના સફેદ પટ્ટામાં ચક્ર છે તેનું નામ શું છે?", o: ["સુદર્શન ચક્ર", "રેંટિયો ચક્ર", "અશોક ચક્ર", "પરિવર્તન ચક્ર"], a: 2 },
+        { q: "ભારતના રાષ્ટ્રધ્વજના રંગોનો કયો ક્રમ સાચો છે?", o: ["સફેંદ-લીલો-કેસરી", "કેસરી-સફેદ-લીલો", "લીલો-કેસરી-સફેદ", "સફેદ-લાલ-લીલો"], a: 1 },
+        { q: "બંધારણનો આત્મા કોને કહેવામાં આવે છે?", o: ["પરિશિષ્ટ", "અનુચ્છેદ", "કલમો", "આમુખ"], a: 3 },
+        { q: "આમુખ એ ભારતીય બંધારણનો આત્મા છે તેવું કોણે ગણાવ્યું હતું?", o: ["પંડિત જવાહરલાલ નેહરુ", "સરદાર વલ્લભભાઈ પટેલ", "ડૉ. બાબાસાહેબ આંબેડકર", "મહાત્મા ગાંધીજી"], a: 0 },
+        { q: "ભારતના બંધારણનું આમુખ કોણે તૈયાર કર્યું હતું?", o: ["જવાહરલાલ નેહરુએ", "એડવોકેટ જનરલે", "ડૉ. આંબેડકર", "સી. રાજગોપાલાચાર્યે"], a: 0 },
+        { q: "ભારતના બંધારણમાં બિનસાંપ્રદાયિકતા અને સમાજવાદ એ શબ્દો ક્યારે ઉમેરાયા?", o: ["1984 માં", "1976 માં", "1950 માં", "કટોકટી પછી"], a: 1 },
+        { q: "લોકસભાનું સત્ર ચલાવવા માટે કેટલું કોરમ હોવું જરૂરી છે?", o: ["15%", "10%", "5%", "25%"], a: 1 },
+        { q: "ભાષાવાર રાજ્યોની રચના સૌપ્રથમ કઈ સાલમાં થઈ હતી?", o: ["1956", "1955", "1951", "1961"], a: 0 },
+        { q: "રાજ્યસભામાં દર 2 વર્ષે કેટલા સભ્યો નિવૃત્ત થાય છે?", o: ["1/2", "2/3", "1/3", "3/4"], a: 2 },
+        { q: "ભારતમાં સૌ પ્રથમ પંચાયતી રાજની શરૂઆત કયા રાજ્યથી થઈ હતી?", o: ["મહારાષ્ટ્ર", "રાજસ્થાન", "ગુજરાત", "હિમાચલ પ્રદેશ"], a: 1 },
+        { q: "રાજ્યમાં જિલ્લા ન્યાયાધીશની નિમણૂંક કોણ કરે છે?", o: ["રાજ્યપાલ", "કાયદા ખાતું", "એડવોકેટ જનરલ", "વડી અદાલત"], a: 0 },
+        { q: "માહિતી અધિકારનો કાયદો (RTI Act) કયા વર્ષથી અમલમાં આવ્યો?", o: ["2003", "1993", "1947", "2005"], a: 3 },
+        { q: "ભારતના પ્રથમ નાયબ વડાપ્રધાન અને ગૃહમંત્રી કોણ હતા?", o: ["મોરારજી દેસાઈ", "ચૌધરી ચરણસિંહ", "સરદાર વલ્લભભાઈ પટેલ", "યશવંતરાય ચૌહાણ"], a: 2 },
+        { q: "ભારતના રાષ્ટ્રપતિને વટહુકમ પ્રસિદ્ધ કરવાની સત્તા બંધારણની કઈ કલમ હેઠળ છે?", o: ["72", "123", "143", "352"], a: 1 },
+        { q: "ભારતના રાષ્ટ્રપતિ અને ઉપરાષ્ટ્રપતિની ગેરહાજરીમાં રાષ્ટ્રપતિ તરીકેની ફરજ કોણ બજાવે છે?", o: ["લોકસભાના અધ્યક્ષ", "સર્વોચ્ચ અદાલતના મુખ્ય ન્યાયમૂર્તિ", "એટર્ની જનરલ", "વડાપ્રધાન"], a: 1 },
+        { q: "ભારતનું રાષ્ટ્રગાન કેટલી સમય મર્યાદામાં પૂર્ણ કરવું જોઈએ?", o: ["56 સેકન્ડ", "52 સેકન્ડ", "65 સેકન્ડ", "48 સેકન્ડ"], a: 1 },
+        { q: "રાજ્યોમાં રાષ્ટ્રપતિ શાસન નાંખવા માટે બંધારણની કઈ કલમમાં જોગવાઈ છે?", o: ["456", "156", "256", "356"], a: 3 },
+        { q: "પંચાયતોને લગતો 73 મો બંધારણીય સુધારો ભાગ 9 કયા વર્ષમાં થયો હતો?", o: ["1961", "1991", "1993", "2003"], a: 2 },
+        { q: "કોમ્પ્ટ્રોલર એન્ડ ઓડિટર જનરલ (CAG) ની નિમણૂંક કોણ કરે છે?", o: ["ઉપરાષ્ટ્રપતિ", "સુપ્રીમ કોર્ટના ચીફ જસ્ટિસ", "વડાપ્રધાન", "રાષ્ટ્રપતિ"], a: 3 },
+        { q: "ભારતીય બંધારણના કયા આર્ટિકલ મુજબ નાણાપંચની રચના કરવામાં આવેલ છે?", o: ["353", "380", "280", "253"], a: 2 },
+        { q: "રાજ્યસભાના સભાપતિ નીચેનામાંથી કોણ હોય છે?", o: ["ચીફ જસ્ટિસ", "વડાપ્રધાન", "ઉપરાષ્ટ્રપતિ", "સ્પીકર"], a: 2 }
+    ],
+    // 1: મૂળભૂત હક્કો અને ફરજો (25 Questions)
+    [
+        { q: "ભારતીય બંધારણમાં મૂળભૂત ફરજો કયા દેશના બંધારણમાંથી લેવામાં આવી છે?", o: ["અમેરિકા", "બ્રિટન", "પૂર્વ સોવિયત સંઘ (USSR)", "કેનેડા"], a: 2 },
+        { q: "મૂળભૂત ફરજો બંધારણના કયા ભાગમાં દર્શાવવામાં આવી છે?", o: ["ભાગ 3", "ભાગ 4", "ભાગ 4(A)", "ભાગ 5"], a: 2 },
+        { q: "કયા બંધારણીય સુધારા દ્વારા મૂળભૂત ફરજો ઉમેરવામાં આવી હતી?", o: ["42મો સુધારો, 1976", "44મો સુધારો, 1978", "86મો સુધારો, 2002", "24મો સુધારો, 1971"], a: 0 },
+        { q: "મૂળભૂત ફરજો માટે કઈ સમિતિએ ભલામણ કરી હતી?", o: ["વર્મા સમિતિ", "સ્વર્ણસિંહ સમિતિ", "સરકારિયા કમિશન", "બળવંતરાય મહેતા સમિતિ"], a: 1 },
+        { q: "હાલમાં બંધારણમાં કુલ કેટલી મૂળભૂત ફરજો છે?", o: ["10", "11", "12", "9"], a: 1 },
+        { q: "11મી મૂળભૂત ફરજ કયા સુધારા દ્વારા ઉમેરવામાં આવી હતી?", o: ["42મો સુધારો", "44મો સુધારો", "86મો સુધારો (2002)", "92મો સુધારો"], a: 2 },
+        { q: "ભારતીય બંધારણના કયા અનુચ્છેદમાં 'કાયદા સમક્ષ સમાનતા'ની જોગવાઈ છે?", o: ["અનુચ્છેદ 15", "અનુચ્છેદ 14", "અનુચ્છેદ 16", "અનુચ્છેદ 17"], a: 1 },
+        { q: "અસ્પૃશ્યતા (Untouchability) નું નિર્મૂલન કયા અનુચ્છેદ હેઠળ કરવામાં આવ્યું છે?", o: ["અનુચ્છેદ 15", "અનુચ્છેદ 16", "અનુચ્છેદ 17", "અનુચ્છેદ 18"], a: 2 },
+        { q: "ભારતીય બંધારણના કયા અનુચ્છેદ મુજબ માનવ વ્યાપાર અને બળજબરીપૂર્વકની મજૂરી પર પ્રતિબંધ છે?", o: ["અનુચ્છેદ 22", "અનુચ્છેદ 23", "અનુચ્છેદ 24", "અનુચ્છેદ 25"], a: 1 },
+        { q: "કયા બંધારણીય અનુચ્છેદ હેઠળ 14 વર્ષથી ઓછી ઉંમરના બાળકોને જોખમી સ્થળોએ કામ કરવા પર પ્રતિબંધ છે?", o: ["અનુચ્છેદ 23", "અનુચ્છેદ 24", "અનુચ્છેદ 17", "અનુચ્છેદ 26"], a: 1 },
+        { q: "ભારતીય બંધારણના કયા અનુચ્છેદમાં ધાર્મિક સ્વતંત્રતાનો મૂળભૂત અધિકાર આપવામાં આવ્યો છે?", o: ["અનુચ્છેદ 14-18", "અનુચ્છેદ 19-22", "અનુચ્છેદ 25-28", "અનુચ્છેદ 29-30"], a: 2 },
+        { q: "શીખ ધર્મની માન્યતામાં કિર્પાણ ધારણ કરવાનો અધિકાર કયા અનુચ્છેદ હેઠળ છે?", o: ["અનુચ્છેદ 25", "અનુચ્છેદ 26", "અનુચ્છેદ 27", "અનુચ્છેદ 28"], a: 0 },
+        { q: "ભારતીય બંધારણના કયા અનુચ્છેદમાં લઘુમતીઓના સાંસ્કૃતિક અને શૈક્ષણિક અધિકારોની જોગવાઈ છે?", o: ["અનુચ્છેદ 14-18", "અનુચ્છેદ 19-22", "અનુચ્છેદ 25-28", "અનુચ્છેદ 29-30"], a: 3 },
+        { q: "લઘુમતીઓને તેમની પસંદગીની શૈક્ષણિક સંસ્થાઓ સ્થાપવાનો અધિકાર કયા અનુચ્છેદ હેઠળ છે?", o: ["અનુચ્છેદ 29(1)", "અનુચ્છેદ 29(2)", "અનુચ્છેદ 30(1)", "અનુચ્છેદ 31"], a: 2 },
+        { q: "ડૉ. બી.આર. આંબેડકરે કયા અનુચ્છેદને બંધારણનો 'આત્મા અને હૃદય' કહ્યો છે?", o: ["અનુચ્છેદ 14", "અનુચ્છેદ 19", "અનુચ્છેદ 32", "અનુચ્છેદ 21"], a: 2 },
+        { q: "ગેરકાયદેસર રીતે અટકાયત કરાયેલ વ્યક્તિને મુક્ત કરવા માટે કઈ રીટ (Writ) વપરાય છે?", o: ["પરમાદેશ", "બંદી પ્રત્યક્ષીકરણ (Habeas Corpus)", "પ્રતિષેધ", "અધિકાર પૃચ્છા"], a: 1 },
+        { q: "સર્વોચ્ચ અદાલત બંધારણીય ઈલાજોના અધિકાર હેઠળ કેટલી પ્રકારની રીટ બહાર પાડી શકે છે?", o: ["3", "4", "5", "6"], a: 2 },
+        { q: "જાહેર રોજગારીની બાબતમાં તકની સમાનતા બંધારણની કઈ કલમ મુજબ આપવામાં આવે છે?", o: ["કલમ 14", "કલમ 15", "કલમ 16", "કલમ 17"], a: 2 },
+        { q: "ભારતના બંધારણમાં કયા અનુચ્છેદમાં અસ્પૃશ્યતા સમાપ્ત કરવાનું સૂચવેલ છે?", o: ["અનુચ્છેદ 51", "અનુચ્છેદ 17", "અનુચ્છેદ 24", "અનુચ્છેદ 15"], a: 1 },
+        { q: "ભારતીય રાષ્ટ્રીય કોંગ્રેસે કયા સ્થળે મળેલ અધિવેશનમાં સૌપ્રથમ 'મૂળભૂત અધિકારો' ની માંગ કરી હતી?", o: ["મુંબઈ", "કોલકાતા", "કરાંચી", "હરિપુરા"], a: 2 },
+        { q: "ખિતાબોની નાબૂદી (Abolition of Titles) કયા અનુચ્છેદમાં જણાવેલ છે?", o: ["અનુચ્છેદ 14", "અનુચ્છેદ 16", "અનુચ્છેદ 17", "અનુચ્છેદ 18"], a: 3 },
+        { q: "સમાનતાનો અધિકાર (Right to Equality) બંધારણના કયા ભાગમાં આવે છે?", o: ["ભાગ 2", "ભાગ 3", "ભાગ 4", "ભાગ 5"], a: 1 },
+        { q: "મૂળભૂત ફરજો કયા નાગરિકોને લાગુ પડે છે?", o: ["માત્ર ભારતીય નાગરિકોને", "માત્ર વિદેશીઓને", "નાગરિકો અને વિદેશીઓ બંનેને", "સરકારી કર્મચારીઓને"], a: 0 },
+        { q: "ભારતના બંધારની કઈ કલમમાં નાગરિકની ફરજો દર્શાવવામાં આવી છે?", o: ["19", "51-A", "22", "32"], a: 1 },
+        { q: "ધાર્મિક બાબતોનું સંચાલન કરવાની સ્વતંત્રતા બંધારણના કયા અનુચ્છેદમાં છે?", o: ["અનુચ્છેદ 25", "અનુચ્છેદ 26", "અનુચ્છેદ 27", "અનુચ્છેદ 28"], a: 1 }
+    ],
+    // 2: રાજનીતિના માર્ગદર્શક સિદ્ધાંતો (25 Questions)
+    [
+        { q: "રાજ્યનીતિના માર્ગદર્શક સિદ્ધાંતો બંધારણના કયા ભાગમાં આપવામાં આવ્યા છે?", o: ["ભાગ 2", "ભાગ 3", "ભાગ 4", "ભાગ 5"], a: 2 },
+        { q: "રાજ્યનીતિના માર્ગદર્શક સિદ્ધાંતો કયા દેશના બંધારણમાંથી લેવામાં આવ્યા છે?", o: ["યુ.એસ.એ.", "આયર્લેન્ડ", "સોવિયેત યુનિયન", "ઓસ્ટ્રેલિયા"], a: 1 },
+        { q: "ભારતીય બંધારણમાં રાજ્યનીતિના માર્ગદર્શક સિદ્ધાંતોનો મુખ્ય ઉદ્દેશ્ય શું છે?", o: ["રાજકીય લોકશાહી", "સામાજિક અને આર્થિક લોકશાહી (Welfare State)", "પોલીસ રાજ્ય", "ધાર્મિક રાજ્ય"], a: 1 },
+        { q: "માર્ગદર્શક સિદ્ધાંતો અંગે કોણે કહ્યું હતું કે 'તે બેંકના ચેક જેવા છે જે બેંક પોતાની અનુકૂળતાએ ચૂકવે છે'?", o: ["ડૉ. બી.આર. આંબેડકર", "કે.ટી. શાહ", "એન.જી. રંગા", "કે.એમ. મુનશી"], a: 1 },
+        { q: "ગ્રામ પંચાયતોની રચના અને સંગઠન અંગેની જોગવાઈ કયા અનુચ્છેદમાં છે?", o: ["અનુચ્છેદ 39", "અનુચ્છેદ 40", "અનુચ્છેદ 42", "અનુચ્છેદ 44"], a: 1 },
+        { q: "ભારતના તમામ નાગરિકો માટે સમાન નાગરિક કાયદો (Uniform Civil Code) ની જોગવાઈ કયા અનુચ્છેદમાં છે?", o: ["અનુચ્છેદ 42", "અનુચ્છેદ 43", "અનુચ્છેદ 44", "અનુચ્છેદ 45"], a: 2 },
+        { q: "ન્યાયતંત્રને કારોબારીથી અલગ કરવાની જોગવાઈ કયા અનુચ્છેદમાં છે?", o: ["અનુચ્છેદ 49", "અનુચ્છેદ 50", "અનુચ્છેદ 51", "અનુચ્છેદ 39"], a: 1 },
+        { q: "આંતરરાષ્ટ્રીય શાંતિ અને સલામતીની અભિવૃદ્ધિ કયા અનુચ્છેદમાં સમાવિષ્ટ છે?", o: ["અનુચ્છેદ 49", "અનુચ્છેદ 50", "અનુચ્છેદ 51", "અનુચ્છેદ 38"], a: 2 },
+        { q: "સ્ત્રી અને પુરુષ બંનેને સમાન કામ માટે સમાન વેતન મળવું જોઈએ - આ જોગવાઈ કયા અનુચ્છેદમાં છે?", o: ["અનુચ્છેદ 39(d)", "અનુચ્છેદ 39(a)", "અનુચ્છેદ 41", "અનુચ્છેદ 42"], a: 0 },
+        { q: "પર્યાવરણનું રક્ષણ અને જંગલો તથા વન્યજીવોનું રક્ષણ કયા અનુચ્છેદ હેઠળ છે?", o: ["અનુચ્છેદ 48", "અનુચ્છેદ 48(A)", "અનુચ્છેદ 49", "અનુચ્છેદ 50"], a: 1 },
+        { q: "મુખ્યત્વે કયા કેસમાં સુપ્રીમ કોર્ટે માર્ગદર્શક સિદ્ધાંતો અને મૂળભૂત અધિકારો વચ્ચે સંતુલન જાળવવાનો ચુકાદો આપ્યો?", o: ["ગોલકનાથ કેસ", "કેશવાનંદ ભારતી કેસ", "મિનરવા મિલ્સ કેસ", "એસ.આર. બોમ્માઈ કેસ"], a: 2 },
+        { q: "અનુચ્છેદ 38(2) કયા બંધારણીય સુધારાથી ઉમેરાયો હતો જે આવકની અસમાનતા ઘટાડવાની વાત કરે છે?", o: ["42મો સુધારો", "44મો સુધારો", "103મો સુધારો", "97મો સુધારો"], a: 1 },
+        { q: "રાજ્યનીતિના માર્ગદર્શક સિદ્ધાંતો અને મૂળભૂત અધિકારો વચ્ચે મુખ્ય તફાવત શું છે?", o: ["અધિકારો ન્યાયયોગ્ય છે, જ્યારે સિદ્ધાંતો ન્યાયયોગ્ય નથી", "અધિકારો ન્યાયયોગ્ય નથી, સિદ્ધાંતો છે", "બંને સમાન છે", "સિદ્ધાંતો માત્ર વિદેશીઓ માટે છે"], a: 0 },
+        { q: "મફત કાનૂની સહાય (અનુચ્છેદ 39A) કયા બંધારણીય સુધારા દ્વારા ઉમેરવામાં આવી હતી?", o: ["42મો સુધારો, 1976", "44મો સુધારો, 1978", "86મો સુધારો, 2002", "73મો સુધારો, 1992"], a: 0 },
+        { q: "પોષણનું સ્તર, જીવનધોરણ ઊંચું લાવવું અને જાહેર આરોગ્યની સુધારણા કયા અનુચ્છેદનો વિષય છે?", o: ["અનુચ્છેદ 46", "અનુચ્છેદ 47", "અનુચ્છેદ 48", "અનુચ્છેદ 49"], a: 1 },
+        { q: "ખેતી અને પશુપાલનનો આધુનિક અને વૈજ્ઞાનિક ધોરણે વિકાસ કરવાની જોગવાઈ કયા અનુચ્છેદમાં છે?", o: ["અનુચ્છેદ 47", "અનુચ્છેદ 41", "અનુચ્છેદ 48", "અનુચ્છેદ 49"], a: 2 },
+        { q: "રાષ્ટ્રીય મહત્વના સ્મારકો અને સ્થળોનું રક્ષણ કયા અનુચ્છેદ હેઠળ કરવામાં આવે છે?", o: ["અનુચ્છેદ 47", "અનુચ્છેદ 48", "અનુચ્છેદ 49", "અનુચ્છેદ 50"], a: 2 },
+        { q: "રાજ્યનીતિના માર્ગદર્શક સિદ્ધાંતોનો સ્વભાવ કેવો છે?", o: ["નકારાત્મક", "સકારાત્મક", "તટસ્થ", "ગેરકાયદેસર"], a: 1 },
+        { q: "કામદારો માટે નિર્વાહ વેતન (Living Wage) ની જોગવાઈ કયા અનુચ્છેદમાં છે?", o: ["અનુચ્છેદ 42", "અનુચ્છેદ 43", "અનુચ્છેદ 44", "અનુચ્છેદ 45"], a: 1 },
+        { q: "રાજ્યનીતિના માર્ગદર્શક સિદ્ધાંતોનું પાલન કરવું એ કોની નૈતિક ફરજ છે?", o: ["માત્ર કેન્દ્ર સરકારની", "માત્ર રાજ્ય સરકારની", "દેશની સરકાર અને રાજ્યતંત્રની", "માત્ર નાગરિકોની"], a: 2 },
+        { q: "ઉદ્યોગોના સંચાલનમાં શ્રમિકોની ભાગીદારી (અનુચ્છેદ 43A) કયા સુધારાથી ઉમેરાઈ?", o: ["42મો સુધારો", "44મો સુધારો", "97મો સુધારો", "88મો સુધારો"], a: 0 },
+        { q: "સહકારી મંડળીઓને પ્રોત્સાહન આપવા માટે કયો અનુચ્છેદ (97મા સુધારાથી) ઉમેરાયો?", o: ["અનુચ્છેદ 43B", "અનુચ્છેદ 44", "અનુચ્છેદ 45", "અનુચ્છેદ 46"], a: 0 },
+        { q: "માર્ગદર્શક સિદ્ધાંતોને 'દેશની સામાજિક-આર્થિક ક્રાંતિના દસ્તાવેજ' તરીકે કોણે વર્ણવ્યા હતા?", o: ["ડૉ. બી.આર. આંબેડકર", "જવાહરલાલ નેહરુ", "કે.ટી. શાહ", "ગ્રેનવિલે ઓસ્ટિન"], a: 3 },
+        { q: "નીચેનામાંથી કયો સિદ્ધાંત ગાંધીવાદી વિચારધારા સાથે જોડાયેલો નથી?", o: ["ગ્રામ પંચાયતની રચના", "દારૂબંધી", "ગોવધ પર પ્રતિબંધ", "સમાન નાગરિક કાયદો"], a: 3 },
+        { q: "અનુચ્છેદ 37 મુજબ માર્ગદર્શક સિદ્ધાંતો અંગે શું સાચું છે?", o: ["તેને કોર્ટ દ્વારા અદાલતી રીતે લાગુ કરાવી શકાય નહીં", "તે કાયદાકીય રીતે બળજબરીપૂર્વક લાગુ થાય છે", "તે રાષ્ટ્રપતિ રદ કરી શકે", "તે અદાલતો માટે બંધનકર્તા છે"], a: 0 }
+    ],
+    // 3: શિક્ષણ અંગેની બંધારણીય જોગવાઈઓ (25 Questions)
+    [
+        { q: "6 થી 14 વર્ષના બાળકો માટે શિક્ષણનો અધિકાર (Art 21A) કયા સુધારાથી ઉમેરાયો?", o: ["82મો સુધારો, 2000", "86મો સુધારો, 2002", "92મો સુધારો, 2003", "42મો સુધારો, 1976"], a: 1 },
+        { q: "શિક્ષણનો અધિકાર કાયદો (RTE Act) કઈ તારીખથી દેશભરમાં અમલમાં આવ્યો?", o: ["1 એપ્રિલ 2010", "15 ઓગસ્ટ 2009", "26 જાન્યુઆરી 2002", "1 એપ્રિલ 2009"], a: 0 },
+        { q: "6 વર્ષથી નીચેના બાળકોની સંભાળ અને શિક્ષણ (ECCE) ની જોગવાઈ કયા અનુચ્છેદમાં છે?", o: ["અનુચ્છેદ 21A", "અનુચ્છેદ 45", "અનુચ્છેદ 46", "અનુચ્છેદ 51A"], a: 1 },
+        { q: "શિક્ષણ વિષયને બંધારણની કઈ યાદી (List) માં મુકવામાં આવ્યો છે?", o: ["સંઘ યાદી", "રાજ્ય યાદી", "સંયુક્ત યાદી (Concurrent List)", "શેષ સત્તા"], a: 2 },
+        { q: "શિક્ષણને કયા વર્ષમાં રાજ્ય યાદીમાંથી સંયુક્ત યાદીમાં ખસેડવામાં આવ્યું?", o: ["1950", "1976 (42મો સુધારો)", "2002", "1947"], a: 1 },
+        { q: "પ્રાથમિક કક્ષાએ માતૃભાષામાં શિક્ષણ આપવાની સગવડ કયા અનુચ્છેદમાં દર્શાવેલ છે?", o: ["અનુચ્છેદ 350", "અનુચ્છેદ 350A", "અનુચ્છેદ 351", "અનુચ્છેદ 343"], a: 1 },
+        { q: "અનુચ્છેદ 351 કઈ ભાષાના પ્રસાર અને વિકાસ માટે નિર્દેશ આપે છે?", o: ["હિન્દી ભાષા", "અંગ્રેજી ભાષા", "પ્રાંતીય ભાષાઓ", "સંસ્કૃત ભાષા"], a: 0 },
+        { q: "માતા-પિતા કે વાલીની 6 થી 14 વર્ષના બાળકોને શિક્ષણ આપવાની ફરજ કયા આર્ટિકલમાં છે?", o: ["51A(a)", "51A(k)", "51A(c)", "51A(e)"], a: 1 },
+        { q: "અનુચ્છેદ 46 કોના શૈક્ષણિક અને આર્થિક હિતોના સંવર્ધન વિશે વાત કરે છે?", o: ["માત્ર SC", "માત્ર ST", "SC, ST અને અન્ય નબળા વર્ગો", "માત્ર અલ્પસંખ્યક"], a: 2 },
+        { q: "રાજ્ય દ્વારા સંપૂર્ણ સહાયિત શિક્ષણ સંસ્થામાં ધાર્મિક શિક્ષણ આપવા પર પ્રતિબંધ કયા અનુચ્છેદ હેઠળ છે?", o: ["અનુચ્છેદ 27", "અનુચ્છેદ 28", "અનુચ્છેદ 29", "અનુચ્છેદ 30"], a: 1 },
+        { q: "RTE કાયદા મુજબ ખાનગી શાળાઓમાં નબળા વર્ગના બાળકો માટે કેટલા ટકા બેઠકો અનામત રાખવાની જોગવાઈ છે?", o: ["10%", "15%", "20%", "25%"], a: 3 },
+        { q: "સામાજિક અને શૈક્ષણિક રીતે પછાત વર્ગો (SC/ST/OBC) માટે શૈક્ષણિક સંસ્થાઓમાં અનામત (Art 15(5)) કયા સુધારાથી ઉમેરાઈ?", o: ["91મો સુધારો", "93મો સુધારો", "86મો સુધારો", "103મો સુધારો"], a: 1 },
+        { q: "શિક્ષણની બાબતમાં 'સમાન તક' નો સિદ્ધાંત કયા અનુચ્છેદમાં આપેલ છે?", o: ["14", "15", "16", "29"], a: 0 },
+        { q: "અલ્પસંખ્યક શૈક્ષણિક સંસ્થાઓને સરકારી સહાયમાં ભેદભાવ સામે રક્ષણ આપતો અનુચ્છેદ કયો છે?", o: ["29", "30(1)", "30(2)", "31"], a: 2 },
+        { q: "86મા બંધારણીય સુધારા (2002) દ્વારા કુલ કેટલા અનુચ્છેદોમાં ફેરફાર થયો?", o: ["1", "2", "3 (Art 21A, Art 45, Art 51A(k))", "4"], a: 2 },
+        { q: "6 થી 14 વર્ષના બાળકને શિક્ષણની તક પૂરી પાડવી તે વાલીની ફરજ છે, તેનો ઉલ્લેખ કયા અનુચ્છેદમાં છે?", o: ["51A(k)", "21A", "45", "15"], a: 0 },
+        { q: "ભારતના સંવિધાનની કઈ જોગવાઈ અંતર્ગત રાજ્યના નાણાંમાંથી ચાલતી શિક્ષણ સંસ્થામાં ધાર્મિક શિક્ષણ આપી શકાય નહીં?", o: ["28(1)", "28(2)", "29(1)", "29(2)"], a: 0 },
+        { q: "નીચેનામાંથી કયા વયજૂથના બાળકોને મફત અને ફરજિયાત શિક્ષણનો મૂળભૂત અધિકાર આપેલ છે?", o: ["5 થી 13 વર્ષ", "4 થી 10 વર્ષ", "3 થી 9 વર્ષ", "6 થી 14 વર્ષ"], a: 3 },
+        { q: "કઈ સમિતિએ શિક્ષણને મૂળભૂત અધિકાર બનાવવાની ભલામણ કરી હતી?", o: ["વર્મા સમિતિ (1999)", "જીવન રેડ્ડી સમિતિ", "તપન મિશ્રા સમિતિ", "સચ્ચર સમિતિ"], a: 0 },
+        { q: "અનુચ્છેદ 29(2) મુજબ શૈક્ષણિક સંસ્થામાં પ્રવેશ સમયે કયા આધારે ભેદભાવ અટકાવવામાં આવ્યો છે?", o: ["ધર્મ, વંશ, જાતિ, ભાષા", "માત્ર ધર્મ અને જાતિ", "ભાષા અને વંશ", "આર્થિક સ્થિતિ"], a: 0 },
+        { q: "યુનિવર્સિટી શિક્ષણના ધોરણો નક્કી કરવાની જવાબદારી બંધારણ મુજબ કોની છે?", o: ["રાજ્ય સરકાર", "કેન્દ્ર સરકાર", "સ્થાનિક સ્વરાજ્ય", "કોઈની નહીં"], a: 1 },
+        { q: "શિક્ષણ બંધારણની કઈ અનુસૂચિ (Schedule) નો વિષય છે?", o: ["5મી", "6ઠ્ઠી", "7મી", "8મી"], a: 2 },
+        { q: "સાંસ્કૃતિક અને શૈક્ષણિક અધિકારો (અનુચ્છેદ 29-30) ને શું કહેવામાં આવે છે?", o: ["સાંસ્કૃતિક અને શૈક્ષણિક અધિકારો", "સમાનતાનો અધિકાર", "સ્વતંત્રતાનો અધિકાર", "બંધારણીય ઈલાજો"], a: 0 },
+        { q: "બાળ મજૂરી અને શિક્ષણનો અભાવ અટકાવવા માટે કયો અનુચ્છેદ છે?", o: ["23", "24", "21", "17"], a: 1 },
+        { q: "ભારતીય બંધારણના કયા ભાગમાં શિક્ષણનો મૂળભૂત અધિકાર (Art 21A) આવે છે?", o: ["ભાગ 1", "ભાગ 2", "ભાગ 3", "ભાગ 4"], a: 2 }
+    ]
+];
+
+function startTopicQuiz(topicIndex) {
+    let rawList = topicsDatabase[topicIndex];
+    currentQuestions = prepareQuestions(rawList);
+    document.getElementById('menu-screen').classList.add('hide');
+    initQuizInterface(); 
+}
+
+function showAllTopicsCountSelector() {
+    const box = document.getElementById('all-count-box');
+    box.classList.remove('hide');
+    box.scrollIntoView({ behavior: 'smooth' });
+}
+
+function startAllMixedQuiz(count) {
+    let fullList = [];
+    topicsDatabase.forEach(topicArray => {
+        fullList = fullList.concat(topicArray);
+    });
+    
+    let prepared = prepareQuestions(fullList);
+    
+    if (count === 'all') {
+        currentQuestions = prepared;
+    } else {
+        currentQuestions = prepared.slice(0, count);
+    }
+
+    document.getElementById('menu-screen').classList.add('hide');
+    initQuizInterface(); 
+}
+
+function prepareQuestions(qList) {
+    let shuffledQ = shuffleArray([...qList]);
+    return shuffledQ.map(qObj => {
+        let originalOptions = [...qObj.o];
+        let correctAnswerText = originalOptions[qObj.a];
+        let newOptions = shuffleArray(originalOptions);
+        let newCorrectIndex = newOptions.indexOf(correctAnswerText);
+        return { q: qObj.q, o: newOptions, a: newCorrectIndex };
+    });
+}
+
+function initQuizInterface() {
+    currentQuestionIndex = 0;
+    userAnswers = new Array(currentQuestions.length).fill(null);
+    stopConfetti();
+    document.getElementById('result-screen').classList.add('hide');
+    document.getElementById('quiz-screen').classList.remove('hide');
+    showQuestion();
+}
+
+function showQuestion() {
+    const qData = currentQuestions[currentQuestionIndex];
+    const progressPercent = (currentQuestionIndex / currentQuestions.length) * 100;
+    document.getElementById('progress').style.width = `${progressPercent}%`;
+    
+    document.getElementById('question-meta').innerText = `પ્રશ્ન: ${currentQuestionIndex + 1} / ${currentQuestions.length}`;
+    document.getElementById('question-text').innerText = qData.q;
+    
+    const optionsContainer = document.getElementById('options-container');
+    optionsContainer.innerHTML = '';
+    
+    qData.o.forEach((optionText, idx) => {
+        const button = document.createElement('button');
+        button.innerHTML = `<span>${optionText}</span><span class="status-icon"></span>`;
+        button.classList.add('option-btn');
+        button.onclick = () => selectOption(idx, qData.a);
+        optionsContainer.appendChild(button);
+    });
+
+    document.getElementById('prev-btn').disabled = (currentQuestionIndex === 0);
+    const nextBtn = document.getElementById('next-btn');
+
+    if (currentQuestionIndex === currentQuestions.length - 1) {
+        nextBtn.innerText = "પરિણામ જુઓ ➔";
+    } else {
+        nextBtn.innerText = "આગળનો પ્રશ્ન ➔";
+    }
+
+    if (userAnswers[currentQuestionIndex] !== null) {
+        highlightSelection(userAnswers[currentQuestionIndex], qData.a);
+        nextBtn.disabled = false;
+    } else {
+        nextBtn.disabled = true;
+    }
+}
+
+function selectOption(selectedIndex, correctIndex) {
+    userAnswers[currentQuestionIndex] = selectedIndex;
+    highlightSelection(selectedIndex, correctIndex);
+    document.getElementById('next-btn').disabled = false;
+}
+
+function highlightSelection(selectedIndex, correctIndex) {
+    const buttons = document.getElementById('options-container').getElementsByClassName('option-btn');
+    for (let i = 0; i < buttons.length; i++) {
+        buttons[i].disabled = true;
+        const iconSpan = buttons[i].querySelector('.status-icon');
+        if (i === correctIndex) {
+            buttons[i].classList.add('correct');
+            iconSpan.innerText = '✅';
+        } else if (i === selectedIndex) {
+            buttons[i].classList.add('wrong');
+            iconSpan.innerText = '❌';
+        }
+    }
+}
+
+function nextQuestion() {
+    if (currentQuestionIndex < currentQuestions.length - 1) { 
+        currentQuestionIndex++; 
+        showQuestion(); 
+    } else { 
+        calculateAndShowResult(); 
+    }
+}
+
+function prevQuestion() {
+    if (currentQuestionIndex > 0) { 
+        currentQuestionIndex--; 
+        showQuestion(); 
+    }
+}
+
+function calculateAndShowResult() {
+    let finalScore = 0;
+    let totalQuestions = currentQuestions.length;
+
+    currentQuestions.forEach((q, i) => { 
+        if (userAnswers[i] === q.a) finalScore++; 
+    });
+
+    let wrongScore = totalQuestions - finalScore;
+    lastCalculatedScore = finalScore;
+    lastTotalQuestions = totalQuestions;
+
+    document.getElementById('quiz-screen').classList.add('hide');
+    document.getElementById('result-screen').classList.remove('hide');
+    
+    document.getElementById('score-display').innerText = `સ્કોર: ${finalScore} / ${totalQuestions}`;
+    document.getElementById('correct-count').innerText = finalScore;
+    document.getElementById('wrong-count').innerText = wrongScore;
+    
+    loadResultAd();
+
+    const feedbackText = document.getElementById('feedback-text');
+    const percentage = (finalScore / totalQuestions) * 100;
+    
+    if (percentage >= 80) {
+        feedbackText.innerText = "🎉 અદ્ભૂત્ પ્રદર્શન! તમે 80% થી વધારે ગુણ મેળવ્યા છે. શાબાશ! 🏆";
+        feedbackText.style.color = "var(--success-border)";
+        startConfetti();
+    } else if (percentage >= 60) {
+        feedbackText.innerText = "ખૂબ સરસ પ્રદર્શન! થોડી વધુ મહેનતથી તમે ઉત્તમ ગુણ મેળવી શકો છો. 👍";
+        feedbackText.style.color = "#0284c7";
+    } else {
+        feedbackText.innerText = "સારું પ્રદર્શન, પણ પુનરાવર્તન કરવાની જરૂર છે. ફરી પ્રયત્ન કરો! 📚";
+        feedbackText.style.color = "var(--danger-border)";
+    }
+}
+
+function resetQuiz() {
+    stopConfetti();
+    document.getElementById('result-screen').classList.add('hide');
+    document.getElementById('quiz-screen').classList.add('hide');
+    document.getElementById('all-count-box').classList.add('hide');
+    document.getElementById('menu-screen').classList.remove('hide');
+}
+
+function shuffleArray(array) {
+    let arr = [...array];
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = temp;
+    }
+    return arr;
+}</script> </body></html>

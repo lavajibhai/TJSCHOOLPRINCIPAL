@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ટગ ઓફ વોર - ટી.જે હાઇસ્કૂલ મહેસાણા </title>
+    <style>
+        :root {
+            --neon-blue: #00d2ff;
+            --neon-green: #39ff14;
+            --neon-red: #ff0055;
+            --gold: #ffd700;
+            --dark-bg: #0f2027;
+        }
+        body {
+            background: var(--dark-bg);
+            background: linear-gradient(to right, #2c5364, #203a43, #0f2027);
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            margin: 0; padding: 10px;
+            min-height: 100vh;
+            display: flex; flex-direction: column; align-items: center;
+            overflow-x: hidden;
+        }
+        .container {
+            max-width: 900px; width: 100%;
+            margin: auto;
+            border: 3px solid #444;
+            border-radius: 20px;
+            padding: 20px;
+            background: rgba(0,0,0,0.8);
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+            position: relative;
+        }
+        
+        /* હેડર */
+        .school-header { font-size: 26px; font-weight: bold; color: var(--gold); margin-bottom: 5px; }
+        .game-title { font-size: 22px; color: white; margin-bottom: 5px; text-shadow: 0 0 10px var(--neon-blue); }
+        .creator-info { font-size: 14px; color: #aaa; margin-bottom: 20px; border-bottom: 1px solid #333; padding-bottom: 10px; }
+
+        /* ટગ ઓફ વોર વિઝ્યુઅલ */
+        .tug-of-war-arena {
+            height: 150px; background: rgba(255,255,255,0.05);
+            border-radius: 15px; position: relative; margin: 20px 0;
+            overflow: hidden; border: 2px solid #555;
+        }
+        .rope {
+            width: 200%; height: 12px; background: #8b4513; /* Brown Rope */
+            position: absolute; top: 50%; left: -50%;
+            transform: translateY(-50%);
+            transition: left 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 5px 10px rgba(0,0,0,0.5);
+        }
+        .center-line {
+            width: 6px; height: 100%; background: var(--neon-red);
+            position: absolute; left: 50%; transform: translateX(-50%); z-index: 5;
+            box-shadow: 0 0 10px var(--neon-red);
+        }
+        .marker {
+            width: 35px; height: 35px; background: yellow; border-radius: 50%;
+            position: absolute; top: -11px; left: 50%; transform: translateX(-50%);
+            box-shadow: 0 0 20px yellow; z-index: 6;
+        }
+        .team-label { position: absolute; top: 15px; font-weight: bold; font-size: 22px; text-transform: uppercase; }
+        .team-a-label { left: 20px; color: var(--neon-blue); text-shadow: 0 0 10px var(--neon-blue); }
+        .team-b-label { right: 20px; color: var(--neon-green); text-shadow: 0 0 10px var(--neon-green); }
+
+        /* ગેમ સ્ટેટ્સ (Score, Timer) */
+        .game-stats {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 15px; background: rgba(0,0,0,0.5); padding: 10px 20px; border-radius: 10px;
+        }
+        .score-box { font-size: 20px; font-weight: bold; }
+        #team-a-score { color: var(--neon-blue); }
+        #team-b-score { color: var(--neon-green); }
+        #status-msg { font-size: 18px; color: var(--gold); font-weight: bold; }
+
+        /* ટાઈમર બાર */
+        .timer-container { width: 100%; height: 10px; background: #333; border-radius: 5px; margin-bottom: 20px; overflow: hidden; }
+        #timer-bar { width: 100%; height: 100%; background: var(--neon-green); transition: width 1s linear; }
+
+        /* પ્રશ્ન અને ઓપ્શન */
+        .question-card {
+            background: white; color: black; padding: 25px; border-radius: 15px;
+            font-size: 24px; font-weight: bold; margin-bottom: 20px; min-height: 80px;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        
+        button {
+            padding: 18px; font-size: 19px; cursor: pointer; border: 2px solid var(--neon-blue);
+            border-radius: 12px; background: rgba(0,0,0,0.6); color: white;
+            font-weight: bold; transition: 0.3s; text-transform: uppercase;
+        }
+        button:hover:not(:disabled) { background: var(--neon-blue); color: black; box-shadow: 0 0 15px var(--neon-blue); }
+        button:disabled { opacity: 0.5; cursor: not-allowed; border-color: #555; }
+        
+        #start-btn, #restart-btn { 
+            grid-column: span 2; background: var(--neon-green); color: black; border-color: var(--neon-green); font-size: 24px; 
+        }
+        #start-btn:hover { box-shadow: 0 0 20px var(--neon-green); }
+
+        /* મેસેજ ઓવરલે */
+        .overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95); z-index: 100; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center; padding: 20px;
+        }
+        #result-title { font-size: 70px; font-weight: bold; margin-bottom: 20px; text-transform: uppercase; }
+        #result-message { font-size: 28px; color: white; max-width: 80%; line-height: 1.4; }
+        #final-score { font-size: 24px; color: #aaa; margin-top: 20px; }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="school-header">ટી.જે હાઇસ્કૂલ મહેસાણા</div>
+    <div class="game-title">ટગ ઓફ વોર (Tug of War) - સંભાવના ચેમ્પિયનશિપ 🚩</div>
+    <div class="creator-info">Creator: Bhatt Alpesh | ધોરણ 10 ગુજરાત બોર્ડ</div>
+
+    <div class="tug-of-war-arena">
+        <div class="team-label team-a-label">TEAM A 👦</div>
+        <div class="team-label team-b-label">TEAM B 👧</div>
+        <div class="center-line"></div>
+        <div class="rope" id="rope">
+            <div class="marker"></div>
+        </div>
+    </div>
+
+    <div class="game-stats">
+        <div class="score-box" id="team-a-score">TEAM A: 0</div>
+        <div id="status-msg">તૈયાર? ગેમ શરૂ કરો!</div>
+        <div class="score-box" id="team-b-score">TEAM B: 0</div>
+    </div>
+
+    <div class="timer-container"><div id="timer-bar"></div></div>
+
+    <div class="question-card" id="q-text">શું તમે ગેમ શરૂ કરવા તૈયાર છો? દરેક સાચા જવાબના 10 ગુણ મળશે અને દોરડું તમારી તરફ ખેંચાશે!</div>
+    
+    <div class="options-grid" id="opt-box">
+        <button id="start-btn" onclick="initGame()">ગેમ શરૂ કરો 🚀</button>
+    </div>
+</div>
+
+<div id="overlay" class="overlay">
+    <div id="result-title"></div>
+    <div id="result-message"></div>
+    <div id="final-score"></div>
+</div>
+
+<audio id="snd-win" src="https://assets.mixkit.co/active_storage/sfx/2020/success-fanfare-trumpets-618.wav"></audio>
+<audio id="snd-loss" src="https://assets.mixkit.co/active_storage/sfx/2016/fail-buzzer-04.wav"></audio>
+<audio id="snd-pull" src="https://assets.mixkit.co/active_storage/sfx/2003/tick-tock-clock-timer-1045.wav"></audio>
+
+<script>
+    // --- પ્રશ્નો બેંક (૩૦ પ્રશ્નો - ધોરણ ૧૦ ગુજરાત બોર્ડ લેવલ) ---
+    const questions = [
+        { q: "ચોક્કસ ઘટનાની સંભાવના કેટલી હોય?", a: "1", o: ["0", "1", "0.5", "અનિશ્ચિત"] },
+        { q: "અશક્ય ઘટનાની સંભાવના કેટલી હોય?", a: "0", o: ["0", "1", "-1", "0.5"] },
+        { q: "P(A) + P(A') = ____", a: "1", o: ["0", "1", "0.5", "-1"] },
+        { q: "સિક્કાને ઉછાળતા 'છાપ' મળવાની સંભાવના?", a: "1/2", o: ["1", "1/2", "0", "1/4"] },
+        { q: "પાસાને ફેંકતા ઉપર 7 અંક આવવાની સંભાવના?", a: "0", o: ["1/6", "0", "1", "6/6"] },
+        { q: "લિપ વર્ષમાં 53 રવિવાર હોવાની સંભાવના?", a: "2/7", o: ["1/7", "2/7", "53/366", "0"] },
+        { q: "બિન-લિપ વર્ષમાં 53 સોમવાર હોવાની સંભાવના?", a: "1/7", o: ["1/7", "2/7", "0", "1"] },
+        { q: "જો P(A) = 0.35 હોય, તો P(A') = ____", a: "0.65", o: ["0.35", "0.65", "1", "0"] },
+        { q: "52 પત્તામાંથી લાલ રંગનો રાજા મળવાની સંભાવના?", a: "1/26", o: ["1/52", "1/13", "1/26", "2/52"] },
+        { q: "પાસાને ફેંકતા અવિભાજ્ય સંખ્યા મળવાની સંભાવના?", a: "1/2", o: ["1/2", "1/3", "1/6", "2/3"] },
+        { q: "કોઈપણ ઘટનાની સંભાવના ક્યારેય ____ થી ઓછી ન હોય.", a: "0", o: ["1", "0.5", "0", "-1"] },
+        { q: "એક થેલામાં 3 લાલ અને 5 કાળા દડા છે, લાલ દડો મળવાની સંભાવના?", a: "3/8", o: ["3/8", "5/8", "1/8", "3/5"] },
+        { q: "અંગ્રેજી મૂળાક્ષરોમાં સ્વર (Vowel) હોવાની સંભાવના?", a: "5/26", o: ["5/26", "21/26", "1/26", "5/21"] },
+        { q: "સારી રીતે ચીપેલા 52 પત્તામાં ચિત્રવાળા પત્તા કેટલા હોય?", a: "12", o: ["4", "12", "16", "52"] },
+        { q: "ચોક્કસ ઘટના કઈ છે?", a: "સૂર્ય પૂર્વમાં ઊગે", o: ["સૂર્ય પૂર્વમાં ઊગે", "પાસા પર 8 આવે", "આજે વરસાદ પડે", "સિક્કા પર બંને બાજુ કાંટો આવે"] },
+        { q: "જો P(A):P(A') = 3:2 હોય, તો P(A) = ____", a: "0.6", o: ["0.3", "0.2", "0.6", "0.5"] },
+        { q: "બે સિક્કા એકસાથે ઉછાળતા મળતા કુલ પરિણામો?", a: "4", o: ["2", "4", "6", "8"] },
+        { q: "ત્રણ સિક્કા એકસાથે ઉછાળતા મળતા કુલ પરિણામો?", a: "8", o: ["3", "6", "8", "9"] },
+        { q: "પાસાને એકવાર ફેંકતા મળતા કુલ પરિણામો?", a: "6", o: ["1", "6", "12", "36"] },
+        { q: "ગણિતની 100 ગુણની પરીક્ષામાં 101 ગુણ મેળવવાની સંભાવના?", a: "0", o: ["1/100", "1/101", "0", "1"] },
+        { q: "ગણિતની 80 ગુણની પરીક્ષામાં 80 ગુણ મેળવવાની સંભાવના?", a: "1/81", o: ["1/80", "1/81", "80/81", "1"] },
+        { q: "52 પત્તામાં કાળીનું પત્તું મળવાની સંભાવના?", a: "1/4", o: ["1/52", "1/4", "1/13", "1/26"] },
+        { q: "ફેબ્રુઆરી માસમાં (બિન લિપ વર્ષ) 5 રવિવાર હોવાની સંભાવના?", a: "0", o: ["1/7", "0", "1", "4/7"] },
+        { q: "એક પાસાને ફેંકતા યુગ્મ (બેકી) સંખ્યા મળવાની સંભાવના?", a: "1/2", o: ["1/2", "1/3", "1/6", "1"] },
+        { q: "સંભાવનાનું લઘુત્તમ મૂલ્ય શું છે?", a: "0", o: ["-1", "0", "1", "0.5"] },
+        { q: "સંભાવનાનું મહત્તમ મૂલ્ય શું છે?", a: "1", o: ["0", "1", "10", "100"] },
+        { q: "ઘટના A માટે, 0 ≤ P(A) ≤ ____", a: "1", o: ["0", "0.5", "1", "10"] },
+        { q: "પત્તામાં 'એક્કો' મળવાની સંભાવના કેટલી?", a: "1/13", o: ["1/52", "4/52", "1/13", "1/4"] },
+        { q: "લિપ વર્ષમાં ફેબ્રુઆરી માસમાં 5 બુધવાર હોવાની સંભાવના?", a: "1/7", o: ["1/7", "2/7", "0", "1"] },
+        { q: "બે પાસા એકસાથે ફેંકતા મળતા કુલ પરિણામો?", a: "36", o: ["6", "12", "36", "64"] }
+    ];
+
+    // --- વિજેતા સંદેશા ---
+    const winMessages = {
+        A: "અભિનંદન **TEAM A**! તમારી મહેનત, શિસ્ત અને અતૂટ આત્મવિશ્વાસ રંગ લાવ્યા છે. તમે સાબિત કરી દીધું કે સાચી એકતા જ વિજયની ચાવી છે. ગર્વ છે તમારી જીત પર!",
+        B: "શાનદાર સફળતા **TEAM B**! તમારી રમત પ્રત્યેની ધગશ અને મેદાન પરની વ્યૂહરચના લાજવાબ હતી. આ ટ્રોફી તમારી મહેનતનું સાચું ફળ છે. અભિનંદન!",
+        Tie: "જીત ગમે તે ટીમની થઈ હોય, પણ આજે સાચી જીત **રમતગમતની ભાવના** અને **ટી.જે હાઇસ્કૂલ મહેસાણા** ના શિસ્તની થઈ છે. બંને ટીમોને સલામ!"
+    };
+
+    // --- રમતની સ્થિતિ (Game State) ---
+    let scoreA = 0, scoreB = 0;
+    let turn = 'A'; // TEAM A starts
+    let pullPos = 0; // 0 is center, negative is left (Team A), positive is right (Team B)
+    let timer;
+    let qPool = [];
+    let qCount = 0;
+    const maxQuestions = 30;
+    const timePerQ = 30; // 30 seconds
+
+    // --- ઓડિયો અનલોક અને ગેમ શરૂ ---
+    function initGame() {
+        const sounds = ['snd-win', 'snd-loss', 'snd-pull'];
+        sounds.forEach(id => {
+            const a = document.getElementById(id);
+            a.play().then(() => { a.pause(); a.currentTime = 0; }).catch(() => {});
+        });
+        qPool = [...questions].sort(() => Math.random() - 0.5); // Shuffle questions
+        scoreA = 0; scoreB = 0; pullPos = 0; qCount = 0; turn = 'A';
+        document.getElementById('rope').style.left = "-50%"; // Reset rope
+        updateUI();
+        nextRound();
+    }
+
+    // --- નવો રાઉન્ડ લોડ કરવો ---
+    function nextRound() {
+        if (qCount >= maxQuestions) { endGame(); return; }
+        
+        let q = qPool[qCount];
+        document.getElementById('q-text').innerText = q.q;
+        document.getElementById('status-msg').innerText = `TEAM ${turn} નો વારો ${(turn === 'A' ? "👦" : "👧")}`;
+        
+        const box = document.getElementById('opt-box');
+        box.innerHTML = '';
+        
+        // Shuffle and display options
+        [...q.o].sort(() => Math.random() - 0.5).forEach(opt => {
+            const btn = document.createElement('button');
+            btn.innerText = opt;
+            btn.onclick = () => checkAns(opt === q.a);
+            box.appendChild(btn);
+        });
+        startTimer();
+    }
+
+    // --- ટાઈમર લોજિક ---
+    function startTimer() {
+        let timeLeft = timePerQ;
+        const fill = document.getElementById('timer-bar');
+        clearInterval(timer);
+        timer = setInterval(() => {
+            timeLeft--;
+            fill.style.width = (timeLeft / timePerQ * 100) + "%";
+            if (timeLeft <= 0) checkAns(false); // Time out counts as wrong answer
+        }, 1000);
+    }
+
+    // --- જવાબ ચકાસણી અને દોરડા ખેંચ ---
+    function checkAns(correct) {
+        clearInterval(timer);
+        qCount++;
+        const rope = document.getElementById('rope');
+        const pullStrength = 8; // How much the rope moves (in %)
+        const wrongPenalty = 4; // Advantage to opposite team on wrong answer
+
+        if (correct) {
+            document.getElementById('snd-win').play();
+            if (turn === 'A') {
+                scoreA += 10;
+                pullPos -= pullStrength; // Pull left
+            } else {
+                scoreB += 10;
+                pullPos += pullStrength; // Pull right
+            }
+        } else {
+            document.getElementById('snd-loss').play();
+            // Opposite team gets advantage on wrong answer or timeout
+            if (turn === 'A') pullPos += wrongPenalty; else pullPos -= wrongPenalty;
+        }
+
+        // Apply rope movement
+        rope.style.left = `calc(-50% + ${pullPos}%)`;
+        updateUI();
+
+        // Switch turn
+        turn = (turn === 'A' ? 'B' : 'A');
+        
+        // થોડો વિરામ આપી આગલો પ્રશ્ન
+        const btns = document.querySelectorAll('#opt-box button');
+        btns.forEach(b => b.disabled = true);
+        setTimeout(nextRound, 1500);
+    }
+
+    // --- UI અપડેટ ---
+    function updateUI() {
+        document.getElementById('team-a-score').innerText = `TEAM A: ${scoreA}`;
+        document.getElementById('team-b-score').innerText = `TEAM B: ${scoreB}`;
+    }
+
+    // --- રમત પૂરી અને વિજેતા સંદેશ ---
+    function endGame() {
+        clearInterval(timer);
+        const overlay = document.getElementById('overlay');
+        const title = document.getElementById('result-title');
+        const msg = document.getElementById('result-message');
+        const scoreBoard = document.getElementById('final-score');
+        
+        let winnerTitle = "", winnerMsg = "", winnerColor = "";
+        
+        if (scoreA > scoreB) {
+            winnerTitle = "TEAM A વિજેતા! 🏆";
+            winnerMsg = winMessages.A;
+            winnerColor = "var(--neon-blue)";
+        } else if (scoreB > scoreA) {
+            winnerTitle = "TEAM B વિજેતા! 🏆";
+            winnerMsg = winMessages.B;
+            winnerColor = "var(--neon-green)";
+        } else {
+            winnerTitle = "મેચ ટાઈ! 🤝";
+            winnerMsg = winMessages.Tie;
+            winnerColor = "var(--gold)";
+        }
+        
+        title.innerText = winnerTitle;
+        title.style.color = winnerColor;
+        msg.innerText = winnerMsg;
+        scoreBoard.innerHTML = `ફાઈનલ સ્કોર<br>TEAM A: ${scoreA} | TEAM B: ${scoreB}<br><br>Creator: Bhatt Alpesh`;
+        
+        overlay.style.display = 'flex';
+        document.getElementById('snd-win').play();
+
+        // Restart બટન
+        document.getElementById('opt-box').innerHTML = '<button id="restart-btn" onclick="initGame()">ફરીથી ચેમ્પિયનશિપ રમો 🔄</button>';
+    }
+</script>
+
+</body>
+</html>

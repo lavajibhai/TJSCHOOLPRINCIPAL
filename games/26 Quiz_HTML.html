@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="gu" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ક્વિઝ પ્રશ્નોત્તરી - ટી.જે હાઇસ્કૂલ મહેસાણા</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:"Noto Sans Gujarati","Shruti","Nirmala UI",Arial,sans-serif;background:#f4f6fa;color:#fff}
+body{display:flex;justify-content:center;align-items:center;padding:18px}
+.game{width:min(760px,100%);background:#fff;border-radius:22px;padding:18px;box-shadow:0 8px 30px rgba(0,0,0,.12)}
+.title{text-align:center;color:#2f67a2;font-size:28px;font-weight:800;margin:2px 0 1px}
+.school{text-align:center;color:#e07a21;font-size:20px;font-weight:800;margin:0 0 5px}
+.counter{text-align:center;color:#737b87;font-size:16px;font-weight:700;margin-bottom:16px}
+.card-wrap{perspective:1200px}
+.card{position:relative;width:100%;min-height:330px;cursor:pointer;transform-style:preserve-3d;transition:transform .55s ease;border-radius:22px;outline:none}
+.card.flipped{transform:rotateY(180deg)}
+.side{position:absolute;inset:0;min-height:330px;border-radius:22px;display:flex;align-items:center;justify-content:center;text-align:center;padding:42px 28px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 8px 18px rgba(31,66,117,.16)}
+.front{background:linear-gradient(135deg,#254b86,#315f9f)}
+.back{background:linear-gradient(135deg,#0b8d67,#27aa83);transform:rotateY(180deg)}
+.label{position:absolute;top:16px;left:20px;background:rgba(0,0,0,.18);border-radius:18px;padding:8px 14px;font-size:14px;font-weight:800}
+.text{font-size:27px;line-height:1.7;font-weight:800;text-shadow:0 1px 1px rgba(0,0,0,.12)}
+.hint{position:absolute;bottom:16px;font-size:13px;opacity:.9;font-weight:600}
+.controls{display:flex;justify-content:center;margin-top:18px}
+button{border:0;border-radius:12px;background:#3388c9;color:#fff;font:inherit;font-size:18px;font-weight:800;padding:14px 34px;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.12);transition:.2s}
+button:hover{transform:translateY(-1px);background:#277bb9}
+.finish{display:none;text-align:center;color:#333;padding:45px 20px}
+.finish h2{color:#2f67a2;font-size:30px;margin:0 0 12px}
+.finish p{font-size:19px;color:#666}
+.finish button{margin-top:10px}
+@media(max-width:600px){
+body{padding:10px}.game{padding:12px;border-radius:17px}.title{font-size:22px}.school{font-size:17px}.counter{font-size:14px}
+.side,.card{min-height:390px}.side{padding:38px 20px}.text{font-size:21px;line-height:1.75}
+button{width:100%;font-size:17px}
+}
+</style>
+</head>
+<body>
+<main class="game">
+<div id="gameArea">
+<div class="title">ક્વિઝ પ્રશ્નોત્તરી</div>
+<div class="school">ટી.જે હાઇસ્કૂલ મહેસાણા</div>
+<div id="counter" class="counter"></div>
+
+<div class="card-wrap">
+<div id="card" class="card" role="button" tabindex="0" aria-label="ઉત્તર જોવા માટે ક્લિક કરો">
+<section class="side front">
+<div class="label">પ્રશ્ન</div>
+<div id="question" class="text"></div>
+<div class="hint">ઉત્તર જોવા માટે સ્ક્રીન પર ક્લિક કરો</div>
+</section>
+<section class="side back">
+<div class="label">ઉત્તર</div>
+<div id="answer" class="text"></div>
+<div class="hint">આગળના પ્રશ્ન માટે નીચેનું બટન દબાવો</div>
+</section>
+</div>
+</div>
+
+<div class="controls"><button id="next">આગળ →</button></div>
+</div>
+
+<div id="finish" class="finish">
+<h2>🎉 પ્રશ્નોત્તરી પૂર્ણ!</h2>
+<p>બધા પ્રશ્નો પૂર્ણ થયા.</p>
+<button id="restart">ફરીથી શરૂ કરો</button>
+</div>
+</main>
+
+<script>
+"use strict";
+const qaData=[{"q":"કોના દ્વારા અનેક ભૂમિદ્રશ્યોનું સર્જન જોવા મળે છે?","a":"ભૂમિ-આકારો દ્વારા"},{"q":"આપણે નદીને શાનું બહુમાન આપ્યું છે?","a":"લોકમાતાનું"},{"q":"કઈ પ્રજા 'કિરાત' તરીકે ઓળખાતી હતી?","a":"મોંગોલૉઇડ"},{"q":"અમદાવાદમાં કઈ જાણીતી મસ્જિદ આવેલી છે?","a":"જામા મસ્જિદ"},{"q":"શામળાજીનું મંદિર ગુજરાતના કયા જિલ્લામાં આવેલું છે?","a":"અરવલ્લી"},{"q":"ભારતમાં જરીકામના હુન્નર માટે કયું શહેર જાણીતું છે?","a":"સુરત"},{"q":"નૃત્યકલાના આદિદેવ કોણ મનાય છે?","a":"ભગવાન શિવ-નટરાજ"},{"q":"ગુજરાતની નાટ્યકલામાં કોનું નામ મોખરાનું છે?","a":"જયશંકર 'સુંદરી'નું"},{"q":"કશ્મીરનું કયું ભરત જાણીતું છે?","a":"કશ્મીરી"},{"q":"WTOનું પૂરું નામ લખો.","a":"World Trade Organisation"}];
+let current=0;
+
+const card=document.getElementById("card");
+const question=document.getElementById("question");
+const answer=document.getElementById("answer");
+const counter=document.getElementById("counter");
+const next=document.getElementById("next");
+const gameArea=document.getElementById("gameArea");
+const finish=document.getElementById("finish");
+
+function render(){
+  card.classList.remove("flipped");
+  question.textContent=qaData[current].q;
+  answer.textContent=qaData[current].a;
+  counter.textContent="પ્રશ્ન: "+(current+1)+" / "+qaData.length;
+  next.textContent=current===qaData.length-1?"પૂર્ણ →":"આગળ →";
+}
+
+function flip(){
+  card.classList.toggle("flipped");
+}
+
+card.addEventListener("click",flip);
+card.addEventListener("keydown",function(e){
+  if(e.key==="Enter" || e.key===" "){
+    e.preventDefault();
+    flip();
+  }
+});
+
+next.addEventListener("click",function(){
+  if(current < qaData.length-1){
+    current++;
+    render();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }else{
+    gameArea.style.display="none";
+    finish.style.display="block";
+  }
+});
+
+document.getElementById("restart").addEventListener("click",function(){
+  current=0;
+  finish.style.display="none";
+  gameArea.style.display="block";
+  render();
+});
+
+render();
+</script>
+</body>
+</html>

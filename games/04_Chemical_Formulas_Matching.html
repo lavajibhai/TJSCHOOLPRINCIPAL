@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>જોડકા જોડો - Creator: L S CHAUDHARI</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #3498db;
+            --success-color: #27ae60;
+            --bg-color: #f4f7f6;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+        }
+
+        h1 { color: #d35400; margin-bottom: 5px; font-size: 32px; text-decoration: underline; }
+        h2 { color: var(--primary-color); margin-top: 0; font-size: 20px; font-weight: normal; }
+        .creator { font-weight: bold; color: #7f8c8d; margin-bottom: 20px; font-size: 16px; }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            background: var(--primary-color);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .game-area {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .column {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .drag-item {
+            background: var(--accent-color);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            cursor: grab;
+            transition: all 0.2s;
+            user-select: none;
+            font-weight: bold;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+            font-size: 20px;
+        }
+
+        .drag-item:active { cursor: grabbing; transform: scale(1.05); }
+
+        .drop-zone {
+            background: #ecf0f1;
+            border: 2px dashed #bdc3c7;
+            padding: 15px;
+            border-radius: 8px;
+            min-height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 600;
+            font-size: 18px;
+            transition: all 0.3s;
+        }
+
+        .drop-zone.hover { background: #d5dbdb; border-color: var(--accent-color); }
+        .drop-zone.correct { 
+            background: #d4edda; 
+            border-color: #27ae60; 
+            border-style: solid; 
+            color: #155724;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .formula-display { font-size: 22px; color: #2c3e50; font-weight: bold; }
+
+        .btn {
+            margin-top: 25px;
+            padding: 12px 30px;
+            background: var(--success-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .footer-link {
+            margin-top: 30px;
+            padding: 15px;
+            border-top: 1px solid #ddd;
+        }
+
+        .footer-link a { color: #2980b9; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>જોડકા જોડો</h1>
+    <h2>વિજ્ઞાન રાસાયણિક સૂત્રો</h2>
+    <div class="creator">Creator: LAVAJIBHAI CHAUDHARI</div>
+
+    <div class="stats">
+        <div>સ્કોર: <span id="score">0</span></div>
+        <div>બાકી: <span id="remaining">5</span></div>
+    </div>
+
+    <div class="game-area">
+        <div class="column" id="names-column"></div>
+        <div class="column" id="formulas-column"></div>
+    </div>
+
+    <button class="btn" onclick="location.reload()">નવી ગેમ (બીજા 5 પ્રશ્નો)</button>
+
+    <div class="footer-link">
+        નીચે આવી બીજી ગેમ મેળવવા <a href="https://www.bhattalpesh.com/2026/03/blog-post.html" target="_blank">અહીં ક્લિક કરો</a>
+    </div>
+</div>
+
+<audio id="correctSound" src="https://assets.mixkit.co/active_storage/sfx/2000/2000-preview.mp3"></audio>
+
+<script>
+    const allData = [
+        { name: "હાઇડ્રોક્લોરિક એસિડ", formula: "HCl" },
+        { name: "સલ્ફ્યુરિક એસિડ", formula: "H<sub>2</sub>SO<sub>4</sub>" },
+        { name: "નાઇટ્રિક એસિડ", formula: "HNO<sub>3</sub>" },
+        { name: "એસિટિક એસિડ", formula: "CH<sub>3</sub>COOH" },
+        { name: "ફોર્મિક એસિડ", formula: "HCOOH" },
+        { name: "સોડિયમ હાઇડ્રોક્સાઇડ", formula: "NaOH" },
+        { name: "પોટેશિયમ હાઇડ્રોક્સાઇડ", formula: "KOH" },
+        { name: "કેલ્શિયમ હાઇડ્રોક્સાઇડ", formula: "Ca(OH)<sub>2</sub>" },
+        { name: "મેગ્નેશિયમ હાઇડ્રોક્સાઇડ", formula: "Mg(OH)<sub>2</sub>" },
+        { name: "એમોનિયમ હાઇડ્રોક્સાઇડ", formula: "NH<sub>4</sub>OH" },
+        { name: "સોડિયમ ક્લોરાઇડ", formula: "NaCl" },
+        { name: "સોડિયમ કાર્બોનેટ", formula: "Na<sub>2</sub>CO<sub>3</sub>·10H<sub>2</sub>O" },
+        { name: "સોડિયમ બાયકાર્બોનેટ", formula: "NaHCO<sub>3</sub>" },
+        { name: "કેલ્શિયમ કાર્બોનેટ", formula: "CaCO<sub>3</sub>" },
+        { name: "કેલ્શિયમ ઓક્સિક્લોરાઇડ", formula: "CaOCl<sub>2</sub>" },
+        { name: "પ્લાસ્ટર ઓફ પેરિસ", formula: "CaSO<sub>4</sub>·½H<sub>2</sub>O" },
+        { name: "જિપ્સમ", formula: "CaSO<sub>4</sub>·2H<sub>2</sub>O" },
+        { name: "કોપર સલ્ફેટ", formula: "CuSO<sub>4</sub>·5H<sub>2</sub>O" },
+        { name: "ફેરસ સલ્ફેટ", formula: "FeSO<sub>4</sub>·7H<sub>2</sub>O" },
+        { name: "સિલ્વર બ્રોમાઈડ", formula: "AgBr" },
+        { name: "પોટેશિયમ નાઈટ્રેટ", formula: "KNO<sub>3</sub>" },
+        { name: "સિલ્વર નાઈટ્રેટ", formula: "AgNO<sub>3</sub>" },
+        { name: "પાણી", formula: "H<sub>2</sub>O" },
+        { name: "કાર્બન ડાયોક્સાઇડ", formula: "CO<sub>2</sub>" },
+        { name: "કાર્બન મોનોક્સાઇડ", formula: "CO" },
+        { name: "સલ્ફર ડાયોક્સાઇડ", formula: "SO<sub>2</sub>" },
+        { name: "નાઇટ્રોજન ડાયોક્સાઇડ", formula: "NO<sub>2</sub>" },
+        { name: "કેલ્શિયમ ઓક્સાઇડ", formula: "CaO" },
+        { name: "મેગ્નેશિયમ ઓક્સાઇડ", formula: "MgO" },
+        { name: "ઝિંક ઓક્સાઇડ", formula: "ZnO" },
+        { name: "એલ્યુમિનિયમ ઓક્સાઇડ", formula: "Al<sub>2</sub>O<sub>3</sub>" },
+        { name: "ફેરિક ઓક્સાઇડ", formula: "Fe<sub>2</sub>O<sub>3</sub>" },
+        { name: "લેડ નાઈટ્રેટ", formula: "Pb(NO<sub>3</sub>)<sub>2</sub>" },
+        { name: "લેડ આયોડાઈડ", formula: "PbI<sub>2</sub>" },
+        { name: "પોટેશિયમ પરમેંગેનેટ", formula: "KMnO<sub>4</sub>" },
+        { name: "એમોનિયા", formula: "NH<sub>3</sub>" },
+        { name: "મિથેન", formula: "CH<sub>4</sub>" },
+        { name: "ઈથેન", formula: "C<sub>2</sub>H<sub>6</sub>" },
+        { name: "પ્રોપેન", formula: "C<sub>3</sub>H<sub>8</sub>" },
+        { name: "બ્યુટેન", formula: "C<sub>4</sub>H<sub>10</sub>" },
+        { name: "ઈથીન", formula: "C<sub>2</sub>H<sub>4</sub>" },
+        { name: "ઈથાઈન", formula: "C<sub>2</sub>H<sub>2</sub>" },
+        { name: "ઈથેનોલ", formula: "C<sub>2</sub>H<sub>5</sub>OH" },
+        { name: "મિથેનોલ", formula: "CH<sub>3</sub>OH" },
+        { name: "બેન્ઝીન", formula: "C<sub>6</sub>H<sub>6</sub>" },
+        { name: "ગ્લુકોઝ", formula: "C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>" },
+        { name: "ફ્રુક્ટોઝ", formula: "C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>" },
+        { name: "સુક્રોઝ", formula: "C<sub>12</sub>H<sub>22</sub>O<sub>11</sub>" },
+        { name: "ક્લોરોફોર્મ", formula: "CHCl<sub>3</sub>" },
+        { name: "કાર્બન ટેટ્રાક્લોરાઇડ", formula: "CCl<sub>4</sub>" }
+    ];
+
+    let score = 0;
+    let correctCount = 0;
+    const itemsToShow = 5;
+
+    function initGame() {
+        const selected = [...allData].sort(() => 0.5 - Math.random()).slice(0, itemsToShow);
+        const names = [...selected].sort(() => 0.5 - Math.random());
+        const formulas = [...selected].sort(() => 0.5 - Math.random());
+
+        const namesCol = document.getElementById('names-column');
+        const formulasCol = document.getElementById('formulas-column');
+
+        names.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'drop-zone';
+            div.innerHTML = `<span>${item.name}</span>`;
+            div.dataset.formula = item.formula;
+            div.dataset.name = item.name;
+            div.addEventListener('dragover', e => e.preventDefault());
+            div.addEventListener('dragenter', e => e.target.classList.add('hover'));
+            div.addEventListener('dragleave', e => e.target.classList.remove('hover'));
+            div.addEventListener('drop', handleDrop);
+            namesCol.appendChild(div);
+        });
+
+        formulas.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'drag-item';
+            div.innerHTML = item.formula;
+            div.draggable = true;
+            div.id = 'f-' + Math.random().toString(36).substr(2, 5);
+            div.addEventListener('dragstart', e => {
+                e.dataTransfer.setData('text/html', item.formula);
+                e.dataTransfer.setData('sourceId', div.id);
+            });
+            formulasCol.appendChild(div);
+        });
+    }
+
+    function handleDrop(e) {
+        e.preventDefault();
+        const droppedHTML = e.dataTransfer.getData('text/html');
+        const sourceId = e.dataTransfer.getData('sourceId');
+        const zone = e.currentTarget.closest('.drop-zone');
+        const targetHTML = zone.dataset.formula;
+
+        if (droppedHTML === targetHTML && !zone.classList.contains('correct')) {
+            zone.classList.remove('hover');
+            zone.classList.add('correct');
+            // Show Name + Formula both
+            zone.innerHTML = `<div>${zone.dataset.name}</div><div class="formula-display">${droppedHTML} ✅</div>`;
+            
+            document.getElementById(sourceId).style.visibility = 'hidden';
+            score += 10;
+            correctCount++;
+            document.getElementById('score').textContent = score;
+            document.getElementById('remaining').textContent = itemsToShow - correctCount;
+            document.getElementById('correctSound').play();
+
+            if (correctCount === itemsToShow) {
+                setTimeout(() => alert("શાનદાર! તમે 5 માંથી 5 સાચા જવાબ આપ્યા છે."), 500);
+            }
+        } else {
+            zone.classList.remove('hover');
+        }
+    }
+    initGame();
+</script>
+</body>
+</html>

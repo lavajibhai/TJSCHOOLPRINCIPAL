@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ધોરણ 10 ગુજરાતી - જોડકા જોડો ગેમ</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;min-height:100%;font-family:"Noto Sans Gujarati","Shruti","Nirmala UI",Arial,sans-serif;background:#eef3f8;color:#172033}
+  body{padding:12px}
+  #matching-game-root{max-width:1100px;min-height:calc(100vh - 24px);margin:auto;background:#fff;border-radius:12px;box-shadow:0 5px 25px rgba(0,0,0,.12);overflow:hidden}
+  .game-header{background:linear-gradient(135deg,#1557d6,#2878ed);color:#fff;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+  .game-title{font-size:clamp(21px,4vw,30px);font-weight:800;line-height:1.35}
+  .game-subtitle{font-size:clamp(13px,2.4vw,16px);margin-top:3px;opacity:.95}
+  .creator{display:inline-block;margin-top:8px;background:rgba(255,255,255,.18);padding:4px 11px;border-radius:20px;font-size:13px}
+  button{font-family:inherit}
+  .fullscreen-btn{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.65);color:#fff;border-radius:8px;padding:9px 14px;font-weight:700;cursor:pointer;white-space:nowrap}
+  .fullscreen-btn:hover{background:rgba(255,255,255,.28)}
+  .status{display:flex;justify-content:space-between;align-items:center;padding:10px 20px;background:#e8eef6;border-bottom:1px solid #cbd5e1;font-weight:800;font-size:15px}
+  .instruction{margin:14px 18px 0;padding:10px 14px;background:#eef6ff;border-left:4px solid #2b6de0;color:#174ea6;border-radius:4px;font-weight:700}
+  .quiz{padding:16px 18px 20px}
+  .question-title{background:#f7f9fc;border:1px solid #dce3ec;border-radius:10px;padding:12px 15px;margin-bottom:16px;font-size:18px;font-weight:800}
+  .columns{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;align-items:start}
+  .heading{display:flex;justify-content:space-between;gap:8px;align-items:center;font-weight:800;font-size:16px;color:#26364d;border-bottom:2px solid #d7dee8;padding:0 2px 7px;margin-bottom:11px}
+  .hint{font-size:12px;color:#6b7788;font-weight:500}
+  .match-card{background:#fff;border:1px solid #dce3ec;border-radius:10px;padding:11px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .prompt{font-weight:800;font-size:15px;display:flex;align-items:center;gap:8px;margin-bottom:8px}
+  .num{width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#e6edf5;color:#34445a;font-size:13px;flex:none}
+  .dropzone{min-height:48px;border:2px dashed #9aa9bb;border-radius:8px;background:#f8fafc;padding:7px 11px;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;color:#68778a;font-size:14px;transition:.18s;word-break:break-word}
+  .dropzone:hover{border-color:#3979e6;background:#f2f7ff}
+  .dropzone.active{border-color:#f59e0b;background:#fffbeb;box-shadow:0 0 0 2px rgba(245,158,11,.12)}
+  .dropzone.filled{border-style:solid;border-color:#2871df;background:#eff6ff;color:#173e86;font-weight:700}
+  .dropzone.correct{border-color:#16a34a!important;background:#dcfce7!important;color:#14532d!important}
+  .dropzone.wrong{border-color:#dc2626!important;background:#fee2e2!important;color:#7f1d1d!important}
+  .reveal{display:none;margin-top:6px;padding:5px 8px;border-radius:6px;background:#f0fdf4;border:1px solid #bbf7d0;color:#15803d;font-size:13px;font-weight:800}
+  .option{background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:10px 12px;margin-bottom:9px;display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:grab;font-size:14px;font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.04);transition:.18s;word-break:break-word;touch-action:manipulation}
+  .option:hover{border-color:#3b82f6;background:#f3f8ff}
+  .option.selected{border-color:#f59e0b;background:#fffbeb;box-shadow:0 0 0 3px rgba(245,158,11,.18)}
+  .option.used{display:none}
+  .dots{color:#9aa7b6;font-size:16px;flex:none}
+  .actions{display:flex;justify-content:flex-end;gap:10px;border-top:1px solid #e2e8f0;margin-top:16px;padding-top:15px}
+  .btn{border:0;border-radius:8px;padding:10px 20px;font-size:15px;font-weight:800;cursor:pointer}
+  .check{background:#2563eb;color:#fff}.check:disabled{background:#94a3b8;cursor:not-allowed}
+  .next{background:#16a34a;color:#fff;display:none}
+  .result{display:none;text-align:center;padding:45px 20px}
+  .result h2{margin:0 0 15px;font-size:24px}
+  .score{width:110px;height:110px;border-radius:50%;background:#eff6ff;border:4px solid #3b82f6;color:#1e3a8a;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;margin:0 auto 15px}
+  .feedback{font-size:17px;font-weight:700;color:#475569;margin-bottom:22px}
+  .restart{background:#2563eb;color:#fff}
+  #matching-game-root:fullscreen{max-width:none;width:100vw;height:100vh;border-radius:0;overflow:auto}
+  @media(max-width:760px){
+    body{padding:0}
+    #matching-game-root{min-height:100vh;border-radius:0}
+    .game-header{padding:15px;align-items:flex-start}
+    .fullscreen-btn{padding:8px 10px;font-size:12px}
+    .status{padding:9px 14px}
+    .instruction{margin:12px 12px 0}
+    .quiz{padding:13px 12px}
+    .columns{grid-template-columns:1fr;gap:14px}
+    .question-title{font-size:16px}
+    .actions{justify-content:stretch}
+    .actions .btn{flex:1}
+  }
+</style>
+</head>
+<body>
+<div id="matching-game-root">
+  <header class="game-header">
+    <div>
+      <div class="game-title">ધોરણ 10 ગુજરાતી - જોડકા જોડો ગેમ</div>
+      <div class="game-subtitle">પ્રથમ પરીક્ષા પુનરાવર્તન — ગદ્ય અને પદ્ય વિભાગ</div>
+      <div class="creator">✍️ જોડકા જોડો</div>
+    </div>
+    <button class="fullscreen-btn" id="fs-btn" onclick="toggleFullscreen()">⛶ પૂર્ણ સ્ક્રીન</button>
+  </header>
+
+  <div class="status">
+    <div id="q-counter">પ્રશ્ન: 1 / 11</div>
+    <div id="score-counter">કુલ ગુણ: 0</div>
+  </div>
+
+  <div class="instruction">👉 વિકલ્પને ડ્રેગ કરીને ખાલી બોક્સમાં મૂકો અથવા પહેલા વિકલ્પ પસંદ કરીને પછી ખાલી બોક્સ પર ટેપ/ક્લિક કરો.</div>
+
+  <main class="quiz" id="quiz-container">
+    <div class="question-title" id="question-title">લોડ થઈ રહ્યું છે...</div>
+    <div class="columns">
+      <section>
+        <div class="heading"><span id="col-a-title">વિભાગ 'A'</span><span class="hint">જવાબ સ્લોટ</span></div>
+        <div id="questions-list"></div>
+      </section>
+      <section>
+        <div class="heading"><span id="col-b-title">વિભાગ 'B'</span><span class="hint">વિકલ્પ પસંદ કરો</span></div>
+        <div id="options-list"></div>
+      </section>
+    </div>
+    <div class="actions">
+      <button class="btn check" id="check-btn" onclick="checkAnswers()" disabled>જવાબ ચકાસો</button>
+      <button class="btn next" id="next-btn" onclick="nextQuestion()">આગળનો પ્રશ્ન ➜</button>
+    </div>
+  </main>
+
+  <section class="result" id="result-container">
+    <h2>અભિનંદન! ગેમ પૂર્ણ થઈ 🎉</h2>
+    <div class="score" id="final-score">0</div>
+    <div class="feedback" id="feedback-msg"></div>
+    <button class="btn restart" onclick="restartQuiz()">ફરીથી રમો ↻</button>
+  </section>
+</div>
+
+<script>
+function decodeText(str){
+  const el=document.createElement("textarea");
+  el.innerHTML=str||"";
+  return el.value;
+}
+
+const quizData = [
+  {
+    title: "ગદ&#2765;ય વ&#2751;ભ&#2750;ગ : પ&#2750;ત&#2765;ર અન&#2759; ક&#2755;ત&#2751;",
+    colA: "પ&#2750;ત&#2765;ર",
+    colB: "ક&#2755;ત&#2751;",
+    pairs: [
+      { q: "સ&#2690;જય", a: "ર&#2759;સન&#2763; ઘ&#2763;ડ&#2763;" },
+      { q: "સલ&#2763;ન&#2752;", a: "ભ&#2754;લ&#2752; ગય&#2750; પછ&#2752;" },
+      { q: "જ&#2752;વલ&#2763;", a: "ચ&#2763;પડ&#2750;ન&#2752; ઈન&#2765;દ&#2765;રજ&#2750;ળ" },
+      { q: "દ&#2753;ક&#2750;નદ&#2750;ર", a: "છત&#2765;ર&#2752;" }
+    ],
+    distractors: ["વ&#2750;ઈરલ ઈન&#2765;ફ&#2759;ક&#2765;શન"]
+  },
+  {
+    title: "ગદ&#2765;ય વ&#2751;ભ&#2750;ગ : ક&#2755;ત&#2751; અન&#2759; સ&#2750;હ&#2751;ત&#2765;યપ&#2765;રક&#2750;ર",
+    colA: "ક&#2755;ત&#2751;",
+    colB: "સ&#2750;હ&#2751;ત&#2765;યપ&#2765;રક&#2750;ર",
+    pairs: [
+      { q: "ડ&#2750;&#2690;ગવન&#2763; અન&#2759; ...", a: "લલ&#2751;તન&#2751;બ&#2690;ધ" },
+      { q: "ચ&#2763;પડ&#2750;ન&#2752; ઈન&#2765;દ&#2765;રજ&#2750;ળ", a: "આત&#2765;મકથ&#2750;ખ&#2690;ડ" },
+      { q: "ર&#2759;સન&#2763; ઘ&#2763;ડ&#2763;", a: "નવલ&#2751;ક&#2750;" },
+      { q: "ભ&#2754;લ&#2752; ગય&#2750; પછ&#2752;", a: "એક&#2750;&#2690;ક&#2752;" }
+    ],
+    distractors: ["નવલકથ&#2750;-અ&#2690;શ"]
+  },
+  {
+    title: "ગદ&#2765;ય વ&#2751;ભ&#2750;ગ : ક&#2755;ત&#2751; અન&#2759; કર&#2765;ત&#2750; (લ&#2759;ખક)",
+    colA: "ક&#2755;ત&#2751;",
+    colB: "કર&#2765;ત&#2750;",
+    pairs: [
+      { q: "ર&#2759;સન&#2763; ઘ&#2763;ડ&#2763;", a: "વર&#2765;ષ&#2750; અડ&#2750;લજ&#2750;" },
+      { q: "ભ&#2754;લ&#2752; ગય&#2750; પછ&#2752;", a: "રઘ&#2753;વ&#2752;ર ચ&#2764;ધર&#2752;" },
+      { q: "વ&#2750;ઈરલ ઈન&#2765;ફ&#2759;ક&#2765;શન", a: "ગ&#2753;ણવ&#2690;ત શ&#2750;હ" },
+      { q: "ચ&#2763;પડ&#2750;ન&#2752; ઈન&#2765;દ&#2765;રજ&#2750;ળ", a: "ચ&#2690;દ&#2765;રક&#2750;ન&#2765;ત પ&#2690;ડ&#2765;ય&#2750;" }
+    ],
+    distractors: ["મહ&#2759;ન&#2765;દ&#2765;રસ&#2751;&#2690;હ પરમ&#2750;ર"]
+  },
+  {
+    title: "ગદ&#2765;ય વ&#2751;ભ&#2750;ગ : પ&#2750;ત&#2765;ર અન&#2759; ક&#2755;ત&#2751;",
+    colA: "પ&#2750;ત&#2765;ર",
+    colB: "ક&#2755;ત&#2751;",
+    pairs: [
+      { q: "વ&#2751;ન&#2753;ક&#2750;ક&#2750;", a: "ર&#2759;સન&#2763; ઘ&#2763;ડ&#2763;" },
+      { q: "ગ&#2763;વ&#2751;&#2690;દ", a: "ચ&#2763;પડ&#2750;ન&#2752; ઈન&#2765;દ&#2765;રજ&#2750;ળ" },
+      { q: "નર&#2759;ન", a: "ભ&#2754;લ&#2752; ગય&#2750; પછ&#2752;" }
+    ],
+    distractors: ["ડ&#2750;&#2690;ગવન&#2763; અન&#2759; ..."]
+  },
+  {
+    title: "ગદ&#2765;ય વ&#2751;ભ&#2750;ગ : પ&#2750;ત&#2765;ર અન&#2759; બ&#2763;લ&#2750;ય&#2759;લ&#2753;&#2690; વ&#2750;ક&#2765;ય",
+    colA: "પ&#2750;ત&#2765;ર",
+    colB: "વ&#2751;ધ&#2750;ન / ઉક&#2765;ત&#2751;",
+    pairs: [
+      { q: "મ&#2690;જ&#2753;ક&#2750;ક&#2752;", a: "ત&#2763; તમ&#2750;ર&#2750; મ&#2763;&#2690;મ&#2750;&#2690; ઘ&#2752;-સ&#2750;કર, લ&#2765;ય&#2763; જ&#2750;ઉ&#2690;?" },
+      { q: "નર&#2759;ન", a: "બહ&#2753; આન&#2690;દ થય&#2763; તન&#2759; આમ ખડતલ થય&#2759;લ&#2752; જ&#2763;ઈન&#2759;." },
+      { q: "વ&#2751;ર&#2750;ટ", a: "નમસ&#2765;ત&#2759;, ય&#2690;ગ મ&#2757;ન!" },
+      { q: "બ&#2750;", a: "મ&#2754;ળ&#2750;ન&#2750;&#2690; પત&#2752;ક&#2750;&#2690; જ&#2759;વ&#2750; ર&#2754;પ&#2751;ય&#2750; ર&#2763;કડ&#2750; ક&#2750;ઢ&#2752;ન&#2759; આપ&#2765;ય&#2750; છ&#2759;." }
+    ],
+    distractors: ["પણ ત&#2750;વમ&#2750;&#2690; ત&#2763; હ&#2753;&#2690; એન&#2759; નહ&#2752;&#2690; જ મ&#2763;કલ&#2753;&#2690;."]
+  },
+  {
+    title: "ગદ&#2765;ય વ&#2751;ભ&#2750;ગ : પ&#2750;ત&#2765;ર અન&#2759; વ&#2750;ક&#2765;ય",
+    colA: "પ&#2750;ત&#2765;ર",
+    colB: "વ&#2751;ધ&#2750;ન / ઉક&#2765;ત&#2751;",
+    pairs: [
+      { q: "જ&#2752;વલ&#2763;", a: "ભ&#2752;ખલ&#2750;ન&#2759; હ&#2752;ર&#2763; બ&#2764; ભ&#2750;વ&#2759;." },
+      { q: "નર&#2759;ન", a: "હવ&#2759; ક&#2763;ઈન&#2750; પર કવ&#2751;ત&#2750; લખત&#2763; નથ&#2752;." },
+      { q: "ગ&#2763;વ&#2751;&#2690;દ", a: "બ&#2750;ર&#2759;ક વ&#2750;ગત&#2750;&#2690; આવ&#2752; પ&#2753;ગહ&#2759;." },
+      { q: "મ&#2690;જ&#2753;ક&#2750;ક&#2752;", a: "હ&#2759; મ&#2750;ત&#2750;જ&#2752;! બ&#2750;પ-દ&#2752;કર&#2750; બ&#2759;યન&#2759; સબ&#2753;દ&#2765;ધ&#2751; આપજ&#2759;." }
+    ],
+    distractors: ["જ&#2763; અત&#2765;ય&#2750;ર&#2759; એન&#2750; ચહ&#2759;ર&#2750; પર આન&#2690;દ જ છ&#2759; ન&#2759;!"]
+  },
+  {
+    title: "ગદ&#2765;ય વ&#2751;ભ&#2750;ગ : ક&#2755;ત&#2751; અન&#2759; કર&#2765;ત&#2750;",
+    colA: "ક&#2755;ત&#2751;",
+    colB: "કર&#2765;ત&#2750;",
+    pairs: [
+      { q: "ડ&#2750;&#2690;ગવન&#2763; અન&#2759; ...", a: "મહ&#2759;ન&#2765;દ&#2765;રસ&#2751;&#2690;હ પરમ&#2750;ર" },
+      { q: "છત&#2765;ર&#2752;", a: "રત&#2751;લ&#2750;લ બ&#2763;ર&#2752;સ&#2750;ગર" },
+      { q: "ભ&#2754;લ&#2752; ગય&#2750; પછ&#2752;", a: "રઘ&#2753;વ&#2752;ર ચ&#2764;ધર&#2752;" }
+    ],
+    distractors: ["ચ&#2690;દ&#2765;રક&#2750;ન&#2765;ત પ&#2690;ડ&#2765;ય&#2750;"]
+  },
+  {
+    title: "ગદ&#2765;ય વ&#2751;ભ&#2750;ગ : પ&#2750;ત&#2765;ર અન&#2759; ઉક&#2765;ત&#2751;",
+    colA: "પ&#2750;ત&#2765;ર",
+    colB: "વ&#2751;ધ&#2750;ન / ઉક&#2765;ત&#2751;",
+    pairs: [
+      { q: "અ&#2690;ક&#2751;ત", a: "મન&#2759; વ&#2751;ન&#2753;ક&#2750;ક&#2750; જર&#2750;ય નથ&#2752; ગમત&#2750;." },
+      { q: "મન&#2752;ષ&#2750;", a: "ખબર હત&#2752; ક&#2759; જ&#2759; ભય&#2690;કર લ&#2750;ગ&#2759; છ&#2759; એ હ&#2751;&#2690;સક નથ&#2752;." },
+      { q: "કન&#2763;જ", a: "અહ&#2752;&#2690;ન&#2750;&#2690; ર&#2752;&#2690;છ વ&#2751;શ&#2759; ત&#2763; નર&#2759;નભ&#2750;ઈ જ&#2750;ણત&#2750; જ હશ&#2759;." },
+      { q: "જ&#2752;વલ&#2763;", a: "બ&#2763;ડ&#2752;ન&#2759; ત&#2750;&#2690; વળ&#2752; ક&#2750;&#2690;હક&#2752; ક&#2759;વ&#2752;?" }
+    ],
+    distractors: ["કપ&#2750;ળ તમ&#2750;ર&#2753;&#2690;. એ આન&#2690;દ આઈસક&#2765;ર&#2752;મન&#2763; છ&#2759;."]
+  },
+  {
+    title: "પદ&#2765;ય વ&#2751;ભ&#2750;ગ : ક&#2755;ત&#2751; અન&#2759; કર&#2765;ત&#2750; (કવ&#2751;)",
+    colA: "ક&#2755;ત&#2751;",
+    colB: "કર&#2765;ત&#2750; (કવ&#2751;)",
+    pairs: [
+      { q: "વ&#2760;ષ&#2765;ણવજન", a: "નરસ&#2751;&#2690;હ મહ&#2759;ત&#2750;" },
+      { q: "હ&#2753;&#2690; એવ&#2763; ગ&#2753;જર&#2750;ત&#2752;", a: "વ&#2751;ન&#2763;દ જ&#2763;શ&#2752;" },
+      { q: "મ&#2750;ધવન&#2759; દ&#2752;ઠ&#2763; છ&#2759; ક&#2765;ય&#2750;&#2690;ય?", a: "હર&#2752;ન&#2765;દ&#2765;ર દવ&#2759;" },
+      { q: "વતનથ&#2752; વ&#2751;દ&#2750;ય થત&#2750;&#2690;", a: "જય&#2690;ત પ&#2750;ઠક" }
+    ],
+    distractors: ["કલ&#2750;પ&#2752;"]
+  },
+  {
+    title: "પદ&#2765;ય વ&#2751;ભ&#2750;ગ : ક&#2755;ત&#2751; અન&#2759; સ&#2750;હ&#2751;ત&#2765;યપ&#2765;રક&#2750;ર",
+    colA: "ક&#2755;ત&#2751;",
+    colB: "સ&#2750;હ&#2751;ત&#2765;યપ&#2765;રક&#2750;ર",
+    pairs: [
+      { q: "શ&#2752;લવ&#2690;ત સ&#2750;ધ&#2753;ન&#2759;", a: "ભજન" },
+      { q: "દ&#2752;કર&#2752;", a: "ગઝલ" },
+      { q: "શ&#2751;ક&#2750;ર&#2752;ન&#2759;", a: "ઊર&#2765;મ&#2751;ક&#2750;વ&#2765;ય" },
+      { q: "હ&#2753;&#2690; એવ&#2763; ગ&#2753;જર&#2750;ત&#2752;", a: "ગ&#2752;ત" }
+    ],
+    distractors: ["પદ"]
+  },
+  {
+    title: "પદ&#2765;ય વ&#2751;ભ&#2750;ગ : ક&#2755;ત&#2751; અન&#2759; કર&#2765;ત&#2750;",
+    colA: "ક&#2755;ત&#2751;",
+    colB: "કર&#2765;ત&#2750;",
+    pairs: [
+      { q: "શ&#2752;લવ&#2690;ત સ&#2750;ધ&#2753;ન&#2759;", a: "ગ&#2690;ગ&#2750;સત&#2752;" },
+      { q: "દ&#2752;કર&#2752;", a: "અશ&#2763;ક ચ&#2750;વડ&#2750;" },
+      { q: "શ&#2751;ક&#2750;ર&#2752;ન&#2759;", a: "સ&#2753;રસ&#2751;&#2690;હજ&#2752; તખ&#2765;તસ&#2751;&#2690;હજ&#2752; ગ&#2763;હ&#2751;લ 'કલ&#2750;પ&#2752;'" }
+    ],
+    distractors: ["રઘ&#2753;વ&#2752;ર ચ&#2764;ધર&#2752;"]
+  }
+];
+
+let questions=[], currentQuestionIndex=0, totalScore=0, maxPossibleScore=0, selectedOption=null;
+
+function shuffle(arr){
+  const a=[...arr];
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+function initGame(){
+  questions=shuffle(quizData);
+  currentQuestionIndex=0;
+  totalScore=0;
+  maxPossibleScore=questions.reduce((s,q)=>s+q.pairs.length,0);
+  document.getElementById("quiz-container").style.display="block";
+  document.getElementById("result-container").style.display="none";
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const current=questions[currentQuestionIndex];
+  document.getElementById("q-counter").textContent=`પ્રશ્ન: ${currentQuestionIndex+1} / ${questions.length}`;
+  document.getElementById("score-counter").textContent=`કુલ ગુણ: ${totalScore}`;
+  document.getElementById("question-title").textContent=decodeText(current.title);
+  document.getElementById("col-a-title").textContent=`વિભાગ 'A' (${decodeText(current.colA)})`;
+  document.getElementById("col-b-title").textContent=`વિભાગ 'B' (${decodeText(current.colB)})`;
+  document.getElementById("check-btn").style.display="inline-block";
+  document.getElementById("check-btn").disabled=true;
+  document.getElementById("next-btn").style.display="none";
+  selectedOption=null;
+
+  const qList=document.getElementById("questions-list");
+  qList.innerHTML="";
+
+  current.pairs.forEach((pair,idx)=>{
+    const card=document.createElement("div");
+    card.className="match-card";
+
+    const prompt=document.createElement("div");
+    prompt.className="prompt";
+    prompt.innerHTML=`<span class="num">${idx+1}</span><span>${decodeText(pair.q)}</span>`;
+
+    const drop=document.createElement("div");
+    drop.className="dropzone";
+    drop.dataset.index=idx;
+    drop.dataset.correct=decodeText(pair.a);
+    drop.textContent="અહીં મૂકો અથવા પસંદ કરો";
+
+    drop.addEventListener("dragover",e=>{e.preventDefault();drop.classList.add("active")});
+    drop.addEventListener("dragleave",()=>drop.classList.remove("active"));
+    drop.addEventListener("drop",e=>{
+      e.preventDefault();
+      drop.classList.remove("active");
+      const value=e.dataTransfer.getData("text/plain");
+      if(value) placeAnswer(drop,value);
+    });
+    drop.addEventListener("click",()=>{
+      if(drop.classList.contains("correct")||drop.classList.contains("wrong")) return;
+      if(selectedOption){
+        placeAnswer(drop,selectedOption.dataset.value);
+        clearSelection();
+      }else if(drop.dataset.currentValue){
+        removeAnswer(drop);
+      }
+    });
+
+    const reveal=document.createElement("div");
+    reveal.className="reveal";
+    reveal.id=`reveal-${idx}`;
+    reveal.textContent=`✓ સાચો ઉત્તર: ${decodeText(pair.a)}`;
+
+    card.append(prompt,drop,reveal);
+    qList.appendChild(card);
+  });
+
+  let raw=current.pairs.map(p=>p.a);
+  if(current.distractors) raw=raw.concat(current.distractors);
+  const options=shuffle(raw.map(decodeText));
+  const optList=document.getElementById("options-list");
+  optList.innerHTML="";
+
+  options.forEach((value,i)=>{
+    const opt=document.createElement("div");
+    opt.className="option";
+    opt.draggable=true;
+    opt.dataset.value=value;
+    opt.id=`opt-${i}`;
+    opt.innerHTML=`<span>${value}</span><span class="dots">⋮⋮</span>`;
+    opt.addEventListener("dragstart",e=>e.dataTransfer.setData("text/plain",value));
+    opt.addEventListener("click",()=>{
+      if(opt.classList.contains("used")) return;
+      if(selectedOption===opt){clearSelection();return;}
+      clearSelection();
+      selectedOption=opt;
+      opt.classList.add("selected");
+      document.querySelectorAll(".dropzone:not(.filled)").forEach(d=>d.classList.add("active"));
+    });
+    optList.appendChild(opt);
+  });
+}
+
+function clearSelection(){
+  if(selectedOption) selectedOption.classList.remove("selected");
+  selectedOption=null;
+  document.querySelectorAll(".dropzone").forEach(d=>d.classList.remove("active"));
+}
+
+function placeAnswer(dropzone,value){
+  if(dropzone.dataset.currentValue) returnOptionToTray(dropzone.dataset.currentValue);
+  dropzone.textContent=value;
+  dropzone.dataset.currentValue=value;
+  dropzone.classList.add("filled");
+  document.querySelectorAll(".option").forEach(opt=>{
+    if(opt.dataset.value===value && !opt.classList.contains("used")) opt.classList.add("used");
+  });
+  checkIfAllFilled();
+}
+
+function removeAnswer(dropzone){
+  const value=dropzone.dataset.currentValue;
+  if(!value)return;
+  returnOptionToTray(value);
+  dropzone.textContent="અહીં મૂકો અથવા પસંદ કરો";
+  delete dropzone.dataset.currentValue;
+  dropzone.classList.remove("filled");
+  checkIfAllFilled();
+}
+
+function returnOptionToTray(value){
+  for(const opt of document.querySelectorAll(".option")){
+    if(opt.dataset.value===value && opt.classList.contains("used")){
+      opt.classList.remove("used");
+      break;
+    }
+  }
+}
+
+function checkIfAllFilled(){
+  const all=document.querySelectorAll(".dropzone").length;
+  const filled=document.querySelectorAll(".dropzone.filled").length;
+  document.getElementById("check-btn").disabled=all!==filled;
+}
+
+function checkAnswers(){
+  let questionScore=0;
+  document.querySelectorAll(".dropzone").forEach(zone=>{
+    const correct=zone.dataset.currentValue===zone.dataset.correct;
+    const idx=zone.dataset.index;
+    if(correct){
+      zone.classList.add("correct");
+      questionScore++;
+    }else{
+      zone.classList.add("wrong");
+      document.getElementById(`reveal-${idx}`).style.display="block";
+    }
+  });
+  totalScore+=questionScore;
+  document.getElementById("score-counter").textContent=`કુલ ગુણ: ${totalScore}`;
+  document.getElementById("check-btn").style.display="none";
+  document.getElementById("next-btn").style.display="inline-block";
+}
+
+function nextQuestion(){
+  currentQuestionIndex++;
+  if(currentQuestionIndex<questions.length) renderQuestion();
+  else showFinalResults();
+}
+
+function showFinalResults(){
+  document.getElementById("quiz-container").style.display="none";
+  document.getElementById("result-container").style.display="block";
+  document.getElementById("final-score").textContent=`${totalScore} / ${maxPossibleScore}`;
+  const percentage=Math.round((totalScore/maxPossibleScore)*100);
+  let feedback;
+  if(percentage>=90) feedback="🌟 ઉત્કૃષ્ટ પરિણામ! તમારી તૈયારી ખૂબ જ સુંદર છે.";
+  else if(percentage>=70) feedback="👍 સરસ પ્રયાસ! થોડું પુનરાવર્તન કરશો તો વધુ સારા ગુણ આવશે.";
+  else feedback="📖 હજી વધુ મહેનત અને વાંચનની જરૂર છે. ફરીથી પ્રયત્ન કરો!";
+  document.getElementById("feedback-msg").textContent=`${feedback} (${percentage}%)`;
+}
+
+function restartQuiz(){initGame();}
+
+function toggleFullscreen(){
+  const root=document.getElementById("matching-game-root");
+  if(!document.fullscreenElement){
+    if(root.requestFullscreen) root.requestFullscreen();
+    else if(root.webkitRequestFullscreen) root.webkitRequestFullscreen();
+  }else{
+    if(document.exitFullscreen) document.exitFullscreen();
+    else if(document.webkitExitFullscreen) document.webkitExitFullscreen();
+  }
+}
+document.addEventListener("fullscreenchange",()=>{
+  document.getElementById("fs-btn").textContent=document.fullscreenElement?"✕ વિન્ડો મોડ":"⛶ પૂર્ણ સ્ક્રીન";
+});
+window.addEventListener("DOMContentLoaded",initGame);
+</script>
+</body>
+</html>
