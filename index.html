@@ -750,20 +750,26 @@
       background: rgba(219, 234, 254, 0.25);
     }
 
-    .sign-media-wrap {
+   .sign-media-wrap {
       display: flex;
-      flex-direction: column;
+      flex-direction: column-reverse;
       align-items: center;
-      gap: 4px;
+      gap: 2px;
+      min-width: 195px;
+      padding-bottom: 6px;
       margin-bottom: 4px;
+      border-bottom: 1.5px solid #1f2937;
     }
 
     .stamp-img {
-      max-width: 104px;
-      max-height: 104px;
+      max-width: 145px;
+      max-height: 75px;
       object-fit: contain;
-      margin-bottom: -24px;
-      opacity: 0.88;
+      margin: 0;
+      opacity: 0.9;
+      position: relative;
+      z-index: 1;
+      mix-blend-mode: multiply;
       pointer-events: none;
     }
 
@@ -771,17 +777,19 @@
       max-width: 170px;
       max-height: 58px;
       object-fit: contain;
-      border-bottom: 1.5px solid #1f2937;
-      padding-bottom: 2px;
+      position: relative;
+      z-index: 2;
+      mix-blend-mode: multiply;
     }
 
     .signature-line {
       font-family: 'Brush Script MT', 'Segoe Script', cursive;
       font-size: 24px;
       color: #0f172a;
-      border-bottom: 1.5px solid #1f2937;
-      padding: 0 14px 2px;
+      padding: 0 14px;
       display: inline-block;
+      position: relative;
+      z-index: 2;
     }
 
     .sign-label {
